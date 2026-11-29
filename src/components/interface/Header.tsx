@@ -1,24 +1,97 @@
 "use client";
 
-import { Logo } from "./Logo";
+import { Briefcase, FileText, Mail } from "lucide-react";
+import { siGithub } from "simple-icons";
+import { CubeCompass } from "@/components/desktop/CubeCompass";
+import { useWindows } from "@/contexts/WindowManager";
 import { profile } from "@/data/profile";
 import { useI18n } from "@/i18n/I18nProvider";
+import type { FaceId } from "@/types/content";
+import { BrandIcon } from "./BrandIcon";
+import { Logo } from "./Logo";
 
-export function Header() {
+const iconLinkClass =
+  "grid size-9 place-items-center rounded-xl border border-line/65 bg-[rgba(12,14,18,0.85)] text-ink-secondary transition-all hover:border-accent/70 hover:text-accent active:scale-[0.97]";
+
+export function Header({ onSelectFace }: { onSelectFace: (face: FaceId) => void }) {
   const { t } = useI18n();
+  const { openResume, openRecruiter } = useWindows();
+
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between px-5 py-5 md:px-10 md:py-8">
-      <div className="flex items-center gap-4">
-        <Logo className="size-9 text-accent" />
-        <div className="h-8 w-px bg-line" aria-hidden />
-        <div className="leading-tight">
-          <p className="font-display text-sm font-medium tracking-[0.22em] text-ink uppercase">
+    <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 px-3.5 py-3.5 sm:gap-3 sm:px-4 md:px-8 md:py-5">
+      <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
+        <Logo className="size-7 shrink-0 text-accent sm:size-8 md:size-9" />
+        <div className="hidden h-7 w-px shrink-0 bg-line/80 sm:block" aria-hidden />
+        <div className="min-w-0 leading-tight">
+          <p className="truncate font-display text-[13px] font-semibold tracking-[0.14em] text-ink uppercase sm:text-sm sm:tracking-[0.18em]">
             {profile.name}
           </p>
-          <p className="font-mono text-[10px] tracking-[0.3em] text-ink-muted uppercase">
-            {t("header.role")}
+          <p className="truncate font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase sm:tracking-[0.18em]">
+            <span className="sm:hidden">{t("header.shortRole")}</span>
+            <span className="hidden sm:inline">{t("header.role")}</span>
           </p>
         </div>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <CubeCompass onSelectFace={onSelectFace} />
+
+        {/* Modo Recrutador discreto */}
+        <button
+          type="button"
+          onClick={openRecruiter}
+          aria-label={t("header.recruiterAria")}
+          title={t("header.recruiterAria")}
+          className="chrome pointer-events-auto inline-flex h-9 items-center gap-1.5 rounded-xl border border-line/65 bg-[rgba(12,14,18,0.85)] px-2.5 font-mono text-[11px] text-ink-secondary transition-all hover:border-accent/65 hover:text-ink active:scale-[0.97]"
+        >
+          <Briefcase aria-hidden className="size-3.5 text-accent" />
+          <span className="hidden md:inline">{t("header.recruiterCta")}</span>
+        </button>
+
+        {/* Visualizador dedicado de currículo (sem download forçado) */}
+        <button
+          type="button"
+          onClick={openResume}
+          aria-label={t("header.resumeAria")}
+          title={t("header.resumeAria")}
+          className="chrome pointer-events-auto inline-flex h-9 items-center gap-1.5 rounded-xl border border-accent/55 bg-accent/10 px-2.5 font-mono text-[11px] font-medium text-ink transition-all hover:bg-accent/20 active:scale-[0.97]"
+        >
+          <FileText aria-hidden className="size-3.5 text-accent" />
+          <span>{t("header.resumeCta")}</span>
+        </button>
+
+        <nav
+          aria-label={t("contact.title")}
+          className="pointer-events-auto hidden items-center gap-1.5 lg:flex"
+        >
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`GitHub (${t("common.newTab")})`}
+            className={iconLinkClass}
+          >
+            <BrandIcon path={siGithub.path} className="size-4" />
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`LinkedIn (${t("common.newTab")})`}
+            className={iconLinkClass}
+          >
+            <span aria-hidden className="font-display text-xs leading-none font-bold">
+              in
+            </span>
+          </a>
+          <a
+            href={`mailto:${profile.email}`}
+            aria-label={`${t("contact.email")}: ${profile.email}`}
+            className={iconLinkClass}
+          >
+            <Mail aria-hidden className="size-4" />
+          </a>
+        </nav>
       </div>
     </header>
   );

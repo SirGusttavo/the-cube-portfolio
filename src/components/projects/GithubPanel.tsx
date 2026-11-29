@@ -1,25 +1,35 @@
 "use client";
 
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, GitFork, RefreshCw } from "lucide-react";
 import { Chip, ExternalLink, buttonClass } from "@/components/interface/ui";
 import { projects } from "@/data/projects";
 import { useGithubRepos } from "@/hooks/useGithubRepos";
 import { useI18n } from "@/i18n/I18nProvider";
 import type { RepoSummary } from "@/lib/github";
 
-/** Reserva quando a API falha e não há cache: só o que já está nos dados locais. */
-const localFallback: RepoSummary[] = projects.map((p) => ({
-  name: p.repository.split("/").pop() ?? p.name,
-  url: p.repository,
-  description: null,
-  language: null,
-  updatedAt: "",
-  fork: p.kind === "fork",
-}));
+/** Reserva quando a API falha e não há cache: apenas repositórios públicos verificados. */
+const localFallback: RepoSummary[] = Array.from(
+  new Map(
+    projects
+      .filter((p) => p.repository.split("/").length > 4)
+      .map((p) => [
+        p.repository,
+        {
+          name: p.repoName,
+          url: p.repository,
+          description: null,
+          language: p.technologies[0] ?? null,
+          updatedAt: "",
+          homepage: p.demoUrl ?? null,
+          fork: false,
+        },
+      ]),
+  ).values(),
+);
 
 export function GithubPanel() {
   const { t, locale } = useI18n();
-  const { result, retry } = useGithubRepos();
+  const { result, refreshing, refresh, retry } = useGithubRepos();
   const fmt = (iso: string, opts: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(locale, opts).format(new Date(iso));
 
@@ -35,6 +45,55 @@ export function GithubPanel() {
 
   return (
     <div className="space-y-3">
+      {/* Barra de status e atualização manual */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line/55 bg-white/[0.02] px-3.5 py-2.5">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          {result.status === "ok" && (
+            <>
+              <CheckCircle2 aria-hidden className="size-3.5 text-success" />
+              <span className="font-medium text-ink">
+                {result.source === "live" ? t("github.connected") : t("github.cached")}
+              </span>
+              <span className="font-mono text-[11px] text-ink-muted">
+                ·{" "}
+                {t("github.lastSync", {
+                  when: fmt(result.fetchedAt, {
+                    dateStyle: "short",
+                    timeStyle: "short",
+                  }),
+                })}
+              </span>
+            </>
+          )}
+          {result.status === "stale" && (
+            <span className="font-mono text-[11px] text-accent-light">
+              {t("github.stale", {
+                when: fmt(result.fetchedAt, {
+                  dateStyle: "medium",
+                  timeStyle: "short",
+                }),
+              })}
+            </span>
+          )}
+          {result.status === "error" && (
+            <span className="text-xs text-ink-secondary">{t("github.fallback")}</span>
+          )}
+        </div>
+
+        <button
+          type="button"
+          disabled={refreshing}
+          onClick={refresh}
+          className={`${buttonClass} disabled:opacity-60`}
+        >
+          <RefreshCw
+            aria-hidden
+            className={`size-3.5 text-accent ${refreshing ? "animate-spin" : ""}`}
+          />
+          {refreshing ? t("github.updating") : t("github.update")}
+        </button>
+      </div>
+
       {result.status !== "ok" && (
         <div
           role="alert"
@@ -77,8 +136,22 @@ export function GithubPanel() {
                 >
                   {r.name}
                 </ExternalLink>
-                {r.fork && <Chip>{t("github.fork")}</Chip>}
                 {r.language && <Chip>{r.language}</Chip>}
+                {r.fork && (
+                  <span className="inline-flex items-center gap-1 rounded-md border border-line/70 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
+                    <GitFork aria-hidden className="size-3" />
+                    {t("github.fork")}
+                  </span>
+                )}
+                {r.homepage && (
+                  <ExternalLink
+                    href={r.homepage}
+                    newTabLabel={t("common.newTab")}
+                    className="rounded-md border border-success/40 bg-success/10 px-2 py-0.5 font-mono text-[10px] text-success hover:bg-success/20"
+                  >
+                    {t("github.homepage")}
+                  </ExternalLink>
+                )}
               </div>
               {r.description && (
                 <p className="mt-1 text-xs text-ink-secondary">{r.description}</p>

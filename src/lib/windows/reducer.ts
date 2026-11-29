@@ -18,6 +18,7 @@ export interface WinState {
   x: number;
   y: number;
   minimized: boolean;
+  maximized?: boolean;
   /** Animação de saída em andamento; `close` remove de fato. */
   closing: boolean;
 }
@@ -35,12 +36,13 @@ export type WindowsAction =
   | { type: "focus"; id: AppId }
   | { type: "minimize"; id: AppId }
   | { type: "restore"; id: AppId }
+  | { type: "toggleMaximize"; id: AppId }
   | { type: "requestClose"; id: AppId }
   | { type: "close"; id: AppId }
   | { type: "move"; id: AppId; x: number; y: number };
 
 export const MOBILE_BREAKPOINT = 768;
-export const WINDOW_WIDTH = 560;
+export const WINDOW_WIDTH = 620;
 
 export const initialWindowsState: WindowsState = {
   windows: {},
@@ -56,8 +58,8 @@ export function defaultPosition(
   if (viewport.width < MOBILE_BREAKPOINT) return { x: 0, y: 0 }; // celular: tela cheia via CSS
   const width = Math.min(WINDOW_WIDTH, viewport.width - 32);
   return {
-    x: Math.max(16, viewport.width - width - 40 - index * 28),
-    y: 72 + index * 28,
+    x: Math.max(16, viewport.width - width - 36 - index * 26),
+    y: 68 + index * 24,
   };
 }
 
@@ -97,7 +99,7 @@ export function windowsReducer(state: WindowsState, action: WindowsAction): Wind
       return {
         windows: {
           ...windows,
-          [action.id]: { ...pos, minimized: false, closing: false },
+          [action.id]: { ...pos, minimized: false, maximized: false, closing: false },
         },
         order: [...order, action.id],
         focused: action.id,
@@ -136,6 +138,18 @@ export function windowsReducer(state: WindowsState, action: WindowsAction): Wind
         focused: action.id,
       };
     }
+    case "toggleMaximize": {
+      const w = windows[action.id];
+      if (!w || w.closing) return state;
+      return {
+        windows: {
+          ...windows,
+          [action.id]: { ...w, minimized: false, maximized: !w.maximized },
+        },
+        order: bringToFront(order, action.id),
+        focused: action.id,
+      };
+    }
     case "requestClose": {
       const w = windows[action.id];
       if (!w || w.closing) return state;
@@ -166,7 +180,10 @@ export function windowsReducer(state: WindowsState, action: WindowsAction): Wind
       if (!w) return state;
       return {
         ...state,
-        windows: { ...windows, [action.id]: { ...w, x: action.x, y: action.y } },
+        windows: {
+          ...windows,
+          [action.id]: { ...w, x: action.x, y: action.y, maximized: false },
+        },
       };
     }
   }

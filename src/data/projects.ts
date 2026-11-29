@@ -1,8 +1,11 @@
-import type { Project } from "@/types/content";
+import type { Project, ProjectId } from "@/types/content";
 
 /**
- * Estrutura dos projetos. Descrições, resultados e avisos ficam em i18n.
- * Tipos foram verificados em repositório público (README e página do GitHub).
+ * Fonte única dos projetos curados do portfólio.
+ * - Cada item mapeia explicitamente seu repositório no GitHub (`repoName`),
+ *   url de demonstração verificada (`demoUrl` apenas quando publicada),
+ *   disponibilidade de Architecture Explorer e tipo de demonstração.
+ * - Textos descritivos, problema, solução, participação e resultados ficam em i18n.
  */
 export const projects: readonly Project[] = [
   {
@@ -10,8 +13,14 @@ export const projects: readonly Project[] = [
     textKey: "flow",
     name: "FLOW",
     kind: "professional",
+    tier: "featured",
+    status: "production",
     repository: "https://github.com/SirGusttavo/python_automation_process",
-    // Lista do README do repositório (nem tudo está na lista geral de tecnologias).
+    repoName: "python_automation_process",
+    deploymentStatus: "conceptual",
+    architectureAvailable: true,
+    demoType: "conceptual-simulation",
+    demo: "flow-pipeline",
     technologies: [
       "Python",
       "Selenium",
@@ -22,14 +31,85 @@ export const projects: readonly Project[] = [
       "xlwings",
       "Tkinter",
       "Excel",
+      "PowerShell",
     ],
     modules: [
-      { id: "pgr", name: "PGR Orchestrator" },
-      { id: "sap", name: "SAP Bridge" },
-      { id: "lot", name: "Lot Miner" },
-      { id: "prod", name: "Prod Forge" },
-      { id: "visconf", name: "VISCONF Engine" },
-      { id: "techlyst", name: "Techlyst" },
+      { id: "pgr", name: "PGR Orchestrator", beforeMinutes: 2.5, afterMinutes: 0.25 },
+      { id: "sap", name: "SAP Bridge", beforeMinutes: 90, afterMinutes: 15 },
+      { id: "lot", name: "Lot Miner", beforeMinutes: 120, afterMinutes: 10 },
+      { id: "prod", name: "Prod Forge", beforeMinutes: 10, afterMinutes: 2 },
+      {
+        id: "visconf",
+        name: "VISCONF",
+        beforeMinutes: 40,
+        afterMinutes: 2,
+        caseStudyId: "visconf",
+      },
+      { id: "techlyst", name: "Techlyst", throughputBadge: "180+ BOMs/h · 4 threads" },
+    ],
+  },
+  {
+    id: "visconf",
+    textKey: "visconf",
+    name: "VISCONF",
+    kind: "professional",
+    tier: "featured",
+    status: "awarded",
+    repository: "https://github.com/SirGusttavo/python_automation_process",
+    repoName: "python_automation_process",
+    deploymentStatus: "conceptual",
+    architectureAvailable: true,
+    demoType: "conceptual-simulation",
+    demo: "visconf-bom",
+    technologies: ["Python", "pandas", "openpyxl", "Excel", "VBA", "SAP GUI Scripting"],
+  },
+  {
+    id: "synapse",
+    textKey: "synapse",
+    name: "SYNAPSE",
+    kind: "active",
+    tier: "featured",
+    status: "active",
+    repository: "https://github.com/SirGusttavo/synapse",
+    repoName: "synapse",
+    deploymentStatus: "local-cli",
+    architectureAvailable: true,
+    demoType: "architecture-explorer",
+    demo: "synapse-arch",
+    technologies: [
+      "TypeScript",
+      "Node.js",
+      "node:sqlite",
+      "Zod",
+      "Commander",
+      "Pino",
+      "Vitest",
+      "Biome",
+    ],
+  },
+  {
+    id: "the-cube",
+    textKey: "theCube",
+    name: "THE CUBE",
+    kind: "personal",
+    tier: "featured",
+    status: "live",
+    repository: "https://github.com/SirGusttavo/the-cube-portfolio",
+    repoName: "the-cube-portfolio",
+    demoUrl: "https://the-cube-portfolio.vercel.app",
+    deploymentStatus: "live",
+    architectureAvailable: true,
+    demoType: "hosted-web",
+    demo: "cube-system",
+    technologies: [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Three.js",
+      "React Three Fiber",
+      "Drei",
+      "Tailwind CSS",
+      "Vitest",
     ],
   },
   {
@@ -37,15 +117,23 @@ export const projects: readonly Project[] = [
     textKey: "pythonCourse",
     name: "Python Course",
     kind: "learning",
+    tier: "complementary",
+    status: "learning",
     repository: "https://github.com/SirGusttavo/python-course",
-  },
-  {
-    id: "picture-in-picture-anything",
-    textKey: "pip",
-    name: "Picture-in-Picture Anything",
-    // A página do GitHub aponta `boryssey/picture-in-picture-anything` como projeto pai.
-    kind: "fork",
-    repository: "https://github.com/SirGusttavo/picture-in-picture-anything",
-    originalRepository: "https://github.com/boryssey/picture-in-picture-anything",
+    repoName: "python-course",
+    deploymentStatus: "local-cli",
+    architectureAvailable: false,
+    demoType: "code-only",
+    technologies: ["Python"],
   },
 ];
+
+export const featuredProjects = projects.filter((p) => p.tier === "featured");
+export const complementaryProjects = projects.filter((p) => p.tier === "complementary");
+
+export function findProject(id: string): Project | undefined {
+  const normalized = id.toLowerCase();
+  return projects.find((p) => p.id === normalized || p.name.toLowerCase() === normalized);
+}
+
+export const PROJECT_IDS: readonly ProjectId[] = projects.map((p) => p.id);

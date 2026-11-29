@@ -5,9 +5,9 @@ import { faces } from "@/data/faces";
 import { useI18n } from "@/i18n/I18nProvider";
 import { interaction } from "@/lib/cube/interactionStore";
 
-const serverPointer = { face: null, x: 0, y: 0 } as const;
+const serverPointer = { face: null, x: 0, y: 0, showTooltip: false } as const;
 
-/** Identificador flutuante perto do cursor: "01 / PROJETOS". Só aparece com mouse. */
+/** Identificador flutuante perto do cursor: "01 / PROJETOS". Só aparece com mouse sobre o cubo. */
 export function CubeTooltip() {
   const { t } = useI18n();
   const p = useSyncExternalStore(
@@ -15,7 +15,7 @@ export function CubeTooltip() {
     interaction.getPointer,
     () => serverPointer,
   );
-  if (!p.face) return null;
+  if (!p.face || !p.showTooltip) return null;
   const face = faces.find((f) => f.id === p.face)!;
   return (
     <div

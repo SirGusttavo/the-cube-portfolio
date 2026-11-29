@@ -2,12 +2,13 @@
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Search } from "lucide-react";
-import { RESUME_FILES } from "@/components/panels/ExperienceApp";
 import { useWindows } from "@/contexts/WindowManager";
 import { usePlatform } from "@/hooks/usePlatform";
 import { useI18n } from "@/i18n/I18nProvider";
+import { introStore } from "@/lib/cube/introStore";
 import { buildPaletteItems } from "@/lib/palette/items";
 import { filterItems } from "@/lib/palette/search";
+import { sound } from "@/lib/sound";
 
 export function CommandPalette({ onClose }: { onClose: () => void }) {
   const { t, locale, setLocale } = useI18n();
@@ -17,7 +18,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
   const [index, setIndex] = useState(0);
   const input = useRef<HTMLInputElement>(null);
 
-  const { open } = wm;
+  const { open, openProject, openTutorial, openResume, openRecruiter } = wm;
   const all = useMemo(
     () =>
       buildPaletteItems(
@@ -25,13 +26,28 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         locale,
         {
           openApp: open,
+          openProject,
           openUrl: (url) => window.open(url, "_blank", "noopener,noreferrer"),
           setLocale,
-          resumeUrl: (l) => RESUME_FILES[l],
+          openTutorial,
+          openResume,
+          openRecruiter,
+          replayIntro: () => introStore.start(true),
+          toggleSound: () => sound.toggle(),
         },
         platform === "mac" ? "⌥" : "Alt",
       ),
-    [t, locale, open, setLocale, platform],
+    [
+      t,
+      locale,
+      open,
+      openProject,
+      setLocale,
+      openTutorial,
+      openResume,
+      openRecruiter,
+      platform,
+    ],
   );
   const items = useMemo(() => filterItems(all, query), [all, query]);
   const active = Math.min(index, Math.max(items.length - 1, 0));
@@ -111,7 +127,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
           id="pal-list"
           role="listbox"
           aria-label={t("palette.label")}
-          className="max-h-72 overflow-y-auto p-1.5"
+          className="max-h-80 overflow-y-auto p-1.5"
         >
           {items.length === 0 && (
             <li className="px-3 py-6 text-center text-sm text-ink-muted">

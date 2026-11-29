@@ -193,4 +193,15 @@ describe("windowLayout (ordem de renderização estável)", () => {
     expect(ids(next)).toEqual(["tech", "terminal"]);
     expect(windowLayout(initialWindowsState)).toEqual([]);
   });
+
+  it("toggleMaximize alterna maximização e arrastar desfaz maximizado", () => {
+    const max = windowsReducer(opened, { type: "toggleMaximize", id: "projects" });
+    expect(max.windows.projects?.maximized).toBe(true);
+    expect(max.focused).toBe("projects");
+    const unmax = windowsReducer(max, { type: "toggleMaximize", id: "projects" });
+    expect(unmax.windows.projects?.maximized).toBe(false);
+    const moved = windowsReducer(max, { type: "move", id: "projects", x: 120, y: 90 });
+    expect(moved.windows.projects?.maximized).toBe(false);
+    expect(moved.windows.projects?.x).toBe(120);
+  });
 });

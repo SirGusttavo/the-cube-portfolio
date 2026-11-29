@@ -6,7 +6,7 @@ import {
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { Minus, X, type LucideIcon } from "lucide-react";
+import { Maximize2, Minimize2, Minus, X, type LucideIcon } from "lucide-react";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useWindows } from "@/contexts/WindowManager";
 import { MOBILE_BREAKPOINT, type WinState } from "@/lib/windows/reducer";
@@ -23,11 +23,12 @@ interface WindowFrameProps {
 }
 
 const controlClass =
-  "grid h-8 w-10 place-items-center text-ink-secondary transition-colors hover:bg-white/10 hover:text-ink focus-visible:outline-offset-[-3px]";
+  "grid h-8 w-9 place-items-center text-ink-secondary transition-colors hover:bg-white/10 hover:text-ink focus-visible:outline-offset-[-3px]";
 
 /**
- * Janela de aplicativo: barra de título arrastável (só no desktop), minimizar,
- * fechar e animações de entrada/saída. No celular ocupa a área útil inteira.
+ * Janela de aplicativo: barra de título arrastável (desktop), minimizar,
+ * maximizar/restaurar, fechar e animações de entrada/saída. No celular ocupa
+ * a área útil inteira.
  */
 export function WindowFrame({
   id,
@@ -79,12 +80,13 @@ export function WindowFrame({
     wm.focus(id);
     if (window.innerWidth < MOBILE_BREAKPOINT) return;
     if ((e.target as HTMLElement).closest("button")) return;
+    if (win.maximized) return;
     drag.current = { dx: e.clientX - win.x, dy: e.clientY - win.y };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
   const onTitlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!drag.current) return;
-    const width = frame.current?.offsetWidth ?? 560;
+    const width = frame.current?.offsetWidth ?? 620;
     const x = Math.min(
       window.innerWidth - 120,
       Math.max(120 - width, e.clientX - drag.current.dx),
@@ -98,6 +100,10 @@ export function WindowFrame({
       e.currentTarget.releasePointerCapture(e.pointerId);
   };
 
+  const desktopGeometry = win.maximized
+    ? "md:inset-x-4 md:top-16 md:bottom-[4.8rem] md:h-auto md:w-auto"
+    : "md:inset-x-auto md:top-[var(--y)] md:bottom-auto md:left-[var(--x)] md:h-[min(600px,calc(100dvh-10.5rem))] md:w-[min(620px,calc(100vw-2rem))]";
+
   return (
     <div
       ref={frame}
@@ -107,13 +113,14 @@ export function WindowFrame({
       inert={win.minimized}
       aria-hidden={win.minimized || undefined}
       data-minimized={win.minimized}
+      data-maximized={Boolean(win.maximized)}
       data-focused={focused}
       onPointerDown={() => !focused && wm.focus(id)}
       style={{ "--x": `${win.x}px`, "--y": `${win.y}px`, zIndex } as React.CSSProperties}
       className={[
-        "window chrome fixed flex flex-col overflow-hidden rounded-xl border bg-[rgba(14,16,20,0.95)] outline-none",
-        "inset-x-2 top-14 bottom-[4.75rem]",
-        "md:inset-x-auto md:top-[var(--y)] md:bottom-auto md:left-[var(--x)] md:h-[min(560px,calc(100dvh-11rem))] md:w-[min(560px,calc(100vw-2rem))]",
+        "window chrome fixed flex flex-col overflow-hidden rounded-xl border bg-[rgba(12,14,18,0.96)] outline-none",
+        "inset-x-2 top-14 bottom-[4.5rem]",
+        desktopGeometry,
         win.closing ? "window-exit" : "window-enter",
       ].join(" ")}
     >
@@ -122,7 +129,10 @@ export function WindowFrame({
         onPointerMove={onTitlePointerMove}
         onPointerUp={onTitlePointerUp}
         onPointerCancel={onTitlePointerUp}
-        className="flex h-9 shrink-0 touch-none items-center justify-between border-b border-line/40 bg-white/[0.03] pl-3 select-none md:cursor-default"
+        onDoubleClick={() => {
+          if (window.innerWidth >= MOBILE_BREAKPOINT) wm.toggleMaximize(id);
+        }}
+        className="flex h-9 shrink-0 touch-none items-center justify-between border-b border-line/45 bg-white/[0.03] pl-3 select-none md:cursor-default"
       >
         <div className="flex min-w-0 items-center gap-2">
           <Icon
@@ -143,7 +153,20 @@ export function WindowFrame({
             onClick={() => wm.minimize(id)}
             className={controlClass}
           >
-            <Minus aria-hidden className="size-4" />
+            <Minus aria-hidden className="size-3.5" />
+          </button>
+          <button
+            type="button"
+            aria-label={win.maximized ? t("window.unmaximize") : t("window.maximize")}
+            title={win.maximized ? t("window.unmaximize") : t("window.maximize")}
+            onClick={() => wm.toggleMaximize(id)}
+            className={`hidden md:grid ${controlClass}`}
+          >
+            {win.maximized ? (
+              <Minimize2 aria-hidden className="size-3.5" />
+            ) : (
+              <Maximize2 aria-hidden className="size-3.5" />
+            )}
           </button>
           <button
             type="button"
@@ -152,7 +175,7 @@ export function WindowFrame({
             onClick={() => wm.requestClose(id)}
             className={`${controlClass} hover:!bg-red-600 hover:!text-white`}
           >
-            <X aria-hidden className="size-4" />
+            <X aria-hidden className="size-3.5" />
           </button>
         </div>
       </div>

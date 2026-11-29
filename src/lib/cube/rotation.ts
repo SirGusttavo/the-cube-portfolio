@@ -194,3 +194,24 @@ export function stepRotation(
     s.pitch = nextPitch;
   }
 }
+
+/**
+ * Calcula qual face física está mais voltada para a câmera `(0, 0, 1)` dada a
+ * rotação atual `Euler(pitch, yaw, 0, "XYZ")` do grupo 3D.
+ * Permite selecionar a face frontal pelo teclado (`Enter` / `Space`).
+ */
+export function frontFacePosition(
+  pitch: number,
+  yaw: number,
+): "front" | "back" | "top" | "bottom" | "right" | "left" {
+  const cosP = Math.cos(pitch);
+  const x = -Math.sin(yaw) * cosP;
+  const y = Math.sin(pitch);
+  const z = Math.cos(yaw) * cosP;
+  const ax = Math.abs(x);
+  const ay = Math.abs(y);
+  const az = Math.abs(z);
+  if (ax >= ay && ax >= az) return x >= 0 ? "right" : "left";
+  if (ay >= az) return y >= 0 ? "top" : "bottom";
+  return z >= 0 ? "front" : "back";
+}

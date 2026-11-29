@@ -4,6 +4,7 @@ import {
   createRotationState,
   dragBy,
   endDrag,
+  frontFacePosition,
   nudge,
   rotationConfig,
   stepRotation,
@@ -188,5 +189,16 @@ describe("wrapAngle", () => {
       expect(Math.abs(w)).toBeLessThanOrEqual(Math.PI + 1e-12);
       expect(Math.cos(w)).toBeCloseTo(Math.cos(a), 10);
     }
+  });
+});
+
+describe("frontFacePosition", () => {
+  it("identifica corretamente todas as 6 faces voltadas para a câmera", () => {
+    expect(frontFacePosition(0, 0)).toBe("front");
+    expect(frontFacePosition(0, Math.PI)).toBe("back");
+    expect(frontFacePosition(0, Math.PI / 2)).toBe("left");
+    expect(frontFacePosition(0, -Math.PI / 2)).toBe("right");
+    expect(frontFacePosition(Math.PI / 2, 0)).toBe("top");
+    expect(frontFacePosition(-Math.PI / 2, 0)).toBe("bottom");
   });
 });

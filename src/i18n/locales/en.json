@@ -1,40 +1,105 @@
 {
   "meta": {
-    "title": "Gustavo Morais — Developer",
-    "description": "Software developer in training, focused on back-end development, process automation, systems integration and data processing."
+    "title": "Gustavo Morais — THE CUBE",
+    "description": "Back-end Development, Process Automation, and Systems Integration. Interactive 3D portfolio of Gustavo Morais."
   },
   "header": {
-    "role": "Developer"
+    "role": "Back-end · Automation · Systems Integration",
+    "shortRole": "Developer",
+    "explored": "{count}/6 areas",
+    "resumeCta": "CV",
+    "resumeAria": "View PDF Resume",
+    "recruiterCta": "Recruiter",
+    "recruiterAria": "Open Recruiter Mode (fast structured summary)"
+  },
+  "intro": {
+    "aria": "THE CUBE cinematic startup sequence",
+    "skip": "Skip intro",
+    "replay": "Replay intro"
+  },
+  "audio": {
+    "label": "Soundtrack and volume controls",
+    "title": "Soundtrack",
+    "master": "System audio",
+    "trackTitle": "Quiet Worlds (V2)",
+    "play": "Play soundtrack",
+    "pause": "Pause soundtrack",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "statusPlaying": "Playing seamless loop",
+    "statusPaused": "Paused",
+    "statusMuted": "Muted",
+    "statusAwaiting": "Starts on first interaction",
+    "volume": "Volume",
+    "sfx": "Interface effects (SFX)",
+    "ambient": "Quiet Worlds (V2)",
+    "ambientHint": "Original THE CUBE ambient soundtrack.",
+    "replayIntro": "Replay 3D intro",
+    "offHint": "Initial volume set to 10%, adjustable anytime."
+  },
+  "resumeModal": {
+    "title": "Resume — Gustavo Morais",
+    "subtitle": "Same verified layout and single-source data as the original PDF.",
+    "meta": "PDF · A4 · 2 pages · Selectable text",
+    "langPt": "Portuguese (PT-BR)",
+    "langEn": "English (EN)",
+    "openPdf": "Open PDF",
+    "downloadPdf": "Download PDF",
+    "close": "Close resume viewer",
+    "previewTitle": "PDF Resume Preview",
+    "fallbackHint": "If your browser blocks embedded PDFs, use “Open PDF” or “Download PDF” above."
+  },
+  "recruiter": {
+    "title": "Recruiter Mode",
+    "subtitle": "Structured fast-read overview — no 3D navigation required.",
+    "close": "Close Recruiter Mode",
+    "summaryTitle": "Positioning",
+    "experienceTitle": "Professional experience",
+    "educationTitle": "Education & Courses",
+    "projectsTitle": "Featured projects",
+    "techTitle": "Technologies by real usage context",
+    "resumeTitle": "PDF Resumes",
+    "contactTitle": "Direct contact",
+    "openCase": "Open case study",
+    "openResume": "View resume",
+    "hint": "Press Esc to return to the interactive 3D environment."
   },
   "cube": {
-    "aria": "Interactive 3D cube. Drag or use the arrow keys to rotate. Click a face to open an area.",
-    "drag": "Drag to explore",
-    "swipe": "Swipe to explore"
+    "aria": "Interactive 3D cube. Drag or use arrow keys to rotate. Press Enter to open the front face or keys 1 to 6 to jump directly to an area.",
+    "drag": "Drag the cube to explore",
+    "swipe": "Swipe the cube to explore",
+    "pillar": "EXPLORE",
+    "compassLabel": "Cube faces index",
+    "compassToggle": "Cube faces",
+    "exploredBadge": "Visited",
+    "keyboardHint": "Enter opens {face} · arrows rotate · 1–6 shortcut",
+    "webglFallbackTitle": "Accessible exploration mode",
+    "webglFallbackHint": "Your device is displaying the alternative spatial grid. All 6 areas of THE CUBE are available below."
   },
   "faces": {
     "projects": {
       "label": "PROJECTS",
-      "hint": "Explore my work"
+      "hint": "FLOW, VISCONF, SYNAPSE & THE CUBE"
     },
     "tech": {
       "label": "TECH STACK",
-      "hint": "Tools I use"
+      "hint": "Stack grouped by real usage context"
     },
     "experience": {
       "label": "EXPERIENCE",
-      "hint": "Professional path"
+      "hint": "Suzano, education, courses & resumes"
     },
     "about": {
       "label": "ABOUT",
-      "hint": "Who I am"
+      "hint": "Positioning & career focus"
     },
     "playground": {
-      "label": "PLAYGROUND",
-      "hint": "Interactive terminal"
+      "label": "TERMINAL",
+      "hint": "Interactive queries & commands (BUILD)"
     },
     "contact": {
       "label": "CONTACT",
-      "hint": "Let's talk"
+      "hint": "Email, LinkedIn, GitHub & phone"
     }
   },
   "apps": {
@@ -47,15 +112,101 @@
   },
   "window": {
     "minimize": "Minimize",
+    "maximize": "Maximize",
+    "unmaximize": "Restore size",
     "restore": "Restore",
     "close": "Close"
   },
   "taskbar": {
-    "label": "Taskbar",
+    "label": "Window manager and system controls",
     "start": "Open command palette",
+    "openTerminal": "Open interactive terminal",
     "language": "Language",
     "open": "Open {app}",
-    "openWindow": "{app} (window open)"
+    "openWindow": "{app} (open window)",
+    "minimized": "{app} (minimized)",
+    "emptyHint": "No open windows · Ctrl/⌘+K for commands",
+    "soundOn": "Mute subtle sound effects",
+    "soundOff": "Enable subtle sound effects",
+    "tutorial": "Open interactive guide",
+    "runningWindows": "Running windows"
+  },
+  "discovery": {
+    "regionLabel": "Quick discovery panel (Info Cards)",
+    "pillar": "DISCOVER",
+    "close": "Collapse highlight",
+    "currently": {
+      "eyebrow": "CURRENTLY",
+      "badge": "PHASE 2",
+      "title": "SYNAPSE & Data Science",
+      "teaser": "Safe AI agent runtime + degree (Jun 2028).",
+      "body": "Active TypeScript/Node.js engineering alongside my Data Science degree at Universidade Cruzeiro do Sul.",
+      "p1": "SYNAPSE: Phases 0–2 complete (21 typed tools + Security Baseline)",
+      "p2": "Degree: Data Science · expected graduation June 2028",
+      "cta": "Open SYNAPSE case study"
+    },
+    "featured": {
+      "eyebrow": "FEATURED",
+      "badge": "6 MODULES",
+      "title": "FLOW — Industrial Automation",
+      "teaser": "Python integrations with SAP GUI, SSRS, Selenium, and Excel.",
+      "body": "Six automations built at Suzano S.A. to remove manual routines in Production Control.",
+      "p1": "Scope: SAP GUI, offscreen SSRS reports, web portal, and Excel sheets",
+      "p2": "Delivery: multithreaded execution (2–4 threads) & Tkinter desktop UIs",
+      "cta": "Explore FLOW metrics"
+    },
+    "achievements": {
+      "eyebrow": "ACHIEVEMENTS",
+      "badge": "5TH PLACE",
+      "title": "Summit PRO+ · Suzano Mogi",
+      "teaser": "VISCONF awarded in collaboration with João.",
+      "body": "Recognized at the Suzano Mogi industrial unit for automating material planning and BOM requirements.",
+      "p1": "Outcome: ~40 min analysis reduced to ~2 min (-95%)",
+      "p2": "Authorship: built collaboratively with João",
+      "cta": "Open VISCONF case study"
+    },
+    "impact": {
+      "eyebrow": "IMPACT",
+      "badge": "-95%",
+      "title": "Verified outcomes",
+      "teaser": "40m → 2m · 180+ BOMs/h · up to 2h → <10m.",
+      "body": "Observed results across real Suzano S.A. workflows, with direct PDF resume downloads.",
+      "p1": "VISCONF: -95% (~40 min → ~2 min per planning cycle)",
+      "p2": "Techlyst: >180 materials/hour (4 threads) · Lot Miner: up to 2 h → <10 min",
+      "cta": "View full background"
+    }
+  },
+  "tutorial": {
+    "bannerTitle": "First time in THE CUBE?",
+    "bannerBody": "Explore via the 3D Cube, inspect highlights in Info Cards, or take the 4-step tour.",
+    "bannerStart": "Quick tour",
+    "bannerDismiss": "Dismiss tip",
+    "dialogLabel": "THE CUBE welcome walkthrough",
+    "stepCounter": "Step {current} of {total}",
+    "skip": "Skip guide",
+    "prev": "Previous",
+    "next": "Next",
+    "finish": "Start exploring",
+    "step1": {
+      "pillar": "01 · EXPLORE",
+      "title": "The 3D Cube is your spatial navigator",
+      "body": "Drag the cube (or use arrow keys + Enter on keyboard) to explore its 6 faces. You can also jump directly via the EXPLORE index at the top."
+    },
+    "step2": {
+      "pillar": "02 · DISCOVER",
+      "title": "Info Cards surface highlights & metrics",
+      "body": "Above the taskbar, click any Info Card to expand quick indicators (SYNAPSE, FLOW, Summit PRO+, and PDFs) without opening a full section first."
+    },
+    "step3": {
+      "pillar": "03 · BUILD",
+      "title": "Interactive CLI for direct inspection",
+      "body": "Inspect projects, compare architectures (compare flow synapse), search topics (find sap), or grab PDF resumes — with clickable suggestions, Tab autocomplete, and history."
+    },
+    "step4": {
+      "pillar": "04 · MANAGE",
+      "title": "OS Taskbar + Ctrl/⌘+K Command Palette",
+      "body": "The taskbar manages active windows, language, optional sound, and this guide. Press Ctrl/⌘+K anytime to jump straight to any project or PDF."
+    }
   },
   "common": {
     "loading": "Loading…",
@@ -63,125 +214,299 @@
     "viewRepo": "View on GitHub",
     "newTab": "opens in a new tab",
     "copy": "Copy",
-    "copied": "Copied",
-    "download": "Download",
-    "back": "Back"
+    "copied": "Copied"
   },
   "about": {
     "title": "About",
-    "p1": "Software developer in training, focused on back-end development, process automation, systems integration and data processing.",
-    "p2": "Industrial Automation technician (ETEC Presidente Vargas) and Data Science student at Universidade Cruzeiro do Sul, since 2026.",
-    "p3": "I keep growing through projects, study and new challenges in IT."
+    "location": "Mogi das Cruzes, SP · Brazil",
+    "focusTitle": "Career direction",
+    "focusAreas": "Back-end Development · Process Automation · Systems Integration · Databases · DevOps & Cloud",
+    "p1": "I turn repetitive operational workflows and data bottlenecks into dependable software tools — combining an Industrial Automation foundation with my Data Science studies.",
+    "p2": "My practical work grew at the intersection of process engineering and code: connecting enterprise systems (SAP, web portals, SSRS, and Excel), validating source data, and delivering straightforward tools for teams to run.",
+    "p3": "Today I focus on back-end architecture, databases, automated testing, and safe tool execution for AI agents.",
+    "ctaExperience": "View experience & resumes",
+    "ctaProjects": "Explore case studies"
   },
   "experience": {
     "title": "Experience",
     "current": {
-      "role": "Apprentice (Jovem Aprendiz program) — Process Control Apprentice",
-      "area": "Production Control / Industrial Process Automation",
-      "period": "2025–2026"
+      "role": "Process Engineering Apprentice",
+      "area": "Production Control · Industrial Process Automation",
+      "period": "June 2025 – September 2026",
+      "b1": "Built Python solutions to automate Production Control operational routines, reducing manual workload and streamlining workflows.",
+      "b2": "Created integration tools connecting SAP, internal web systems, Excel workbooks, and operational data sources.",
+      "b3": "Implemented automated extraction, consolidation, cleaning, and validation pipelines supporting production tracking.",
+      "b4": "Developed desktop interfaces for configuring and running automations, making tools accessible to the operations team.",
+      "b5": "Identified process improvement opportunities and turned repetitive tasks into reliable automated workflows."
     },
-    "deliverables": "Deliverables",
-    "deliverableFlow": "FLOW: six Python automations, described under Projects.",
+    "mainTech": "Core technologies",
+    "ctaFlow": "Open FLOW case study",
+    "ctaVisconf": "Open VISCONF case",
     "education": "Education",
-    "etec": "Industrial Automation Technician (vocational program)",
-    "cruzeiro": "Technologist degree in Data Science",
-    "cruzeiroNote": "Started in 2026",
-    "resume": "Resume",
-    "resumeHint": "PDF for reading, printing and sharing.",
+    "etec": "Industrial Automation Technician (Vocational Diploma)",
+    "etecNote": "2022 – 2024",
+    "cruzeiro": "Technologist Degree in Data Science",
+    "cruzeiroNote": "2026 – present · Expected graduation: June 2028",
+    "courses": "Extracurricular courses",
+    "languages": "Languages",
+    "english": "English: Intermediate",
+    "spanish": "Spanish: Intermediate",
+    "resume": "PDF Resume",
+    "resumeHint": "Generated from the same verified source as the original resume (selectable text, active links).",
     "resumePt": "Resume (PDF) — Portuguese",
-    "resumeEn": "Resume (PDF) — English"
+    "resumeEn": "Resume (PDF) — English",
+    "availability": "Open to new opportunities · On-site or Remote"
   },
   "projects": {
     "title": "Projects",
-    "tabsLabel": "Projects and repositories",
+    "tabsLabel": "Featured projects and repositories",
     "kinds": {
       "professional": "Professional",
-      "learning": "Learning",
       "personal": "Personal",
-      "fork": "Third-party fork"
+      "active": "Active development",
+      "learning": "Learning"
+    },
+    "statuses": {
+      "production": "Industrial use",
+      "awarded": "Awarded · 5th Summit PRO+",
+      "active": "Active · Phase 2 complete",
+      "live": "Live · Portfolio",
+      "learning": "Foundations"
     },
     "labels": {
-      "overview": "Overview",
+      "overview": "Summary",
+      "problem": "Problem",
+      "solution": "Solution",
+      "features": "Key capabilities",
       "technologies": "Technologies",
-      "modules": "Modules",
-      "application": "Application",
-      "result": "Observed result (approx.)",
-      "notes": "Notes",
+      "participation": "My role",
+      "results": "Results",
+      "demo": "Visual demonstration",
+      "demoConceptual": "Conceptual simulation based on actual workflow behavior (no corporate data).",
+      "demoVerified": "Actual architecture verified in the public repository.",
+      "demoLive": "Live telemetry from your current THE CUBE session.",
+      "modules": "FLOW modules",
+      "process": "Process",
+      "before": "Before",
+      "after": "After",
+      "unit": "Unit",
+      "conditions": "Execution conditions",
+      "beforeAfter": "Proportional comparison (manual vs. automated)",
+      "openVisconfCase": "Open full VISCONF case study",
       "repo": "Repository",
-      "original": "Original project",
-      "parallel": "Parallel processing"
+      "implemented": "Implemented (Phases 0–2)",
+      "planned": "Planned (Phases 3–5)"
+    },
+    "subtabs": {
+      "label": "Project views",
+      "overview": "Overview",
+      "architecture": "Architecture",
+      "demo": "Live Demo",
+      "source": "Source Code"
+    },
+    "explorer": {
+      "liveBadge": "Live · Production",
+      "conceptualBadge": "Conceptual simulation",
+      "localCliBadge": "Local runtime / CLI",
+      "openLiveDemo": "Open Live Demo",
+      "noHostedDemo": "This project does not have a public hosted deployment.",
+      "noHostedDemoHint": "Because it runs as an internal industrial workflow or local CLI runtime, we provide the interactive architecture explorer and public source code.",
+      "repoStatus": "Repository status",
+      "sourceLive": "Live-synced from GitHub",
+      "sourceCache": "Loaded from local cache",
+      "lastSync": "Last sync: {when}",
+      "updateFromGithub": "Update from GitHub",
+      "updating": "Updating…",
+      "visconfRepoNote": "VISCONF is part of the automation suite published in the python_automation_process repository.",
+      "repoLanguage": "Primary language",
+      "repoUpdated": "Last GitHub push",
+      "repoDescription": "Repository description",
+      "repoNotFound": "Live metadata unavailable right now; displaying verified local catalog data.",
+      "openArchitecture": "Explore architecture"
+    },
+    "architecture": {
+      "title": "Architecture Explorer",
+      "selectStage": "Select any pipeline stage to inspect the problem solved, technologies, role, and verified outcome.",
+      "whatHappens": "What happens in this stage",
+      "problemSolved": "Problem solved",
+      "technologies": "Technologies used",
+      "myRole": "My contribution",
+      "outcome": "Documented outcome"
     },
     "flow": {
-      "tagline": "Python Automation Process",
-      "summary": "Six Python automations built during my time at Suzano (2025–2026), focused on cutting manual work, integrating systems and making operational data easier to analyze.",
-      "notice": "Code adapted, without the original corporate access and data. Not a standalone demo of the SAP/SSRS environment. Requires Windows and Python 3.",
-      "resultsNote": "Approximate results of the original processes, as stated in the repository README.",
+      "tagline": "Industrial process automation and systems integration suite",
+      "summary": "Six Python automations built at Suzano S.A. (Jun 2025 – Sep 2026), integrating SAP GUI, SSRS reports, web portals, and Excel workbooks to cut manual work and improve operational reliability.",
+      "problem": "Daily Production Control routines required repetitive lookups across SAP screens, manual navigation through multi-page SSRS reports, and manual spreadsheet reconciliation — costing hours each week and risking data inconsistencies.",
+      "solution": "Mapped operational workflows and built six focused Python modules with parallel processing, data validation, and Tkinter desktop interfaces designed for direct use by the operations team.",
+      "features": "SAP GUI Scripting integration · Offscreen Selenium web automation · pandas/openpyxl/xlwings processing · Multithreaded execution (2–4 threads) · Tkinter desktop utilities.",
+      "participation": "Identified improvement opportunities within Process Engineering, implemented the Python automation modules, and collaborated with teammates (including VISCONF alongside João).",
+      "results": "Observed reductions of up to 95% in analysis time (VISCONF: 40 min → 2 min), lot traceability cut from up to 2 hours to under 10 minutes (Lot Miner), and 180+ materials/hour expanded to other industrial units (Techlyst).",
+      "notice": "Public code adapted without corporate credentials, access, or proprietary data. Requires Windows and Python 3 to run locally.",
+      "resultsNote": "Approximate metrics observed in the original workflows, documented in the repository and resume.",
       "modules": {
         "pgr": {
-          "application": "Entry and update of industrial indicators on the web.",
-          "result": "~2 min 30 s → ~15 s"
+          "application": "Automated entry and update of industrial performance indicators on internal web portals.",
+          "result": "~2 min 30 s → ~15 s",
+          "process": "Industrial performance indicator entry on internal web portal",
+          "before": "~2 min 30 s (manual entry)",
+          "after": "~15 s (automated)",
+          "unit": "Time per submission cycle",
+          "conditions": "Windows environment using Selenium WebDriver with validated input spreadsheet.",
+          "input": "Indicator spreadsheet",
+          "stepProcess": "Validation + Selenium WebDriver",
+          "output": "Updated web portal"
         },
         "sap": {
-          "application": "Extraction and consolidation of SAP reports, with SAP GUI integration and data processing.",
-          "result": "~1 h 30 → under 15 min"
+          "application": "Extraction and consolidation of SAP reports via SAP GUI Scripting and structured data cleaning.",
+          "result": "~1 h 30 → under 15 min",
+          "process": "Operational SAP report extraction and consolidation",
+          "before": "~1 h 30 (manual extraction & merge)",
+          "after": "< 15 min (automated)",
+          "unit": "Time per full routine",
+          "conditions": "Active SAP GUI session on Windows with local scripting and pandas cleaning.",
+          "input": "SAP GUI transactions",
+          "stepProcess": "SAP Scripting + pandas",
+          "output": "Consolidated report"
         },
         "lot": {
-          "application": "Lot auditing and traceability, combining information from SSRS and SAP reports.",
-          "result": "up to ~1 h → under 10 min"
+          "application": "Parallel SSRS report collection (2 threads × 4 offscreen browser tabs) and lot traceability.",
+          "result": "9–12 s → ~2 s/lot · up to 2 h → < 10 min",
+          "process": "Internal SSRS report lookup and production lot traceability",
+          "before": "9–12 s/lot (up to 2 h on large batches)",
+          "after": "~2 s/lot (< 10 min full run)",
+          "unit": "Seconds per lot / total batch duration",
+          "conditions": "Offscreen mode with 2 threads × 4 browser tabs per thread; depends on reel and lot volume.",
+          "input": "Reel & lot list",
+          "stepProcess": "2 threads × 4 Selenium tabs",
+          "output": "Lot audit & traceability"
         },
         "prod": {
-          "application": "Update and processing of production controls and reports in Excel.",
-          "result": "~10 min → ~2 min (about 80% less)"
+          "application": "Automated update and processing of Excel production controls and operational reports.",
+          "result": "~10 min → ~2 min (~80% less)",
+          "process": "Production control spreadsheet updates and operational reporting",
+          "before": "~10 min (manual spreadsheet processing)",
+          "after": "~2 min (~80% time reduction)",
+          "unit": "Time per report update",
+          "conditions": "Standardized Windows Excel workbooks processed with pandas, openpyxl, and xlwings.",
+          "input": "Production control sheets",
+          "stepProcess": "pandas + openpyxl / xlwings",
+          "output": "Updated Excel report"
         },
         "visconf": {
-          "application": "Supply planning and bills of materials (BOM), focused on visibility and management.",
-          "result": "~40 min → ~2 min",
+          "application": "Material requirements planning and BOM reconciliation applying production deduction and inventory rules.",
+          "result": "~40 min → ~2 min (-95%)",
+          "process": "Planning, production, inventory, and bill of materials (BOM) reconciliation",
+          "before": "~40 min (manual cross-check)",
+          "after": "~2 min (95% reduction)",
+          "unit": "Time per planning analysis cycle",
+          "conditions": "Production deduction and net balance rules in Python/Excel/VBA/SAP GUI (built with João).",
+          "input": "Planning + Inventory + BOM",
+          "stepProcess": "Python business rules",
+          "output": "Net material requirements",
           "note1": "Built in collaboration with João.",
-          "note2": "5th place at Summit PRO+, Suzano Mogi unit."
+          "note2": "Awarded 5th place at Suzano Summit PRO+ — Mogi unit."
         },
         "techlyst": {
-          "application": "Extraction and processing of technical material structures (BOM), with SAP GUI and Excel integration.",
-          "result": "over 180 materials per hour",
-          "note1": "Used across different industrial units."
+          "application": "Parallel extraction and cleaning (4 threads) of technical bills of materials (BOM) directly from SAP.",
+          "result": "over 180 materials/hour",
+          "process": "SAP production recipe and bill of materials (BOM) extraction & cleaning",
+          "before": "Manual item-by-item lookup prone to duplicates and syntax inconsistencies",
+          "after": "> 180 materials processed per hour with integrity validation",
+          "unit": "Materials processed per hour (throughput)",
+          "conditions": "Parallel execution with 4 threads integrating SAP GUI Scripting, Excel COM, and pandas; adopted across multiple units.",
+          "input": "SAP production recipes (BOM)",
+          "stepProcess": "SAP GUI + 4 threads + COM",
+          "output": "Validated Excel BOM sheets",
+          "note1": "Expanded for use across multiple Suzano industrial units."
         }
       }
     },
-    "pythonCourse": {
-      "tagline": "Python study and progress",
-      "summary": "Exercises, examples and challenges from an introductory Python course. Learning material, not a finished professional product."
+    "visconf": {
+      "tagline": "Material Planning & BOM Requirements Automation",
+      "summary": "Built in collaboration with João at Suzano Mogi, VISCONF automates the consolidation of planning, production, inventory, and bill of materials (BOM) data — earning 5th place at Summit PRO+.",
+      "problem": "Manually reconciling production plans, actual output, inventory balances, and bills of materials took roughly 40 minutes per cycle and was prone to calculation mismatches.",
+      "solution": "Python consolidation tool (pandas, openpyxl, Excel, VBA, and SAP GUI Scripting) enforcing business rules for production deduction, inventory consumption, and net material requirements.",
+      "features": "Automated planning/production/inventory/BOM cross-check · Production deduction & net balance rules · Excel & SAP GUI integration · Decision-ready operational output.",
+      "participation": "Developed collaboratively with João — joint contribution on business-rule modeling, Python/Excel implementation, and Summit PRO+ presentation.",
+      "results": "Analysis time reduced from roughly 40 minutes to 2 minutes (95% reduction) and recognized with 5th place at Suzano Summit PRO+ — Mogi unit.",
+      "demoStep1": "Inputs: Planning + Production + Inventory + BOM (SAP)",
+      "demoStep2": "VISCONF: Production deduction & inventory consumption rules",
+      "demoStep3": "Output: Net material requirements ready in ~2 min (-95%)"
     },
-    "pip": {
-      "tagline": "Browser extension (Chromium)",
-      "summary": "Extension that places any page element in a native Picture-in-Picture window.",
-      "credit": "This repository is a fork of boryssey's project. Original authorship is theirs; individual contribution to this fork has not been confirmed yet."
+    "synapse": {
+      "tagline": "Universal AI Agent Execution & Orchestration Platform",
+      "summary": "Active project building a safe, policy-controlled, and auditable execution runtime for AI agents — \"AI thinks, plans, and decides. SYNAPSE controls, executes, records, and returns results.\"",
+      "problem": "Giving AI agents unrestricted shell, file, and Git access without strict permission policies, workspace confinement, and audit logging exposes secrets, destructive commands, and concurrent file mutations.",
+      "solution": "Modular TypeScript & Node.js runtime engineered with security from commit one (default-deny), fair FIFO workspace locking (WorkspaceLock), typed tools without shell.exec, and an append-only SQLite audit trail.",
+      "features": "Zod-validated JSON/JSONC config · Local node:sqlite persistence · Security Baseline (Redactor, EnvSanitizer, WorkspaceGuard, CommandAnalyzer, PolicyEngine with SHA-256) · WorkspaceLock FIFO RWLock · 7 typed file tools · 13 typed Git tools with GitPreflight · Decoupled CLI.",
+      "participation": "Architecture design, authoring 8 technical specification documents (vision, requirements, architecture, security, roadmap), incremental implementation of Phases 0–2, and unit, integration, and adversarial security test suites.",
+      "results": "Phases 0 (Discovery), 1 (Core & Security Audit), and 2 (WorkspaceLock, File Manager & Git Manager — 21 registered tools) completed with automated Vitest suites and adversarial security tests. Next planned milestone: Phase 3 (Agent Gateway & AgentLoop)."
+    },
+    "theCube": {
+      "tagline": "Interactive 3D Portfolio & Web Desktop Environment",
+      "summary": "An interactive digital environment replacing conventional menus with four distinct interaction layers: 3D Cube (EXPLORE), Info Cards (DISCOVER), Safe CLI Terminal (BUILD), and Window Manager Taskbar (MANAGE).",
+      "problem": "Experimental 3D portfolios often bury essential career details behind cryptic controls, hurting recruiter scan speed, keyboard accessibility, and mobile usability.",
+      "solution": "Modular Next.js, React Three Fiber, and TypeScript architecture separating pure 3D geometry (56 hollow-core blocks), a quick-discovery layer, an allow-listed exploration CLI, and single-source PDF resumes.",
+      "features": "4×4×4 modular 3D cube (56 blocks) with inertia physics, keyboard selection & WebGL fallback · Expandable Info Cards · Safe exploration terminal · Ctrl/⌘+K Command Palette · PT-BR/EN i18n · Layout-faithful PDF resumes.",
+      "participation": "Product concept, black-and-orange visual direction, UX/requirements ownership, and iterative guidance of engineering, testing, and documentation.",
+      "results": "Responsive web application backed by Vitest test suites, strict TypeScript typing, self-hosted variable fonts, and unified desktop, keyboard, and mobile flows."
+    },
+    "pythonCourse": {
+      "tagline": "Python foundations and practice",
+      "summary": "Repository with exercises, coding challenges, and study notes from my foundational Python training — learning material that paved the way for my industrial automations.",
+      "problem": "Build solid foundations in programming logic, data structures, and clean Python syntax.",
+      "solution": "Progressive hands-on exercises organized by topic.",
+      "features": "Core Python syntax, control flow, functions, and data handling exercises.",
+      "participation": "Individual practice completed during foundational training.",
+      "results": "Technical foundation that supported building the FLOW automation suite."
     }
   },
   "tech": {
     "title": "Technologies",
-    "intro": "Grouped by category. No skill bars: context of use says more than a number.",
+    "intro": "Grouped by category and filterable by real usage context — no arbitrary skill percentage bars.",
+    "filterLabel": "Filter by usage context",
+    "filterAll": "All",
     "categories": {
-      "development": "Development",
-      "automation": "Automation",
-      "data": "Data",
-      "tools": "Tools"
+      "development": "Development & Interfaces",
+      "automation": "Automation & Integration",
+      "data": "Data & Databases",
+      "tools": "Tools & Runtime"
     },
-    "usedIn": "Used in",
-    "professionalBadge": "Professional use",
-    "legend": "Marked “Professional use”: technologies documented in the FLOW project.",
-    "selectHint": "Select a technology to see its context."
+    "contexts": {
+      "professional": "Professional experience",
+      "project": "Personal projects",
+      "study": "In development"
+    },
+    "levelBasic": "basic",
+    "usedIn": "Documented in",
+    "usageTitle": "Documented hands-on usage",
+    "openProject": "Open {project}",
+    "professionalBadge": "Professional experience",
+    "legend": "Orange = hands-on professional experience (Suzano) · Sky = personal projects (THE CUBE / SYNAPSE) · Neutral = in development / training.",
+    "selectHint": "Select a technology to see concrete usage examples and documented projects."
   },
   "contact": {
     "title": "Contact",
-    "intro": "The most direct way is email or LinkedIn.",
+    "intro": "Open to new opportunities (on-site or remote). Email or LinkedIn is the fastest way to reach me.",
     "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "copyEmail": "Copy email"
+    "copyEmail": "Copy email",
+    "copyPhone": "Copy phone"
   },
   "github": {
-    "title": "Public GitHub repositories",
+    "title": "GitHub repositories",
     "loading": "Fetching repositories…",
     "none": "No public repositories found.",
+    "fork": "Fork",
+    "homepage": "Live Demo",
+    "update": "Update from GitHub",
+    "updating": "Updating…",
+    "connected": "Connected to GitHub",
+    "cached": "Local cache active",
+    "lastSync": "Synced {when}",
     "errors": {
       "rate_limited": "GitHub's request limit was reached.",
       "network": "Could not connect to GitHub.",
@@ -189,56 +514,99 @@
     },
     "fallback": "Showing the local project list, without live data.",
     "stale": "Showing data saved on {when}.",
-    "updated": "Updated {date}",
-    "language": "Language",
-    "fork": "fork",
-    "updatedLabel": "Last updated"
+    "updated": "Updated {date}"
   },
   "terminal": {
     "title": "Terminal",
-    "welcome": "THE CUBE · portfolio terminal. Type “help” to list commands.",
-    "hint": "Tab completes · ↑↓ history · Ctrl+L clears",
+    "welcome": "THE CUBE // BUILD CLI · Query projects, architecture, stack, and metrics directly here. Click a suggestion below or type “help”.",
+    "hint": "Tab completes · ↑↓ history · Ctrl+L clears · Esc leaves input",
     "inputLabel": "Terminal command input",
+    "suggestionsLabel": "Suggested commands",
     "unknown": "command not recognized: {cmd}. Type “help”.",
-    "noSuchApp": "unknown area: {app}",
-    "usageOpen": "usage: open <projects|tech|experience|about|terminal|contact>",
-    "opening": "opening {app}…",
+    "didYouMean": "command not recognized: {cmd}. Did you mean “{suggestion}”?",
+    "noSuchApp": "unknown target: {app}",
+    "noSuchProject": "unknown project: {project}. Available: flow, visconf, synapse, the-cube, python-course.",
+    "usageOpen": "usage: open <projects|tech|experience|about|terminal|contact|flow|visconf|synapse|the-cube>",
+    "usageProject": "usage: project <flow|visconf|synapse|the-cube|python-course>",
+    "usageArchitecture": "usage: architecture <flow|visconf|synapse|the-cube>",
+    "usageDemo": "usage: demo <flow|visconf|synapse|the-cube>",
+    "usageSource": "usage: source <flow|visconf|synapse|the-cube|python-course>",
+    "usageCompare": "usage: compare <project1> <project2> (e.g. compare flow synapse)",
+    "usageFind": "usage: find <term> (e.g. find sap, find sqlite, find summit)",
+    "findEmpty": "no matches found for “{term}”.",
+    "findHeader": "Matches for “{term}” ({count}):",
+    "opening": "opening {target}…",
     "usageLang": "usage: lang <pt-BR|en>",
     "langChanged": "language changed to {language}",
-    "helpHeader": "Available commands:",
-    "helpShortcuts": "Shortcuts: Ctrl/⌘+K command palette · Ctrl/Alt+1–4 projects, technologies, experience, terminal · Esc closes the active window",
+    "historyEmpty": "(command history is empty in this session)",
+    "tutorialOpening": "launching THE CUBE interactive walkthrough…",
+    "introReplaying": "replaying THE CUBE 3D cinematic intro…",
+    "recruiterOpening": "opening Recruiter Mode…",
+    "resumeOpening": "opening PDF resume viewer…",
+    "noLiveDemo": "{project} has no public hosted deployment; opening its architecture/simulation view.",
+    "resumeHeader": "PDF Resumes (faithful to the original document):",
+    "compareHeader": "Comparison: {a} vs. {b}",
+    "helpHeader": "Available commands (safe, read-only execution):",
+    "helpExplore": "Direct queries (no window required):",
+    "helpNavigate": "Navigation & system:",
+    "helpShortcuts": "Shortcuts: Ctrl/⌘+K command palette · Alt+1–4 projects, tech, experience, terminal · Esc closes window",
     "cmd": {
-      "help": "list commands",
-      "about": "who I am",
-      "projects": "list projects",
-      "skills": "technologies by category",
-      "experience": "professional experience",
-      "education": "education",
-      "contact": "ways to reach me",
-      "github": "profile and FLOW repository",
-      "clear": "clear the screen",
+      "help": "list commands and shortcuts",
+      "whoami": "quick profile summary",
+      "about": "positioning and career direction",
+      "projects": "list projects with status",
+      "project": "inspect a project (e.g. project synapse)",
+      "architecture": "open interactive architecture (e.g. architecture flow)",
+      "demo": "open live demo or simulation (e.g. demo the-cube)",
+      "source": "open source code & GitHub sync (e.g. source synapse)",
+      "stack": "tech stack by category",
+      "skills": "technologies by real context + languages",
+      "experience": "experience at Suzano S.A.",
+      "education": "education and courses",
+      "timeline": "chronological timeline",
+      "achievements": "verified achievements (Summit PRO+)",
+      "impact": "verified metrics with execution context",
+      "compare": "compare two projects (e.g. compare flow synapse)",
+      "resume": "open PT-BR and EN PDF resume viewer",
+      "find": "search portfolio data (e.g. find sap)",
+      "contact": "email, phone, LinkedIn, and GitHub",
+      "github": "profile and primary repositories",
+      "recruiter": "open Recruiter Mode (fast overview)",
+      "intro": "replay the 3D cinematic startup sequence",
+      "tutorial": "open the interactive walkthrough",
+      "history": "session command history",
       "date": "current date and time",
-      "whoami": "identify this portfolio",
-      "open": "open an area (e.g. open projects)",
-      "lang": "switch language (e.g. lang en)"
-    },
-    "noWindowed": "(none)"
+      "open": "open an area or project (e.g. open synapse)",
+      "lang": "switch language (e.g. lang pt-BR)",
+      "clear": "clear the terminal"
+    }
   },
   "palette": {
     "label": "Command palette",
-    "placeholder": "Type a command or search an area…",
+    "placeholder": "Search areas, projects (FLOW, SYNAPSE, VISCONF), resume, or actions…",
     "empty": "Nothing found.",
     "hints": "↑↓ navigate · Enter select · Esc close",
     "groups": {
       "apps": "Areas",
+      "projects": "Projects",
       "actions": "Actions",
       "language": "Language"
     },
     "openApp": "Open {app}",
-    "resume": "Download resume (PDF)",
-    "resumeKeywords": "cv curriculo resume pdf download",
-    "repo": "Open the FLOW repository on GitHub",
+    "openProject": "Case study: {project}",
+    "resume": "View PDF resume ({locale})",
+    "resumeKeywords": "cv resume pdf view download",
+    "recruiter": "Open Recruiter Mode",
+    "recruiterKeywords": "recruiter hiring hr summary fast cv",
+    "replayIntro": "Replay 3D cinematic intro",
+    "replayIntroKeywords": "intro startup animation 3d replay gamecube",
+    "repo": "Open FLOW repository on GitHub",
+    "synapseRepo": "Open SYNAPSE repository on GitHub",
     "profile": "Open GitHub profile",
+    "tutorial": "Open interactive guide (Tutorial)",
+    "tutorialKeywords": "tutorial guide help onboarding walkthrough",
+    "toggleSound": "Toggle system audio",
+    "soundKeywords": "sound audio mute sfx ambient toggle",
     "switchTo": "Language: {language}",
     "languageKeywords": "idioma language lingua"
   },

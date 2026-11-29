@@ -8,9 +8,14 @@ import { filterItems, normalize } from "./search";
 const build = (locale: Locale) => {
   const actions = {
     openApp: vi.fn(),
+    openProject: vi.fn(),
     openUrl: vi.fn(),
     setLocale: vi.fn(),
-    resumeUrl: (l: Locale) => `/resume-${l}.pdf`,
+    openTutorial: vi.fn(),
+    openResume: vi.fn(),
+    openRecruiter: vi.fn(),
+    replayIntro: vi.fn(),
+    toggleSound: vi.fn(),
   };
   const items = buildPaletteItems(
     (k, v) => translate(locale, k, v),
@@ -25,7 +30,7 @@ describe("filterItems", () => {
   const items = [
     { label: "Abrir Projetos", keywords: "projects" },
     { label: "Abrir Experiência" },
-    { label: "Baixar currículo (PDF)", keywords: "cv resume" },
+    { label: "Visualizar currículo (PDF)", keywords: "cv resume" },
     { label: "Idioma: English", keywords: "language" },
   ];
 
@@ -43,7 +48,7 @@ describe("filterItems", () => {
     expect(filterItems(items, "abrir zzz")).toHaveLength(0);
   });
   it("busca por palavras-chave e prioriza início de palavra sobre trecho", () => {
-    expect(filterItems(items, "resume")[0].label).toBe("Baixar currículo (PDF)");
+    expect(filterItems(items, "resume")[0].label).toBe("Visualizar currículo (PDF)");
     const ranked = filterItems(
       [
         { label: "Contato" },
@@ -57,7 +62,7 @@ describe("filterItems", () => {
 });
 
 describe("itens da central de comandos", () => {
-  it.each(["pt-BR", "en"] as const)("cobrem tudo que a spec pede em %s", (locale) => {
+  it.each(["pt-BR", "en"] as const)("cobrem áreas, projetos e ações em %s", (locale) => {
     const { items } = build(locale);
     const ids = items.map((i) => i.id);
     for (const required of [
@@ -67,7 +72,16 @@ describe("itens da central de comandos", () => {
       "app-about",
       "app-terminal",
       "app-contact",
+      "project-flow",
+      "project-visconf",
+      "project-synapse",
+      "project-the-cube",
       "resume",
+      "recruiter",
+      "replay-intro",
+      "synapse-repo",
+      "tutorial",
+      "sound",
       "lang-pt-BR",
       "lang-en",
     ])
@@ -78,8 +92,18 @@ describe("itens da central de comandos", () => {
     const { items, actions } = build("en");
     items.find((i) => i.id === "app-terminal")!.run();
     expect(actions.openApp).toHaveBeenCalledWith("terminal");
+    items.find((i) => i.id === "project-synapse")!.run();
+    expect(actions.openProject).toHaveBeenCalledWith("synapse");
     items.find((i) => i.id === "resume")!.run();
-    expect(actions.openUrl).toHaveBeenCalledWith("/resume-en.pdf");
+    expect(actions.openResume).toHaveBeenCalled();
+    items.find((i) => i.id === "recruiter")!.run();
+    expect(actions.openRecruiter).toHaveBeenCalled();
+    items.find((i) => i.id === "replay-intro")!.run();
+    expect(actions.replayIntro).toHaveBeenCalled();
+    items.find((i) => i.id === "tutorial")!.run();
+    expect(actions.openTutorial).toHaveBeenCalled();
+    items.find((i) => i.id === "sound")!.run();
+    expect(actions.toggleSound).toHaveBeenCalled();
     items.find((i) => i.id === "lang-pt-BR")!.run();
     expect(actions.setLocale).toHaveBeenCalledWith("pt-BR");
   });
@@ -87,7 +111,8 @@ describe("itens da central de comandos", () => {
   it("a busca funciona nos dois idiomas", () => {
     expect(filterItems(build("pt-BR").items, "curriculo")[0].id).toBe("resume");
     expect(filterItems(build("en").items, "resume")[0].id).toBe("resume");
-    expect(filterItems(build("en").items, "terminal")[0].id).toBe("app-terminal");
+    expect(filterItems(build("en").items, "recruiter")[0].id).toBe("recruiter");
+    expect(filterItems(build("en").items, "synapse")[0].id).toBe("project-synapse");
   });
 
   it("mostra o atalho Alt+N das áreas que têm um", () => {

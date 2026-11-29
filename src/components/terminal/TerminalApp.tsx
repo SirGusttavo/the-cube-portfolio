@@ -3,6 +3,8 @@
 import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useWindows } from "@/contexts/WindowManager";
 import { useI18n } from "@/i18n/I18nProvider";
+import { introStore } from "@/lib/cube/introStore";
+import { sound } from "@/lib/sound";
 import { completeCommand, runCommand } from "@/lib/terminal/commands";
 
 type Entry =
@@ -10,45 +12,77 @@ type Entry =
   | { id: number; kind: "input" | "output" | "error"; text: string };
 
 const PROMPT = "visitor@the-cube:~$";
-const URL_PATTERN = /(https?:\/\/[^\s]+)/g;
+const LINK_PATTERN = /(https?:\/\/[^\s]+|\/resume\/[^\s]+\.pdf)/g;
+const INITIAL_SUGGESTIONS = [
+  "whoami",
+  "projects",
+  "architecture flow",
+  "demo the-cube",
+  "source synapse",
+  "resume",
+];
 
-/** Texto com URLs clicáveis. Só http(s); nada de HTML injetado. */
+/** Texto com URLs externas e links locais de PDF clicáveis. Sem HTML injetado. */
 function Linkified({ text }: { text: string }) {
   return (
     <>
-      {text.split(URL_PATTERN).map((part, i) =>
-        /^https?:\/\//.test(part) ? (
-          <a
-            key={i}
-            href={part}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-accent-light underline underline-offset-2"
-          >
-            {part}
-          </a>
-        ) : (
-          <Fragment key={i}>{part}</Fragment>
-        ),
-      )}
+      {text.split(LINK_PATTERN).map((part, i) => {
+        if (/^https?:\/\//.test(part)) {
+          return (
+            <a
+              key={i}
+              href={part}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent-light underline underline-offset-2 hover:text-accent"
+            >
+              {part}
+            </a>
+          );
+        }
+        if (/^\/resume\/[^\s]+\.pdf$/.test(part)) {
+          return (
+            <a
+              key={i}
+              href={part}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent-light underline underline-offset-2 hover:text-accent"
+            >
+              {part}
+            </a>
+          );
+        }
+        return <Fragment key={i}>{part}</Fragment>;
+      })}
     </>
   );
 }
 
+/** Classifica a linha para oferecer hierarquia visual clara nas respostas do terminal. */
+function outputLineClass(text: string): string {
+  if (text.startsWith("▸ ")) return "font-medium text-ink";
+  if (text.startsWith("★ ")) return "font-medium text-accent-light";
+  if (/^\[[^\]]+\]/.test(text)) return "text-ink";
+  return "text-ink-secondary";
+}
+
+/**
+ * Camada BUILD — Terminal interativo seguro para consulta direta do portfólio.
+ * Suporta autocomplete (Tab), histórico (↑↓), sugestões clicáveis e links diretos.
+ */
 export function TerminalApp() {
   const { t, locale, setLocale } = useI18n();
   const wm = useWindows();
   const [entries, setEntries] = useState<Entry[]>([{ id: 0, kind: "welcome" }]);
+  const [suggestions, setSuggestions] = useState<string[]>(INITIAL_SUGGESTIONS);
   const [value, setValue] = useState("");
   const history = useRef<string[]>([]);
-  const cursor = useRef<number | null>(null); // posição no histórico (null = linha nova)
+  const cursor = useRef<number | null>(null);
   const nextId = useRef(1);
   const input = useRef<HTMLInputElement>(null);
   const end = useRef<HTMLDivElement>(null);
 
-  // Efeitos de filhos rodam antes dos do pai: o campo foca primeiro e o WindowFrame,
-  // ao ver o foco já dentro dele, não o rouba. Sem requestAnimationFrame: ele podia
-  // disparar tarde e devolver o foco ao campo depois de a pessoa tê-lo tirado (Esc).
   useEffect(() => {
     input.current?.focus();
   }, []);
@@ -63,18 +97,29 @@ export function TerminalApp() {
       ...items.map((it) => ({ ...it, id: nextId.current++ })),
     ]);
 
-  const submit = () => {
-    const line = value.trim();
+  const execute = (raw: string) => {
+    const line = raw.trim();
     setValue("");
     cursor.current = null;
     if (!line) return;
+
+    const historySnapshot = [...history.current];
     if (history.current[history.current.length - 1] !== line) history.current.push(line);
 
-    const result = runCommand(line, { t, locale, now: new Date() });
+    sound.play("command");
+    const result = runCommand(line, {
+      t,
+      locale,
+      now: new Date(),
+      history: historySnapshot,
+    });
+
     if (result.action?.type === "clear") {
       setEntries([]);
+      setSuggestions(INITIAL_SUGGESTIONS);
       return;
     }
+
     push(
       { kind: "input", text: line },
       ...result.lines.map((text) => ({
@@ -82,14 +127,25 @@ export function TerminalApp() {
         text,
       })),
     );
+
+    if (result.suggestions && result.suggestions.length > 0) {
+      setSuggestions(result.suggestions);
+    }
+
     if (result.action?.type === "open") wm.open(result.action.app);
+    if (result.action?.type === "openProject")
+      wm.openProject(result.action.project, result.action.tab);
     if (result.action?.type === "locale") setLocale(result.action.locale);
+    if (result.action?.type === "tutorial") wm.openTutorial();
+    if (result.action?.type === "resume") wm.openResume();
+    if (result.action?.type === "recruiter") wm.openRecruiter();
+    if (result.action?.type === "intro") introStore.start(true);
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      submit();
+      execute(value);
     } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
       e.preventDefault();
       const h = history.current;
@@ -107,13 +163,16 @@ export function TerminalApp() {
     } else if (e.key === "Tab") {
       e.preventDefault();
       const options = completeCommand(value);
-      if (options.length === 1)
-        setValue(options[0] + (options[0].includes(" ") ? "" : " "));
-      else if (options.length > 1)
+      if (options.length === 1) {
+        const only = options[0];
+        const needsSpace = !only.includes(" ") || only.split(" ").length < 2;
+        setValue(only + (needsSpace ? " " : ""));
+      } else if (options.length > 1) {
         push(
           { kind: "input", text: value },
           { kind: "output", text: options.join("   ") },
         );
+      }
     } else if (e.key.toLowerCase() === "l" && e.ctrlKey) {
       e.preventDefault();
       setEntries([]);
@@ -122,8 +181,10 @@ export function TerminalApp() {
 
   return (
     <div
-      className="flex h-full flex-col bg-black/40 font-mono text-[12.5px] leading-relaxed"
-      onClick={() => input.current?.focus()}
+      className="flex h-full flex-col bg-black/45 font-mono text-[12.5px] leading-relaxed"
+      onClick={(e) => {
+        if (!(e.target as HTMLElement).closest("a, button")) input.current?.focus();
+      }}
     >
       <div role="log" aria-live="polite" className="min-h-0 flex-1 overflow-y-auto p-4">
         {entries.map((e) => (
@@ -133,8 +194,10 @@ export function TerminalApp() {
               e.kind === "error"
                 ? "text-red-400"
                 : e.kind === "input"
-                  ? "text-ink"
-                  : "text-ink-secondary"
+                  ? "mt-2.5 text-ink first:mt-0"
+                  : e.kind === "output"
+                    ? outputLineClass(e.text)
+                    : ""
             }
           >
             {e.kind === "welcome" ? (
@@ -152,6 +215,27 @@ export function TerminalApp() {
         ))}
         <div ref={end} />
       </div>
+
+      {/* Sugestões contextuais clicáveis */}
+      <div
+        aria-label={t("terminal.suggestionsLabel")}
+        className="flex shrink-0 flex-wrap gap-1.5 border-t border-line/35 bg-white/[0.015] px-3 py-2"
+      >
+        {suggestions.map((cmd) => (
+          <button
+            key={cmd}
+            type="button"
+            onClick={() => {
+              execute(cmd);
+              input.current?.focus();
+            }}
+            className="rounded-md border border-line/60 bg-white/[0.03] px-2 py-0.5 text-[11px] text-ink-secondary transition-colors hover:border-accent/70 hover:text-accent"
+          >
+            {cmd}
+          </button>
+        ))}
+      </div>
+
       <div className="shrink-0 border-t border-line/40 p-3">
         <label className="flex items-center gap-2">
           <span aria-hidden className="shrink-0 text-accent">

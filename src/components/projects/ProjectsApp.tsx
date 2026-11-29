@@ -1,29 +1,69 @@
 "use client";
 
 import { useState, type KeyboardEvent } from "react";
-import { Info } from "lucide-react";
+import {
+  Code2,
+  ExternalLink as ExternalLinkIcon,
+  FileText,
+  Info,
+  Layers,
+  PlayCircle,
+  RefreshCw,
+} from "lucide-react";
 import { Chip, Eyebrow, ExternalLink, buttonClass } from "@/components/interface/ui";
-import { projects } from "@/data/projects";
+import { useWindows } from "@/contexts/WindowManager";
+import { complementaryProjects, featuredProjects, projects } from "@/data/projects";
+import { useGithubRepos } from "@/hooks/useGithubRepos";
 import { useI18n } from "@/i18n/I18nProvider";
 import type { TKey } from "@/i18n";
-import type { Project, ProjectModule } from "@/types/content";
+import type { Project, ProjectId, ProjectViewTab } from "@/types/content";
+import { ArchitectureExplorer } from "./ArchitectureExplorer";
 import { GithubPanel } from "./GithubPanel";
+import { ProjectDemo } from "./ProjectDemos";
 
-const TABS = [...projects.map((p) => p.id), "github"] as const;
+const TABS = [
+  ...featuredProjects.map((p) => p.id),
+  ...complementaryProjects.map((p) => p.id),
+  "github",
+] as const;
+
 type TabId = (typeof TABS)[number];
 
-/** Notas por módulo que existem nos dicionários (VISCONF e Techlyst). */
-const MODULE_NOTES: Partial<Record<ProjectModule["id"], TKey[]>> = {
-  visconf: ["projects.flow.modules.visconf.note1", "projects.flow.modules.visconf.note2"],
-  techlyst: ["projects.flow.modules.techlyst.note1"],
-};
+const textKey = (
+  p: Project,
+  field:
+    | "tagline"
+    | "summary"
+    | "problem"
+    | "solution"
+    | "features"
+    | "participation"
+    | "results",
+) => `projects.${p.textKey}.${field}` as TKey;
 
-const textKey = (p: Project, field: "tagline" | "summary") =>
-  `projects.${p.textKey}.${field}` as TKey;
-
+/**
+ * Project Explorer — estudo de caso completo com separação explícita de:
+ * - Overview (estudo de caso)
+ * - Architecture (fluxo interativo clicável)
+ * - Live Demo (deploy verificado ou simulação conceitual transparente)
+ * - Source Code (integração GitHub com atualização manual + metadados)
+ */
 export function ProjectsApp() {
   const { t } = useI18n();
-  const [tab, setTab] = useState<TabId>("flow");
+  const { activeProject, activeProjectTab, setActiveProject, setActiveProjectTab } =
+    useWindows();
+  const [showGithub, setShowGithub] = useState(false);
+
+  const tab: TabId = showGithub ? "github" : activeProject;
+
+  const selectTab = (id: TabId) => {
+    if (id === "github") {
+      setShowGithub(true);
+    } else {
+      setShowGithub(false);
+      setActiveProject(id as ProjectId, "overview");
+    }
+  };
 
   // Navegação por setas entre abas (padrão WAI-ARIA tabs).
   const onTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -41,7 +81,7 @@ export function ProjectsApp() {
     if (next === null) return;
     e.preventDefault();
     const id = TABS[(next + TABS.length) % TABS.length];
-    setTab(id);
+    selectTab(id);
     document.getElementById(`ptab-${id}`)?.focus();
   };
 
@@ -53,32 +93,72 @@ export function ProjectsApp() {
         role="tablist"
         aria-label={t("projects.tabsLabel")}
         onKeyDown={onTabKey}
-        className="flex shrink-0 gap-1 overflow-x-auto border-b border-line/40 px-3 pt-2"
+        className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-line/45 px-3 pt-2"
       >
-        {TABS.map((id) => {
-          const active = id === tab;
-          const label =
-            id === "github" ? "GitHub" : projects.find((p) => p.id === id)!.name;
+        {featuredProjects.map((p) => {
+          const active = tab === p.id;
           return (
             <button
-              key={id}
-              id={`ptab-${id}`}
+              key={p.id}
+              id={`ptab-${p.id}`}
               role="tab"
               type="button"
               aria-selected={active}
               aria-controls="ppanel"
               tabIndex={active ? 0 : -1}
-              onClick={() => setTab(id)}
-              className={`shrink-0 rounded-t-lg border-b-2 px-3 py-2 text-xs whitespace-nowrap transition-colors ${
+              onClick={() => selectTab(p.id)}
+              className={`shrink-0 rounded-t-lg border-b-2 px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
                 active
                   ? "border-accent text-ink"
                   : "border-transparent text-ink-secondary hover:text-ink"
               }`}
             >
-              {label}
+              {p.name}
             </button>
           );
         })}
+
+        <span aria-hidden className="mx-1 h-4 w-px shrink-0 bg-line/60" />
+
+        {complementaryProjects.map((p) => {
+          const active = tab === p.id;
+          return (
+            <button
+              key={p.id}
+              id={`ptab-${p.id}`}
+              role="tab"
+              type="button"
+              aria-selected={active}
+              aria-controls="ppanel"
+              tabIndex={active ? 0 : -1}
+              onClick={() => selectTab(p.id)}
+              className={`shrink-0 rounded-t-lg border-b-2 px-2.5 py-2 text-xs whitespace-nowrap transition-colors ${
+                active
+                  ? "border-accent text-ink"
+                  : "border-transparent text-ink-muted hover:text-ink-secondary"
+              }`}
+            >
+              {p.name}
+            </button>
+          );
+        })}
+
+        <button
+          id="ptab-github"
+          role="tab"
+          type="button"
+          aria-selected={tab === "github"}
+          aria-controls="ppanel"
+          tabIndex={tab === "github" ? 0 : -1}
+          onClick={() => selectTab("github")}
+          className={`shrink-0 rounded-t-lg border-b-2 px-2.5 py-2 text-xs whitespace-nowrap transition-colors ${
+            tab === "github"
+              ? "border-accent text-ink"
+              : "border-transparent text-ink-muted hover:text-ink-secondary"
+          }`}
+        >
+          GitHub
+        </button>
       </div>
 
       <div
@@ -95,165 +175,399 @@ export function ProjectsApp() {
             </div>
           </>
         ) : project ? (
-          project.modules ? (
-            <FlowDetail project={project} />
-          ) : (
-            <SimpleDetail project={project} />
-          )
+          <ProjectExplorerView
+            project={project}
+            subtab={activeProjectTab}
+            onChangeSubtab={setActiveProjectTab}
+          />
         ) : null}
       </div>
     </div>
   );
 }
 
-function Header({ project }: { project: Project }) {
+function ProjectExplorerView({
+  project,
+  subtab,
+  onChangeSubtab,
+}: {
+  project: Project;
+  subtab: ProjectViewTab;
+  onChangeSubtab: (tab: ProjectViewTab) => void;
+}) {
   const { t } = useI18n();
+  const statusAccent =
+    project.status === "awarded" || project.status === "active"
+      ? "border-accent/50 bg-accent/12 text-accent-light"
+      : project.status === "live"
+        ? "border-success/45 bg-success/10 text-success"
+        : "border-line/70 bg-white/[0.04] text-ink-secondary";
+
+  const availableTabs: Array<{
+    id: ProjectViewTab;
+    label: string;
+    icon: typeof FileText;
+  }> = [
+    { id: "overview", label: t("projects.subtabs.overview"), icon: FileText },
+    ...(project.architectureAvailable
+      ? [
+          {
+            id: "architecture" as const,
+            label: t("projects.subtabs.architecture"),
+            icon: Layers,
+          },
+        ]
+      : []),
+    ...(project.demo || project.demoUrl
+      ? [{ id: "demo" as const, label: t("projects.subtabs.demo"), icon: PlayCircle }]
+      : []),
+    { id: "source", label: t("projects.subtabs.source"), icon: Code2 },
+  ];
+
+  const effectiveTab = availableTabs.some((x) => x.id === subtab) ? subtab : "overview";
+
   return (
-    <header className="space-y-1">
-      <Eyebrow>{t(`projects.kinds.${project.kind}`)}</Eyebrow>
-      <h3 className="font-display text-2xl font-semibold text-ink">{project.name}</h3>
-      <p className="text-sm text-ink-secondary">{t(textKey(project, "tagline"))}</p>
-    </header>
+    <article className="space-y-5">
+      {/* Cabeçalho do projeto */}
+      <header className="relative overflow-hidden rounded-xl border border-line/60 bg-gradient-to-br from-white/[0.04] via-black/40 to-accent/[0.07] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Eyebrow>{t(`projects.kinds.${project.kind}`)}</Eyebrow>
+          <span
+            className={`rounded-md border px-2 py-0.5 font-mono text-[10px] ${statusAccent}`}
+          >
+            {t(`projects.statuses.${project.status}`)}
+          </span>
+        </div>
+        <h3 className="mt-2 font-display text-2xl font-semibold text-ink">
+          {project.name}
+        </h3>
+        <p className="mt-0.5 text-sm text-ink-secondary">
+          {t(textKey(project, "tagline"))}
+        </p>
+
+        {/* Sub-navegação do Project Explorer: Overview · Architecture · Live Demo · Source Code */}
+        <div
+          role="group"
+          aria-label={t("projects.subtabs.label")}
+          className="mt-3.5 flex flex-wrap gap-1.5"
+        >
+          {availableTabs.map((item) => {
+            const Icon = item.icon;
+            const active = effectiveTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => onChangeSubtab(item.id)}
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-[11px] transition-all active:scale-[0.98] ${
+                  active
+                    ? "border-accent bg-accent/18 text-ink"
+                    : "border-line/60 bg-black/35 text-ink-secondary hover:border-accent/55 hover:text-ink"
+                }`}
+              >
+                <Icon
+                  aria-hidden
+                  className={`size-3.5 ${active ? "text-accent" : "text-ink-muted"}`}
+                />
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+      </header>
+
+      {effectiveTab === "overview" && (
+        <ProjectOverviewTab project={project} onChangeSubtab={onChangeSubtab} />
+      )}
+
+      {effectiveTab === "architecture" && <ArchitectureExplorer project={project} />}
+
+      {effectiveTab === "demo" && (
+        <ProjectDemoTab project={project} onChangeSubtab={onChangeSubtab} />
+      )}
+
+      {effectiveTab === "source" && <ProjectSourceTab project={project} />}
+    </article>
   );
 }
 
-function SimpleDetail({ project }: { project: Project }) {
+function ProjectOverviewTab({
+  project,
+  onChangeSubtab,
+}: {
+  project: Project;
+  onChangeSubtab: (tab: ProjectViewTab) => void;
+}) {
   const { t } = useI18n();
   return (
-    <div className="space-y-4">
-      <Header project={project} />
+    <div className="space-y-5">
       <p className="text-sm leading-relaxed text-ink">{t(textKey(project, "summary"))}</p>
-      {project.kind === "fork" && (
+
+      {project.id === "flow" && (
         <p
           role="note"
           className="flex gap-2 rounded-lg border border-accent/40 bg-accent/5 p-3 text-xs text-ink-secondary"
         >
           <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-          {t("projects.pip.credit")}
+          {t("projects.flow.notice")}
         </p>
       )}
-      <div className="flex flex-wrap gap-2">
-        <ExternalLink
-          href={project.repository}
-          newTabLabel={t("common.newTab")}
-          className={buttonClass}
-        >
-          {t("common.viewRepo")}
-        </ExternalLink>
-        {project.originalRepository && (
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <section className="space-y-1 rounded-xl border border-line/50 bg-white/[0.02] p-3.5">
+          <Eyebrow>{t("projects.labels.problem")}</Eyebrow>
+          <p className="text-xs leading-relaxed text-ink-secondary">
+            {t(textKey(project, "problem"))}
+          </p>
+        </section>
+        <section className="space-y-1 rounded-xl border border-line/50 bg-white/[0.02] p-3.5">
+          <Eyebrow>{t("projects.labels.solution")}</Eyebrow>
+          <p className="text-xs leading-relaxed text-ink-secondary">
+            {t(textKey(project, "solution"))}
+          </p>
+        </section>
+      </div>
+
+      {/* Resumo visual / módulos */}
+      <ProjectDemo project={project} />
+
+      <section className="space-y-1.5">
+        <Eyebrow>{t("projects.labels.features")}</Eyebrow>
+        <p className="text-xs leading-relaxed text-ink-secondary">
+          {t(textKey(project, "features"))}
+        </p>
+      </section>
+
+      <section aria-label={t("projects.labels.technologies")} className="space-y-2">
+        <Eyebrow>{t("projects.labels.technologies")}</Eyebrow>
+        <ul className="flex flex-wrap gap-1.5">
+          {project.technologies.map((name) => (
+            <li key={name}>
+              <Chip>{name}</Chip>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <section className="space-y-1 rounded-xl border border-line/50 bg-white/[0.02] p-3.5">
+          <Eyebrow>{t("projects.labels.participation")}</Eyebrow>
+          <p className="text-xs leading-relaxed text-ink-secondary">
+            {t(textKey(project, "participation"))}
+          </p>
+        </section>
+        <section className="space-y-1 rounded-xl border border-accent/35 bg-accent/[0.04] p-3.5">
+          <Eyebrow>{t("projects.labels.results")}</Eyebrow>
+          <p className="text-xs leading-relaxed text-ink">
+            {t(textKey(project, "results"))}
+          </p>
+        </section>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div className="flex flex-wrap gap-2">
           <ExternalLink
-            href={project.originalRepository}
+            href={project.repository}
             newTabLabel={t("common.newTab")}
             className={buttonClass}
           >
-            {t("projects.labels.original")}
+            {t("common.viewRepo")}
           </ExternalLink>
+          {project.architectureAvailable && (
+            <button
+              type="button"
+              onClick={() => onChangeSubtab("architecture")}
+              className={buttonClass}
+            >
+              <Layers aria-hidden className="size-3.5 text-accent" />
+              {t("projects.explorer.openArchitecture")}
+            </button>
+          )}
+          {project.demoUrl && (
+            <ExternalLink
+              href={project.demoUrl}
+              newTabLabel={t("common.newTab")}
+              className={buttonClass}
+            >
+              {t("projects.explorer.openLiveDemo")}
+            </ExternalLink>
+          )}
+        </div>
+        {project.id === "flow" && (
+          <p className="text-[11px] text-ink-muted">{t("projects.flow.resultsNote")}</p>
         )}
       </div>
     </div>
   );
 }
 
-function FlowDetail({ project }: { project: Project }) {
+function ProjectDemoTab({
+  project,
+  onChangeSubtab,
+}: {
+  project: Project;
+  onChangeSubtab: (tab: ProjectViewTab) => void;
+}) {
   const { t } = useI18n();
-  const modules = project.modules!;
-  const [moduleId, setModuleId] = useState<ProjectModule["id"]>(modules[0].id);
-  const current = modules.find((m) => m.id === moduleId)!;
-  const base = `projects.flow.modules.${current.id}` as const;
-  const notes = MODULE_NOTES[current.id] ?? [];
+  const badgeLabel =
+    project.deploymentStatus === "live"
+      ? t("projects.explorer.liveBadge")
+      : project.deploymentStatus === "local-cli"
+        ? t("projects.explorer.localCliBadge")
+        : t("projects.explorer.conceptualBadge");
 
   return (
-    <div className="space-y-5">
-      <Header project={project} />
-      <p className="text-sm leading-relaxed text-ink">{t("projects.flow.summary")}</p>
-
-      <p
-        role="note"
-        className="flex gap-2 rounded-lg border border-accent/40 bg-accent/5 p-3 text-xs text-ink-secondary"
-      >
-        <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-        {t("projects.flow.notice")}
-      </p>
-
-      {project.technologies && (
-        <section aria-label={t("projects.labels.technologies")} className="space-y-2">
-          <Eyebrow>{t("projects.labels.technologies")}</Eyebrow>
-          <ul className="flex flex-wrap gap-1.5">
-            {project.technologies.map((name) => (
-              <li key={name}>
-                <Chip>{name}</Chip>
-              </li>
-            ))}
-            <li>
-              <Chip>{t("projects.labels.parallel")}</Chip>
-            </li>
-          </ul>
-        </section>
-      )}
-
-      <section aria-label={t("projects.labels.modules")} className="space-y-2">
-        <Eyebrow>
-          {t("projects.labels.modules")} · {modules.length}
-        </Eyebrow>
-        <ul className="grid grid-cols-2 gap-2">
-          {modules.map((m, i) => {
-            const active = m.id === moduleId;
-            return (
-              <li key={m.id}>
-                <button
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setModuleId(m.id)}
-                  className={`w-full rounded-lg border p-3 text-left transition-colors ${
-                    active
-                      ? "border-accent bg-accent/10"
-                      : "border-line/50 bg-white/[0.02] hover:border-accent/60"
-                  }`}
-                >
-                  <span className="block font-mono text-[10px] text-accent">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="block text-sm text-ink">{m.name}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <section
-        aria-live="polite"
-        className="space-y-3 rounded-lg border border-line/50 bg-white/[0.02] p-4"
-      >
-        <h4 className="font-display text-lg text-ink">{current.name}</h4>
-        <div>
-          <p className="text-[11px] text-ink-muted">{t("projects.labels.application")}</p>
-          <p className="text-sm text-ink-secondary">{t(`${base}.application` as TKey)}</p>
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line/55 bg-white/[0.02] px-3.5 py-2.5">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <span
+            className={`inline-block shrink-0 rounded border px-2 py-0.5 font-mono text-[10px] ${
+              project.deploymentStatus === "live"
+                ? "border-success/45 bg-success/10 text-success"
+                : "border-accent/40 bg-accent/10 text-accent-light"
+            }`}
+          >
+            {badgeLabel}
+          </span>
+          <p className="text-xs text-ink-secondary">
+            {project.demoUrl ? project.demoUrl : t("projects.explorer.noHostedDemo")}
+          </p>
         </div>
-        <div>
-          <p className="text-[11px] text-ink-muted">{t("projects.labels.result")}</p>
-          <p className="font-mono text-sm text-accent">{t(`${base}.result` as TKey)}</p>
+        <div className="flex shrink-0 flex-wrap gap-2">
+          {project.demoUrl && (
+            <ExternalLink
+              href={project.demoUrl}
+              newTabLabel={t("common.newTab")}
+              className={buttonClass}
+            >
+              {t("projects.explorer.openLiveDemo")}
+            </ExternalLink>
+          )}
+          {project.architectureAvailable && (
+            <button
+              type="button"
+              onClick={() => onChangeSubtab("architecture")}
+              className={buttonClass}
+            >
+              <Layers aria-hidden className="size-3.5 text-accent" />
+              {t("projects.explorer.openArchitecture")}
+            </button>
+          )}
         </div>
-        {notes.length > 0 && (
-          <div>
-            <p className="text-[11px] text-ink-muted">{t("projects.labels.notes")}</p>
-            <ul className="list-disc space-y-0.5 pl-4 text-sm text-ink-secondary">
-              {notes.map((n) => (
-                <li key={n}>{t(n)}</li>
-              ))}
-            </ul>
+      </div>
+
+      <ProjectDemo project={project} />
+    </div>
+  );
+}
+
+function ProjectSourceTab({ project }: { project: Project }) {
+  const { t, locale } = useI18n();
+  const { result, refreshing, refresh } = useGithubRepos();
+
+  const fmt = (iso: string, opts: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(locale, opts).format(new Date(iso));
+
+  const liveRepo =
+    result && result.status !== "error"
+      ? result.repos.find((r) => r.name.toLowerCase() === project.repoName.toLowerCase())
+      : undefined;
+
+  const statusLine =
+    result === null
+      ? t("github.loading")
+      : result.status === "ok"
+        ? result.source === "live"
+          ? t("projects.explorer.sourceLive")
+          : t("projects.explorer.sourceCache")
+        : result.status === "stale"
+          ? t("github.stale", {
+              when: fmt(result.fetchedAt, { dateStyle: "medium", timeStyle: "short" }),
+            })
+          : t("projects.explorer.repoNotFound");
+
+  return (
+    <div className="space-y-4">
+      <section className="space-y-3 rounded-xl border border-line/60 bg-white/[0.02] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-0.5">
+            <Eyebrow>{t("projects.explorer.repoStatus")}</Eyebrow>
+            <p className="font-mono text-xs text-ink">{project.repoName}</p>
+            <p className="text-[11px] text-ink-secondary">{statusLine}</p>
           </div>
-        )}
-      </section>
-      <p className="text-[11px] text-ink-muted">{t("projects.flow.resultsNote")}</p>
+          <button
+            type="button"
+            disabled={refreshing}
+            onClick={refresh}
+            className={`${buttonClass} disabled:opacity-60`}
+          >
+            <RefreshCw
+              aria-hidden
+              className={`size-3.5 text-accent ${refreshing ? "animate-spin" : ""}`}
+            />
+            {refreshing
+              ? t("projects.explorer.updating")
+              : t("projects.explorer.updateFromGithub")}
+          </button>
+        </div>
 
-      <ExternalLink
-        href={project.repository}
-        newTabLabel={t("common.newTab")}
-        className={buttonClass}
-      >
-        {t("common.viewRepo")}
-      </ExternalLink>
+        {project.id === "visconf" && (
+          <p className="flex gap-2 rounded-lg border border-accent/35 bg-accent/[0.05] p-2.5 text-xs text-ink-secondary">
+            <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
+            {t("projects.explorer.visconfRepoNote")}
+          </p>
+        )}
+
+        <dl className="grid gap-3 rounded-lg border border-line/50 bg-black/35 p-3.5 text-xs sm:grid-cols-2">
+          <div>
+            <dt className="font-mono text-[10px] text-ink-muted uppercase">
+              {t("projects.explorer.repoLanguage")}
+            </dt>
+            <dd className="mt-0.5 text-ink">
+              {liveRepo?.language ?? project.technologies[0]}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-mono text-[10px] text-ink-muted uppercase">
+              {t("projects.explorer.repoUpdated")}
+            </dt>
+            <dd className="mt-0.5 font-mono text-ink">
+              {liveRepo?.updatedAt
+                ? fmt(liveRepo.updatedAt, { dateStyle: "medium" })
+                : "—"}
+            </dd>
+          </div>
+          {liveRepo?.description && (
+            <div className="sm:col-span-2">
+              <dt className="font-mono text-[10px] text-ink-muted uppercase">
+                {t("projects.explorer.repoDescription")}
+              </dt>
+              <dd className="mt-0.5 text-ink-secondary">{liveRepo.description}</dd>
+            </div>
+          )}
+        </dl>
+
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <ExternalLink
+            href={liveRepo?.url ?? project.repository}
+            newTabLabel={t("common.newTab")}
+            className={buttonClass}
+          >
+            {t("common.viewRepo")}
+          </ExternalLink>
+          {(liveRepo?.homepage ?? project.demoUrl) && (
+            <ExternalLink
+              href={(liveRepo?.homepage ?? project.demoUrl)!}
+              newTabLabel={t("common.newTab")}
+              className={buttonClass}
+            >
+              <ExternalLinkIcon aria-hidden className="size-3.5 text-accent" />
+              {t("projects.explorer.openLiveDemo")}
+            </ExternalLink>
+          )}
+        </div>
+      </section>
     </div>
   );
 }

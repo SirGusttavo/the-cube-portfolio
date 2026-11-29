@@ -16,6 +16,7 @@ const apiRepo = (over: Record<string, unknown> = {}) => ({
   language: "Python",
   pushed_at: "2026-10-01T10:00:00Z",
   updated_at: "2026-09-01T10:00:00Z",
+  homepage: null,
   fork: false,
   stars: 999, // campo ignorado
   ...over,
@@ -41,19 +42,22 @@ const sample: RepoSummary[] = [
     updatedAt: "2026-01-01T00:00:00Z",
     description: null,
     language: null,
+    homepage: null,
     fork: false,
   },
 ];
 
 describe("normalizeRepos", () => {
-  it("mantém só os campos esperados e ordena do mais recente ao mais antigo", () => {
+  it("mantém só os campos esperados (incluindo homepage válida e fork) e ordena do mais recente ao mais antigo", () => {
     const out = normalizeRepos([
       apiRepo({
         name: "velho",
         html_url: "https://github.com/u/velho",
         pushed_at: "2025-01-01T00:00:00Z",
       }),
-      apiRepo(),
+      apiRepo({
+        homepage: "https://the-cube-portfolio.vercel.app",
+      }),
     ]);
     expect(out.map((r) => r.name)).toEqual(["python_automation_process", "velho"]);
     expect(out[0]).toEqual({
@@ -62,6 +66,7 @@ describe("normalizeRepos", () => {
       description: "FLOW",
       language: "Python",
       updatedAt: "2026-10-01T10:00:00Z",
+      homepage: "https://the-cube-portfolio.vercel.app",
       fork: false,
     });
   });
@@ -80,10 +85,28 @@ describe("normalizeRepos", () => {
     ).toEqual([]);
   });
 
-  it("aceita descrição e linguagem nulas", () => {
-    const [r] = normalizeRepos([apiRepo({ description: null, language: null })]);
+  it("sanitiza homepage inválida para null e aceita descrição/linguagem nulas", () => {
+    const [r] = normalizeRepos([
+      apiRepo({ description: null, language: null, homepage: "javascript:alert(1)" }),
+    ]);
     expect(r.description).toBeNull();
     expect(r.language).toBeNull();
+    expect(r.homepage).toBeNull();
+  });
+
+  it("preserva indicador explícito de fork para exibição transparente na aba GitHub", () => {
+    const out = normalizeRepos([
+      apiRepo({ name: "synapse", html_url: "https://github.com/SirGusttavo/synapse" }),
+      apiRepo({
+        name: "forked-tool",
+        html_url: "https://github.com/SirGusttavo/forked-tool",
+        fork: true,
+      }),
+    ]);
+    expect(out.map((r) => ({ name: r.name, fork: r.fork }))).toEqual([
+      { name: "synapse", fork: false },
+      { name: "forked-tool", fork: true },
+    ]);
   });
 });
 
@@ -97,10 +120,11 @@ describe("fetchGithubRepos (servidor)", () => {
     expect(fetchFn.mock.calls[0][1].headers.Authorization).toBeUndefined();
   });
 
-  it("usa o token só quando configurado no servidor", async () => {
+  it("usa o token só quando configurado no servidor e aceita bypassCache", async () => {
     const fetchFn = vi.fn().mockResolvedValue(json([]));
-    await fetchGithubRepos(fetchFn, { ...opts, token: "t0k3n" });
+    await fetchGithubRepos(fetchFn, { ...opts, token: "t0k3n", bypassCache: true });
     expect(fetchFn.mock.calls[0][1].headers.Authorization).toBe("Bearer t0k3n");
+    expect(fetchFn.mock.calls[0][1].cache).toBe("no-store");
   });
 
   it("reconhece o limite de requisições (403 com remaining=0, resposta real do GitHub)", async () => {
@@ -164,12 +188,12 @@ describe("loadRepos (cliente)", () => {
     storage = memoryStorage();
   });
 
-  it("busca, devolve e grava no cache", async () => {
+  it("busca, devolve (source: live) e grava no cache", async () => {
     const fetchFn = vi
       .fn()
       .mockResolvedValue(json({ repos: sample, fetchedAt: "2026-11-12T11:59:00Z" }));
     const r = await loadRepos({ fetchFn, storage, now });
-    expect(r).toMatchObject({ status: "ok", repos: sample });
+    expect(r).toMatchObject({ status: "ok", source: "live", repos: sample });
     expect(JSON.parse(storage.data[CACHE_KEY]).fetchedAt).toBe("2026-11-12T11:59:00Z");
   });
 
@@ -180,8 +204,24 @@ describe("loadRepos (cliente)", () => {
     });
     const fetchFn = vi.fn();
     const r = await loadRepos({ fetchFn, storage, now });
-    expect(r.status).toBe("ok");
+    expect(r).toMatchObject({ status: "ok", source: "cache" });
     expect(fetchFn).not.toHaveBeenCalled();
+  });
+
+  it("force: true ignora cache fresco e solicita /api/github/repos?refresh=1", async () => {
+    storage.data[CACHE_KEY] = JSON.stringify({
+      repos: sample,
+      fetchedAt: new Date(now - 5_000).toISOString(),
+    });
+    const fetchFn = vi
+      .fn()
+      .mockResolvedValue(json({ repos: sample, fetchedAt: "2026-11-12T12:00:00Z" }));
+    const r = await loadRepos({ fetchFn, storage, now, force: true });
+    expect(fetchFn).toHaveBeenCalledWith(
+      "/api/github/repos?refresh=1",
+      expect.objectContaining({ cache: "no-store" }),
+    );
+    expect(r).toMatchObject({ status: "ok", source: "live", repos: sample });
   });
 
   it("cache vencido + rede ok: atualiza", async () => {
@@ -194,6 +234,7 @@ describe("loadRepos (cliente)", () => {
       .mockResolvedValue(json({ repos: sample, fetchedAt: "2026-11-12T12:00:00Z" }));
     expect(await loadRepos({ fetchFn, storage, now })).toMatchObject({
       status: "ok",
+      source: "live",
       repos: sample,
     });
   });
@@ -228,7 +269,6 @@ describe("loadRepos (cliente)", () => {
 
   it("cache corrompido ou storage indisponível não quebra", async () => {
     storage.data[CACHE_KEY] = "{not json";
-    // Response só pode ser lida uma vez: cada chamada precisa de uma resposta nova.
     const fetchFn = vi
       .fn()
       .mockImplementation(() =>

@@ -3,13 +3,10 @@
  *
  * Camadas:
  *  1. servidor (`fetchGithubRepos`, usado pelo Route Handler): cache de 1 h no
- *     Next, então o GitHub recebe ~1 requisição/hora, não uma por visitante.
- *     Token opcional só em variável de ambiente do servidor; nunca no frontend.
- *  2. cliente (`loadRepos`): cache em localStorage, tolerância a falhas e
- *     dados antigos como reserva. O portfólio nunca depende da API.
- *
- * Contexto: sem token a cota é de 60 req/h por IP, compartilhada por quem está
- * atrás da mesma rede (empresa, faculdade). Chamar do navegador seria frágil.
+ *     Next por padrão; atualização manual (`?refresh=1`) bypassa o cache com
+ *     cooldown de segurança no servidor. Token opcional só no servidor.
+ *  2. cliente (`loadRepos`): cache em localStorage (1 h), opção `force: true`
+ *     para `UPDATE FROM GITHUB`, tolerância a falhas e fallback para cache antigo.
  */
 
 export interface RepoSummary {
@@ -18,6 +15,7 @@ export interface RepoSummary {
   language: string | null;
   updatedAt: string;
   url: string;
+  homepage: string | null;
   fork: boolean;
 }
 
@@ -30,6 +28,12 @@ export const REPOS_ENDPOINT = "/api/github/repos";
 const isObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null;
 const str = (v: unknown): string | null => (typeof v === "string" ? v : null);
+
+function validHttpsUrl(v: unknown): string | null {
+  const s = str(v)?.trim();
+  if (!s) return null;
+  return /^https:\/\/[^\s]+$/.test(s) ? s : null;
+}
 
 /** Valida e reduz a resposta da API. Entradas malformadas são descartadas, nunca inventadas. */
 export function normalizeRepos(json: unknown): RepoSummary[] {
@@ -47,6 +51,7 @@ export function normalizeRepos(json: unknown): RepoSummary[] {
       updatedAt,
       description: str(item.description),
       language: str(item.language),
+      homepage: validHttpsUrl(item.homepage),
       fork: item.fork === true,
     });
   }
@@ -66,7 +71,7 @@ export type ServerResult =
 
 export async function fetchGithubRepos(
   fetchFn: FetchFn,
-  opts: { base: string; user: string; token?: string },
+  opts: { base: string; user: string; token?: string; bypassCache?: boolean },
 ): Promise<ServerResult> {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
@@ -78,10 +83,9 @@ export async function fetchGithubRepos(
   try {
     res = await fetchFn(
       `${opts.base}/users/${encodeURIComponent(opts.user)}/repos?per_page=100&sort=pushed`,
-      {
-        headers,
-        next: { revalidate: 3600 },
-      },
+      opts.bypassCache
+        ? { headers, cache: "no-store" }
+        : { headers, next: { revalidate: 3600 } },
     );
   } catch {
     return { ok: false, code: "network", status: 0 };
@@ -90,7 +94,11 @@ export async function fetchGithubRepos(
   if (!res.ok) {
     const exhausted = res.headers.get("x-ratelimit-remaining") === "0";
     const limited = res.status === 429 || (res.status === 403 && exhausted);
-    return { ok: false, code: limited ? "rate_limited" : "upstream", status: res.status };
+    return {
+      ok: false,
+      code: limited ? "rate_limited" : "upstream",
+      status: res.status,
+    };
   }
   try {
     return { ok: true, repos: normalizeRepos(await res.json()) };
@@ -107,8 +115,18 @@ export interface KeyValueStorage {
 }
 
 export type GithubResult =
-  | { status: "ok"; repos: RepoSummary[]; fetchedAt: string }
-  | { status: "stale"; repos: RepoSummary[]; fetchedAt: string; error: GithubErrorCode }
+  | {
+      status: "ok";
+      repos: RepoSummary[];
+      fetchedAt: string;
+      source: "live" | "cache";
+    }
+  | {
+      status: "stale";
+      repos: RepoSummary[];
+      fetchedAt: string;
+      error: GithubErrorCode;
+    }
   | { status: "error"; error: GithubErrorCode };
 
 interface CacheEntry {
@@ -132,19 +150,24 @@ function readCache(storage: KeyValueStorage | null): CacheEntry | null {
       ? null
       : { repos, fetchedAt: parsed.fetchedAt };
   } catch {
-    return null; // cache corrompido ou storage bloqueado: ignora
+    return null;
   }
 }
 
-/** Reaproveita o validador exigindo o formato de saída (já normalizado). */
 function normalizeCached(items: unknown[]): RepoSummary[] {
-  return items.filter(
-    (r): r is RepoSummary =>
-      isObject(r) &&
-      typeof r.name === "string" &&
-      typeof r.url === "string" &&
-      typeof r.updatedAt === "string",
-  );
+  return items
+    .filter(
+      (r): r is RepoSummary =>
+        isObject(r) &&
+        typeof r.name === "string" &&
+        typeof r.url === "string" &&
+        typeof r.updatedAt === "string",
+    )
+    .map((r) => ({
+      ...r,
+      homepage: validHttpsUrl(r.homepage),
+      fork: r.fork === true,
+    }));
 }
 
 function writeCache(storage: KeyValueStorage | null, entry: CacheEntry) {
@@ -161,17 +184,30 @@ export async function loadRepos(opts: {
   now?: number;
   endpoint?: string;
   signal?: AbortSignal;
+  /** Quando true (`UPDATE FROM GITHUB`), ignora o cache local e solicita atualização real. */
+  force?: boolean;
 }): Promise<GithubResult> {
   const now = opts.now ?? Date.now();
   const cached = readCache(opts.storage);
-  if (cached && now - Date.parse(cached.fetchedAt) < CACHE_TTL_MS) {
-    return { status: "ok", repos: cached.repos, fetchedAt: cached.fetchedAt };
+  if (!opts.force && cached && now - Date.parse(cached.fetchedAt) < CACHE_TTL_MS) {
+    return {
+      status: "ok",
+      repos: cached.repos,
+      fetchedAt: cached.fetchedAt,
+      source: "cache",
+    };
   }
+
+  const baseEndpoint = opts.endpoint ?? REPOS_ENDPOINT;
+  const targetUrl = opts.force
+    ? `${baseEndpoint}${baseEndpoint.includes("?") ? "&" : "?"}refresh=1`
+    : baseEndpoint;
 
   let error: GithubErrorCode = "network";
   try {
-    const res = await opts.fetchFn(opts.endpoint ?? REPOS_ENDPOINT, {
+    const res = await opts.fetchFn(targetUrl, {
       signal: opts.signal,
+      cache: opts.force ? "no-store" : "default",
     });
     if (res.ok) {
       const body: unknown = await res.json();
@@ -182,7 +218,7 @@ export async function loadRepos(opts: {
       ) {
         const entry = { repos: normalizeCached(body.repos), fetchedAt: body.fetchedAt };
         writeCache(opts.storage, entry);
-        return { status: "ok", ...entry };
+        return { status: "ok", ...entry, source: "live" };
       }
       error = "upstream";
     } else {
@@ -193,7 +229,6 @@ export async function loadRepos(opts: {
     error = "network";
   }
 
-  // Falhou: dados antigos (mesmo vencidos) são melhores que tela vazia.
   if (cached)
     return { status: "stale", repos: cached.repos, fetchedAt: cached.fetchedAt, error };
   return { status: "error", error };

@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
 import type { Group } from "three";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { introStore } from "@/lib/cube/introStore";
 import type { FaceId } from "@/types/content";
 import { CameraRig } from "./CameraRig";
 import { CubeBase } from "./CubeBase";
@@ -23,6 +24,12 @@ export function CubeScene({ ariaLabel, onSelectFace }: CubeSceneProps) {
   const touch = useMediaQuery("(pointer: coarse)");
   const root = useRef<HTMLDivElement>(null);
   const cube = useRef<Group>(null);
+
+  // A abertura cinematográfica só dispara quando a cena WebGL está montada;
+  // dispositivos sem WebGL caem no fallback sem atraso.
+  useEffect(() => {
+    introStore.initOnMount();
+  }, []);
 
   return (
     // Elemento focável: recebe arraste, roda e setas. `touch-none` impede o
@@ -43,7 +50,12 @@ export function CubeScene({ ariaLabel, onSelectFace }: CubeSceneProps) {
         <CameraRig />
         <CubeLighting reducedMotion={reducedMotion} />
         <CubeBase />
-        <CubeController target={cube} root={root} reducedMotion={reducedMotion} />
+        <CubeController
+          target={cube}
+          root={root}
+          reducedMotion={reducedMotion}
+          onSelectFace={onSelectFace}
+        />
         <CubeModel
           groupRef={cube}
           reducedMotion={reducedMotion}

@@ -7,15 +7,18 @@ import { useI18n } from "@/i18n/I18nProvider";
 export function Instructions() {
   const { t } = useI18n();
   return (
-    <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.28em] whitespace-nowrap text-ink-secondary uppercase">
+    <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] whitespace-nowrap text-ink-secondary uppercase sm:gap-3 sm:text-[11px] sm:tracking-[0.24em]">
       <ChevronLeft
         aria-hidden
-        className="size-4 animate-nudge text-accent [animation-direction:reverse]"
+        className="size-3.5 animate-nudge text-accent [animation-direction:reverse] sm:size-4"
       />
-      <Mouse aria-hidden className="size-4 pointer-coarse:hidden" />
+      <Mouse aria-hidden className="size-3.5 pointer-coarse:hidden sm:size-4" />
       <span className="pointer-coarse:hidden">{t("cube.drag")}</span>
       <span className="hidden pointer-coarse:inline">{t("cube.swipe")}</span>
-      <ChevronRight aria-hidden className="size-4 animate-nudge text-accent" />
+      <ChevronRight
+        aria-hidden
+        className="size-3.5 animate-nudge text-accent sm:size-4"
+      />
     </p>
   );
 }

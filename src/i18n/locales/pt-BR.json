@@ -1,40 +1,105 @@
 {
   "meta": {
-    "title": "Gustavo Morais — Desenvolvedor",
-    "description": "Desenvolvedor de software em formação, com foco em back-end, automação de processos, integração de sistemas e tratamento de dados."
+    "title": "Gustavo Morais — THE CUBE",
+    "description": "Desenvolvimento Back-end, Automação de Processos e Integração de Sistemas. Portfólio interativo 3D de Gustavo Morais."
   },
   "header": {
-    "role": "Desenvolvedor"
+    "role": "Back-end · Automação · Integração de Sistemas",
+    "shortRole": "Desenvolvedor",
+    "explored": "{count}/6 áreas",
+    "resumeCta": "CV",
+    "resumeAria": "Visualizar currículo em PDF",
+    "recruiterCta": "Recrutador",
+    "recruiterAria": "Abrir Modo Recrutador (resumo objetivo)"
+  },
+  "intro": {
+    "aria": "Abertura cinematográfica do THE CUBE",
+    "skip": "Pular abertura",
+    "replay": "Rever abertura"
+  },
+  "audio": {
+    "label": "Controles de trilha sonora e volume",
+    "title": "Trilha sonora",
+    "master": "Áudio do sistema",
+    "trackTitle": "Quiet Worlds (V2)",
+    "play": "Reproduzir trilha",
+    "pause": "Pausar trilha",
+    "mute": "Silenciar",
+    "unmute": "Ativar som",
+    "statusPlaying": "Tocando · loop contínuo",
+    "statusPaused": "Pausado",
+    "statusMuted": "Silenciado",
+    "statusAwaiting": "Inicia na 1ª interação",
+    "volume": "Volume",
+    "sfx": "Efeitos de interface (SFX)",
+    "ambient": "Quiet Worlds (V2)",
+    "ambientHint": "Trilha ambiente original do THE CUBE.",
+    "replayIntro": "Rever abertura 3D",
+    "offHint": "Volume inicial em 10%, com controle ajustável."
+  },
+  "resumeModal": {
+    "title": "Currículo — Gustavo Morais",
+    "subtitle": "Mesmo layout e fonte de dados do documento original.",
+    "meta": "PDF · A4 · 2 páginas · Texto selecionável",
+    "langPt": "Português (PT-BR)",
+    "langEn": "English (EN)",
+    "openPdf": "Abrir PDF",
+    "downloadPdf": "Baixar PDF",
+    "close": "Fechar visualizador de currículo",
+    "previewTitle": "Pré-visualização do currículo em PDF",
+    "fallbackHint": "Se o navegador não exibir a prévia embutida, utilize “Abrir PDF” ou “Baixar PDF” acima."
+  },
+  "recruiter": {
+    "title": "Modo Recrutador",
+    "subtitle": "Resumo estruturado para leitura rápida — sem necessidade de navegar em 3D.",
+    "close": "Fechar Modo Recrutador",
+    "summaryTitle": "Posicionamento",
+    "experienceTitle": "Experiência profissional",
+    "educationTitle": "Formação & Cursos",
+    "projectsTitle": "Projetos principais",
+    "techTitle": "Tecnologias por contexto real",
+    "resumeTitle": "Currículos em PDF",
+    "contactTitle": "Contato direto",
+    "openCase": "Abrir estudo de caso",
+    "openResume": "Visualizar currículo",
+    "hint": "Pressione Esc para voltar ao ambiente interativo 3D."
   },
   "cube": {
-    "aria": "Cubo 3D interativo. Arraste ou use as setas do teclado para girar. Clique em uma face para abrir uma área.",
-    "drag": "Arraste para explorar",
-    "swipe": "Deslize para explorar"
+    "aria": "Cubo 3D interativo. Arraste ou use as setas do teclado para girar. Pressione Enter para abrir a face frontal ou teclas 1 a 6 para ir direto a uma área.",
+    "drag": "Arraste o cubo para explorar",
+    "swipe": "Deslize o cubo para explorar",
+    "pillar": "EXPLORE",
+    "compassLabel": "Mapa das faces do cubo",
+    "compassToggle": "Faces do cubo",
+    "exploredBadge": "Visitada",
+    "keyboardHint": "Enter abre {face} · setas giram · 1–6 atalho",
+    "webglFallbackTitle": "Modo de exploração acessível",
+    "webglFallbackHint": "Seu dispositivo está exibindo a grade espacial alternativa. Todas as 6 áreas do THE CUBE estão disponíveis abaixo."
   },
   "faces": {
     "projects": {
       "label": "PROJETOS",
-      "hint": "Explore meus trabalhos"
+      "hint": "FLOW, VISCONF, SYNAPSE e THE CUBE"
     },
     "tech": {
       "label": "TECNOLOGIAS",
-      "hint": "Ferramentas que uso"
+      "hint": "Stack por contexto real de uso"
     },
     "experience": {
       "label": "EXPERIÊNCIA",
-      "hint": "Trajetória profissional"
+      "hint": "Suzano, formação, cursos e currículos"
     },
     "about": {
       "label": "SOBRE",
-      "hint": "Quem sou eu"
+      "hint": "Posicionamento e foco profissional"
     },
     "playground": {
-      "label": "PLAYGROUND",
-      "hint": "Terminal interativo"
+      "label": "TERMINAL",
+      "hint": "Consultas interativas e comandos (BUILD)"
     },
     "contact": {
       "label": "CONTATO",
-      "hint": "Vamos conversar"
+      "hint": "E-mail, LinkedIn, GitHub e telefone"
     }
   },
   "apps": {
@@ -47,15 +112,101 @@
   },
   "window": {
     "minimize": "Minimizar",
+    "maximize": "Maximizar",
+    "unmaximize": "Restaurar tamanho",
     "restore": "Restaurar",
     "close": "Fechar"
   },
   "taskbar": {
-    "label": "Barra de tarefas",
+    "label": "Gerenciador de janelas e sistema",
     "start": "Abrir central de comandos",
+    "openTerminal": "Abrir terminal interativo",
     "language": "Idioma",
     "open": "Abrir {app}",
-    "openWindow": "{app} (janela aberta)"
+    "openWindow": "{app} (janela aberta)",
+    "minimized": "{app} (minimizada)",
+    "emptyHint": "Nenhuma janela aberta · Ctrl/⌘+K para comandos",
+    "soundOn": "Desativar sons sutis",
+    "soundOff": "Ativar sons sutis",
+    "tutorial": "Abrir guia interativo",
+    "runningWindows": "Janelas em execução"
+  },
+  "discovery": {
+    "regionLabel": "Painel de descoberta rápida (Info Cards)",
+    "pillar": "DISCOVER",
+    "close": "Recolher destaque",
+    "currently": {
+      "eyebrow": "CURRENTLY",
+      "badge": "FASE 2",
+      "title": "SYNAPSE & Ciência de Dados",
+      "teaser": "Runtime seguro para agentes de IA + graduação (Jun/2028).",
+      "body": "Desenvolvimento ativo em TypeScript/Node.js aliado à formação em Ciência de Dados na Universidade Cruzeiro do Sul.",
+      "p1": "SYNAPSE: Fases 0–2 concluídas (21 ferramentas tipadas + Security Baseline)",
+      "p2": "Graduação: Ciência de Dados · conclusão prevista em Junho/2028",
+      "cta": "Abrir estudo de caso SYNAPSE"
+    },
+    "featured": {
+      "eyebrow": "FEATURED",
+      "badge": "6 MÓDULOS",
+      "title": "FLOW — Automação Industrial",
+      "teaser": "Integrações Python com SAP GUI, SSRS, Selenium e Excel.",
+      "body": "Seis automações construídas na Suzano S.A. para eliminar rotinas manuais na área de Controle de Produção.",
+      "p1": "Escopo: SAP GUI, relatórios SSRS offscreen, portal web e planilhas Excel",
+      "p2": "Entrega: execução multithread (2–4 threads) e interfaces desktop em Tkinter",
+      "cta": "Explorar métricas do FLOW"
+    },
+    "achievements": {
+      "eyebrow": "ACHIEVEMENTS",
+      "badge": "5º LUGAR",
+      "title": "Summit PRO+ · Suzano Mogi",
+      "teaser": "VISCONF premiado em colaboração com João.",
+      "body": "Reconhecimento na unidade industrial Suzano Mogi pela automação do planejamento e necessidade de materiais (BOM).",
+      "p1": "Resultado: análise de ~40 min reduzida para ~2 min (-95%)",
+      "p2": "Autoria: desenvolvido em colaboração com João",
+      "cta": "Ver estudo de caso VISCONF"
+    },
+    "impact": {
+      "eyebrow": "IMPACT",
+      "badge": "-95%",
+      "title": "Resultados verificáveis",
+      "teaser": "40m → 2m · 180+ BOMs/h · até 2h → <10m.",
+      "body": "Métricas observadas em processos reais na Suzano S.A., com acesso rápido aos currículos em PDF.",
+      "p1": "VISCONF: -95% (~40 min → ~2 min por ciclo de planejamento)",
+      "p2": "Techlyst: >180 materiais/hora (4 threads) · Lot Miner: até 2 h → <10 min",
+      "cta": "Ver trajetória completa"
+    }
+  },
+  "tutorial": {
+    "bannerTitle": "Primeira visita ao THE CUBE?",
+    "bannerBody": "Explore pelo Cubo 3D, veja destaques nos Info Cards ou faça o tour rápido de 4 passos.",
+    "bannerStart": "Tour rápido",
+    "bannerDismiss": "Fechar aviso",
+    "dialogLabel": "Guia de boas-vindas do THE CUBE",
+    "stepCounter": "Passo {current} de {total}",
+    "skip": "Pular guia",
+    "prev": "Anterior",
+    "next": "Próximo",
+    "finish": "Começar a explorar",
+    "step1": {
+      "pillar": "01 · EXPLORE",
+      "title": "O Cubo 3D é a navegação principal",
+      "body": "Arraste o cubo (ou use as setas + Enter no teclado) para explorar suas 6 faces. Você também pode saltar direto pelo menu EXPLORE no canto superior."
+    },
+    "step2": {
+      "pillar": "02 · DISCOVER",
+      "title": "Info Cards resumem destaques e métricas",
+      "body": "Na faixa inferior acima da taskbar, clique em qualquer Info Card para expandir indicadores rápidos (SYNAPSE, FLOW, Summit PRO+ e PDFs) sem precisar abrir uma seção inteira."
+    },
+    "step3": {
+      "pillar": "03 · BUILD",
+      "title": "Terminal interativo de consulta real",
+      "body": "Consulte projetos, compare arquiteturas (compare flow synapse), busque termos (find sap) ou baixe currículos — com sugestões clicáveis, autocomplete no Tab e histórico."
+    },
+    "step4": {
+      "pillar": "04 · MANAGE",
+      "title": "Taskbar de sistema + Ctrl/⌘+K",
+      "body": "A taskbar gerencia apenas janelas abertas, idioma, som opcional e este guia. Pressione Ctrl/⌘+K a qualquer momento para ir direto a qualquer projeto ou PDF."
+    }
   },
   "common": {
     "loading": "Carregando…",
@@ -63,125 +214,299 @@
     "viewRepo": "Ver no GitHub",
     "newTab": "abre em nova aba",
     "copy": "Copiar",
-    "copied": "Copiado",
-    "download": "Baixar",
-    "back": "Voltar"
+    "copied": "Copiado"
   },
   "about": {
     "title": "Sobre",
-    "p1": "Desenvolvedor de software em formação, com foco em back-end, automação de processos, integração de sistemas e tratamento de dados.",
-    "p2": "Técnico em Automação Industrial pela ETEC Presidente Vargas e aluno de Tecnologia em Ciência de Dados na Universidade Cruzeiro do Sul, desde 2026.",
-    "p3": "Busco evoluir constantemente por meio de projetos, estudos e novos desafios na área de TI."
+    "location": "Mogi das Cruzes, SP",
+    "focusTitle": "Direcionamento profissional",
+    "focusAreas": "Desenvolvimento Back-end · Automação de Processos · Integração de Sistemas · Banco de Dados · DevOps & Cloud",
+    "p1": "Transformo rotinas operacionais repetitivas e gargalos de dados em ferramentas de software confiáveis — unindo base em Automação Industrial com formação em Ciência de Dados.",
+    "p2": "Minha atuação prática nasceu na ponte entre engenharia de processos e código: conectar sistemas corporativos (SAP, portais web, SSRS e Excel), validar dados na origem e entregar interfaces simples para a equipe operar.",
+    "p3": "Hoje aprofundo meus estudos em arquitetura back-end, bancos de dados, testes automatizados e execução segura de ferramentas para agentes de IA.",
+    "ctaExperience": "Ver trajetória e currículos",
+    "ctaProjects": "Explorar estudos de caso"
   },
   "experience": {
     "title": "Experiência",
     "current": {
-      "role": "Jovem Aprendiz — Aprendiz de Controle de Processos",
-      "area": "Controle de Produção / Automação de Processos Industriais",
-      "period": "2025–2026"
+      "role": "Aprendiz de Engenharia de Processos",
+      "area": "Controle de Produção · Automação de Processos Industriais",
+      "period": "Junho/2025 – Setembro/2026",
+      "b1": "Desenvolvi soluções em Python para automatizar rotinas operacionais da área de Controle de Produção, reduzindo atividades manuais e otimizando fluxos de trabalho.",
+      "b2": "Criei ferramentas para integração e comunicação entre SAP, sistemas web, planilhas Excel e fontes internas de dados.",
+      "b3": "Implementei processos automatizados de extração, consolidação, tratamento e validação de informações utilizadas no acompanhamento da produção.",
+      "b4": "Desenvolvi interfaces desktop para configuração e execução de automações, facilitando a utilização das ferramentas pela equipe.",
+      "b5": "Atuei na identificação de oportunidades de melhoria em processos existentes, transformando atividades repetitivas em soluções automatizadas."
     },
-    "deliverables": "Entregas",
-    "deliverableFlow": "FLOW: seis automações em Python, descritas em Projetos.",
-    "education": "Formação",
+    "mainTech": "Principais tecnologias",
+    "ctaFlow": "Abrir estudo de caso FLOW",
+    "ctaVisconf": "Abrir caso VISCONF",
+    "education": "Formação acadêmica",
     "etec": "Técnico em Automação Industrial",
-    "cruzeiro": "Tecnólogo em Ciência de Dados",
-    "cruzeiroNote": "Início em 2026",
-    "resume": "Currículo",
-    "resumeHint": "PDF para leitura, impressão e compartilhamento.",
+    "etecNote": "2022 – 2024",
+    "cruzeiro": "Tecnologia em Ciência de Dados",
+    "cruzeiroNote": "2026 – atual · Previsão de conclusão: Junho/2028",
+    "courses": "Cursos extracurriculares",
+    "languages": "Idiomas",
+    "english": "Inglês: Intermediário",
+    "spanish": "Espanhol: Intermediário",
+    "resume": "Currículo em PDF",
+    "resumeHint": "Gerado a partir da mesma fonte de dados do currículo original (selecionável, com links ativos).",
     "resumePt": "Currículo (PDF) — Português",
-    "resumeEn": "Currículo (PDF) — Inglês"
+    "resumeEn": "Currículo (PDF) — Inglês",
+    "availability": "Aberto a novas oportunidades · Presencial ou Remoto"
   },
   "projects": {
     "title": "Projetos",
-    "tabsLabel": "Projetos e repositórios",
+    "tabsLabel": "Projetos em destaque e repositórios",
     "kinds": {
       "professional": "Profissional",
-      "learning": "Aprendizagem",
       "personal": "Pessoal",
-      "fork": "Fork de terceiros"
+      "active": "Em desenvolvimento",
+      "learning": "Aprendizagem"
+    },
+    "statuses": {
+      "production": "Uso industrial",
+      "awarded": "Premiado · 5º Summit PRO+",
+      "active": "Ativo · Fase 2 concluída",
+      "live": "Online · Portfólio",
+      "learning": "Base de estudos"
     },
     "labels": {
-      "overview": "Visão geral",
+      "overview": "Resumo",
+      "problem": "Problema",
+      "solution": "Solução",
+      "features": "Funcionalidades",
       "technologies": "Tecnologias",
-      "modules": "Módulos",
-      "application": "Aplicação",
-      "result": "Resultado observado (aprox.)",
-      "notes": "Observações",
+      "participation": "Minha participação",
+      "results": "Resultados",
+      "demo": "Demonstração visual",
+      "demoConceptual": "Simulação conceitual baseada no fluxo real (sem dados corporativos).",
+      "demoVerified": "Arquitetura real verificada no repositório público.",
+      "demoLive": "Telemetria ao vivo da sua sessão atual no THE CUBE.",
+      "modules": "Módulos do FLOW",
+      "process": "Processo",
+      "before": "Cenário anterior",
+      "after": "Cenário posterior",
+      "unit": "Unidade",
+      "conditions": "Condições de execução",
+      "beforeAfter": "Comparação proporcional (manual vs. automatizado)",
+      "openVisconfCase": "Abrir estudo de caso completo do VISCONF",
       "repo": "Repositório",
-      "original": "Projeto original",
-      "parallel": "Processamento paralelo"
+      "implemented": "Implementado (Fases 0–2)",
+      "planned": "Planejado (Fases 3–5)"
+    },
+    "subtabs": {
+      "label": "Visões do projeto",
+      "overview": "Visão Geral",
+      "architecture": "Arquitetura",
+      "demo": "Live Demo",
+      "source": "Código-Fonte"
+    },
+    "explorer": {
+      "liveBadge": "Online · Produção",
+      "conceptualBadge": "Simulação conceitual",
+      "localCliBadge": "Runtime local / CLI",
+      "openLiveDemo": "Abrir Live Demo",
+      "noHostedDemo": "Este projeto não possui deploy público hospedado.",
+      "noHostedDemoHint": "Por ser uma ferramenta corporativa interna ou runtime local, disponibilizamos a arquitetura interativa e o código-fonte público.",
+      "repoStatus": "Status do repositório",
+      "sourceLive": "Sincronizado ao vivo com GitHub",
+      "sourceCache": "Carregado do cache local",
+      "lastSync": "Última sincronização: {when}",
+      "updateFromGithub": "Atualizar do GitHub",
+      "updating": "Atualizando…",
+      "visconfRepoNote": "O VISCONF integra a suíte de automação publicada no repositório python_automation_process.",
+      "repoLanguage": "Linguagem principal",
+      "repoUpdated": "Último push no GitHub",
+      "repoDescription": "Descrição do repositório",
+      "repoNotFound": "Metadados em tempo real indisponíveis no momento; exibindo dados locais verificados.",
+      "openArchitecture": "Explorar arquitetura"
+    },
+    "architecture": {
+      "title": "Explorador de Arquitetura",
+      "selectStage": "Selecione uma etapa do fluxo para inspecionar problema, tecnologias, papel e resultado.",
+      "whatHappens": "O que acontece nesta etapa",
+      "problemSolved": "Problema resolvido",
+      "technologies": "Tecnologias aplicadas",
+      "myRole": "Minha participação",
+      "outcome": "Resultado documentado"
     },
     "flow": {
-      "tagline": "Python Automation Process",
-      "summary": "Seis automações em Python desenvolvidas durante a experiência na Suzano (2025–2026), focadas em reduzir tarefas manuais, integrar sistemas e facilitar a análise de dados operacionais.",
-      "notice": "Código adaptado, sem os acessos e dados corporativos originais. Não é uma demonstração independente do ambiente SAP/SSRS. Requer Windows e Python 3.",
-      "resultsNote": "Resultados aproximados dos processos originais, conforme o README do repositório.",
+      "tagline": "Suíte de automação e integração de processos industriais",
+      "summary": "Seis automações em Python desenvolvidas na Suzano S.A. (Jun/2025 – Set/2026), integrando SAP GUI, relatórios SSRS, sistemas web e planilhas Excel para reduzir trabalho manual e aumentar confiabilidade operacional.",
+      "problem": "Rotinas diárias de Controle de Produção exigiam consultas repetitivas em múltiplas telas do SAP, navegação manual em relatórios SSRS e consolidação manual de planilhas — consumindo horas por semana e expondo dados a inconsistências.",
+      "solution": "Mapeamento dos fluxos operacionais e criação de seis módulos especializados em Python com execução paralela, validação de dados e interfaces desktop em Tkinter para operação direta pela equipe.",
+      "features": "Integração SAP GUI Scripting · Automação web offscreen com Selenium · Consolidação em pandas/openpyxl/xlwings · Execução multithread (2–4 threads) · Interfaces desktop em Tkinter.",
+      "participation": "Identificação das oportunidades de melhoria junto à área de Engenharia de Processos, desenvolvimento das automações em Python e colaboração direta com colegas de equipe (como no VISCONF com João).",
+      "results": "Reduções observadas de até 95% em análises (VISCONF: 40 min → 2 min), rastreabilidade de lotes de até 2 h para menos de 10 min (Lot Miner) e processamento de mais de 180 materiais/hora expandido para outras unidades (Techlyst).",
+      "notice": "Código adaptado no GitHub sem acessos, credenciais ou dados corporativos originais. Requer Windows e Python 3 para execução local.",
+      "resultsNote": "Métricas aproximadas observadas nos processos originais, conforme documentação do repositório e currículo.",
       "modules": {
         "pgr": {
-          "application": "Lançamento e atualização de indicadores industriais na web.",
-          "result": "~2 min 30 s → ~15 s"
+          "application": "Lançamento e atualização automatizada de indicadores industriais na web.",
+          "result": "~2 min 30 s → ~15 s",
+          "process": "Atualização de indicadores industriais em portal web",
+          "before": "~2 min 30 s (lançamento manual)",
+          "after": "~15 s (automatizado)",
+          "unit": "Tempo por ciclo de lançamento",
+          "conditions": "Ambiente Windows com Selenium WebDriver e planilha de entrada validada.",
+          "input": "Planilha de indicadores",
+          "stepProcess": "Validação + Selenium WebDriver",
+          "output": "Portal web atualizado"
         },
         "sap": {
-          "application": "Extração e consolidação de relatórios SAP, com integração ao SAP GUI e tratamento de dados.",
-          "result": "~1 h 30 → menos de 15 min"
+          "application": "Extração e consolidação de relatórios SAP com integração ao SAP GUI e tratamento de dados.",
+          "result": "~1 h 30 → menos de 15 min",
+          "process": "Extração e consolidação de relatórios operacionais no SAP",
+          "before": "~1 h 30 (extração e cruzamento manual)",
+          "after": "< 15 min (automatizado)",
+          "unit": "Tempo por rotina completa",
+          "conditions": "Sessão ativa do SAP GUI em Windows com scripts locais e tratamento em pandas.",
+          "input": "Transações SAP GUI",
+          "stepProcess": "SAP Scripting + pandas",
+          "output": "Relatório consolidado"
         },
         "lot": {
-          "application": "Auditoria e rastreabilidade de lotes, integrando informações de relatórios SSRS e SAP.",
-          "result": "até ~1 h → menos de 10 min"
+          "application": "Coleta paralela em relatórios SSRS (2 threads × 4 abas offscreen) e rastreabilidade de lotes.",
+          "result": "9–12 s → ~2 s/lote · até 2 h → < 10 min",
+          "process": "Consulta e rastreabilidade de lotes em relatórios SSRS internos",
+          "before": "9–12 s/lote (até 2 h em grandes volumes)",
+          "after": "~2 s/lote (< 10 min no ciclo total)",
+          "unit": "Segundos por lote / duração total do loteamento",
+          "conditions": "Execução offscreen com 2 threads e 4 abas por thread; varia conforme quantidade de bobinas e lotes.",
+          "input": "Lista de bobinas / lotes",
+          "stepProcess": "2 threads × 4 abas Selenium",
+          "output": "Auditoria e rastreabilidade"
         },
         "prod": {
           "application": "Atualização e processamento de controles e relatórios de produção em Excel.",
-          "result": "~10 min → ~2 min (cerca de 80% menos)"
+          "result": "~10 min → ~2 min (~80% menos)",
+          "process": "Atualização de controles e relatórios de produção em Excel",
+          "before": "~10 min (tratamento manual de planilhas)",
+          "after": "~2 min (~80% menos tempo)",
+          "unit": "Tempo por atualização de relatório",
+          "conditions": "Planilhas padronizadas em Windows processadas com pandas, openpyxl e xlwings.",
+          "input": "Controles de produção",
+          "stepProcess": "pandas + openpyxl / xlwings",
+          "output": "Painel Excel atualizado"
         },
         "visconf": {
-          "application": "Planejamento de insumos e estruturas de materiais (BOM), com foco em visibilidade e gestão.",
-          "result": "~40 min → ~2 min",
+          "application": "Planejamento de insumos e listas de materiais (BOM) com abatimento de produção e consumo de estoque.",
+          "result": "~40 min → ~2 min (-95%)",
+          "process": "Consolidação de planejamento, produção, estoque e listas de materiais (BOM)",
+          "before": "~40 min (cruzamento manual)",
+          "after": "~2 min (redução de 95%)",
+          "unit": "Tempo por ciclo de análise",
+          "conditions": "Regras de abatimento de produção e saldo líquido em Python/Excel/VBA/SAP GUI (colaboração com João).",
+          "input": "Planejamento + Estoque + BOM",
+          "stepProcess": "Regras de negócio em Python",
+          "output": "Necessidade líquida de insumos",
           "note1": "Desenvolvido em colaboração com João.",
-          "note2": "5º lugar no Summit PRO+ da unidade Suzano Mogi."
+          "note2": "Premiado com o 5º lugar no Summit PRO+ da Suzano — unidade Mogi."
         },
         "techlyst": {
-          "application": "Extração e tratamento de estruturas técnicas de materiais (BOM), com integração ao SAP GUI e Excel.",
-          "result": "mais de 180 materiais por hora",
-          "note1": "Utilizada em diferentes unidades industriais."
+          "application": "Extração e tratamento paralelo (4 threads) de estruturas técnicas de materiais (BOM) direto do SAP.",
+          "result": "mais de 180 materiais/hora",
+          "process": "Extração e validação de receitas e listas de materiais (BOM) no SAP",
+          "before": "Consulta manual item a item sujeita a duplicidades e erros de sintaxe",
+          "after": "> 180 materiais processados por hora com validação de integridade",
+          "unit": "Materiais processados por hora (vazão)",
+          "conditions": "Execução paralela com 4 threads integrando SAP GUI Scripting, Excel COM e pandas; expandido para outras unidades.",
+          "input": "Receitas / BOM no SAP",
+          "stepProcess": "SAP GUI + 4 threads + COM",
+          "output": "Estruturas limpas em Excel",
+          "note1": "Expandido para utilização em diferentes unidades industriais da Suzano."
         }
       }
     },
+    "visconf": {
+      "tagline": "Automação de Planejamento e Necessidade de Materiais (BOM)",
+      "summary": "Projeto desenvolvido em colaboração com João na Suzano Mogi que automatiza a consolidação de dados de planejamento, produção, estoque e estruturas de materiais (BOM), premiado com o 5º lugar no Summit PRO+.",
+      "problem": "O cruzamento manual entre planejamento de produção, consumo real, saldo de estoque e listas de materiais (BOM) levava cerca de 40 minutos por ciclo e era suscetível a divergências de cálculo.",
+      "solution": "Motor de consolidação em Python (pandas, openpyxl, Excel, VBA e SAP GUI Scripting) que aplica regras de negócio para abatimento de produção, cálculo de consumo e necessidade líquida de materiais.",
+      "features": "Cruzamento automático de planejamento, produção, estoque e BOM · Regras de abatimento e saldo líquido · Integração com Excel e SAP GUI · Relatório operacional pronto para decisão.",
+      "participation": "Desenvolvido em colaboração com João — contribuição conjunta na modelagem das regras de negócio, implementação em Python/Excel e apresentação no Summit PRO+.",
+      "results": "Tempo de análise reduzido de aproximadamente 40 minutos para 2 minutos (redução de 95%) e reconhecimento com o 5º lugar no Summit PRO+ da Suzano — unidade Mogi.",
+      "demoStep1": "Entradas: Planejamento + Produção + Estoque + BOM (SAP)",
+      "demoStep2": "VISCONF: Abatimento de produção e consumo de estoque",
+      "demoStep3": "Saída: Necessidade líquida de insumos em ~2 min (-95%)"
+    },
+    "synapse": {
+      "tagline": "Universal AI Agent Execution & Orchestration Platform",
+      "summary": "Plataforma em desenvolvimento ativo voltada à execução segura, controlada e auditável de ferramentas locais por agentes de IA — \"A IA pensa, planeja e decide. O SYNAPSE controla, executa, registra e devolve resultados.\"",
+      "problem": "Dar a agentes de IA acesso direto ao terminal, arquivos e Git sem camadas rígidas de permissão, contenção de workspace e auditoria expõe credenciais, comandos destrutivos e mutações concorrentes.",
+      "solution": "Runtime modular em TypeScript e Node.js com segurança desde o primeiro commit (default-deny), trava justa por workspace (WorkspaceLock), ferramentas tipadas sem shell.exec e trilha de auditoria append-only em SQLite.",
+      "features": "Configuração JSON/JSONC com Zod · Persistência local em node:sqlite · Security Baseline (Redactor, EnvSanitizer, WorkspaceGuard, CommandAnalyzer, PolicyEngine com SHA-256) · WorkspaceLock FIFO RWLock · 7 ferramentas tipadas de arquivo · 13 ferramentas tipadas de Git com GitPreflight · CLI desacoplada.",
+      "participation": "Concepção da arquitetura, especificação dos 8 documentos técnicos (visão, requisitos, arquitetura, segurança e roadmap), implementação incremental das Fases 0 a 2 e suíte de testes unitários, de integração e adversariais.",
+      "results": "Fases 0 (Discovery), 1 (Core & Auditoria de Segurança) e 2 (WorkspaceLock, File Manager e Git Manager — 21 ferramentas) concluídas com testes automatizados em Vitest e auditoria adversarial. Próximo marco planejado: Fase 3 (Agent Gateway e AgentLoop)."
+    },
+    "theCube": {
+      "tagline": "Portfólio Interativo 3D & Ambiente Desktop Web",
+      "summary": "Experiência digital interativa que substitui menus convencionais por quatro camadas com papéis distintos: Cubo 3D (EXPLORE), Info Cards (DISCOVER), Terminal CLI (BUILD) e Taskbar de janelas (MANAGE).",
+      "problem": "Portfólios experimentais 3D frequentemente escondem informações profissionais essenciais atrás de navegação confusa, prejudicando recrutadores, acessibilidade por teclado e desempenho em celulares.",
+      "solution": "Arquitetura modular em Next.js, React Three Fiber e TypeScript que separa geometria 3D pura (56 blocos com miolo oco), camada de descoberta rápida, terminal seguro de consulta e currículos PDF sincronizados da mesma fonte de dados.",
+      "features": "Cubo 3D 4×4×4 (56 blocos) com física de inércia, seleção por teclado e fallback sem WebGL · Info Cards expansíveis · Terminal interativo seguro · Central de comandos Ctrl/⌘+K · i18n PT-BR/EN · Currículos PDF fiéis ao original.",
+      "participation": "Concepção do produto, direção visual preto e laranja, definição de UX/requisitos e condução iterativa da engenharia, testes e documentação.",
+      "results": "Aplicação responsiva com testes automatizados em Vitest, tipagem estrita em TypeScript, fontes locais autohospedadas e experiência consistente entre desktop, teclado e mobile."
+    },
     "pythonCourse": {
       "tagline": "Estudos e evolução em Python",
-      "summary": "Exercícios, exemplos e desafios de um curso introdutório de Python. Material de aprendizagem, não um produto profissional finalizado."
-    },
-    "pip": {
-      "tagline": "Extensão de navegador (Chromium)",
-      "summary": "Extensão que coloca qualquer elemento da página em uma janela nativa de Picture-in-Picture.",
-      "credit": "Este repositório é um fork do projeto de boryssey. A autoria original é dele; a contribuição individual neste fork ainda não foi confirmada."
+      "summary": "Repositório com exercícios, desafios práticos e registros de estudo da minha base em Python. Material de aprendizagem que antecedeu as automações industriais.",
+      "problem": "Consolidar fundamentos de lógica de programação, estruturas de dados e boas práticas em Python.",
+      "solution": "Resolução progressiva de exercícios práticos organizados por tema.",
+      "features": "Exercícios de fundamentos, controle de fluxo, funções e manipulação de dados em Python.",
+      "participation": "Desenvolvimento individual durante o período de formação.",
+      "results": "Base técnica que sustentou a criação posterior das automações do FLOW."
     }
   },
   "tech": {
     "title": "Tecnologias",
-    "intro": "Organizadas por categoria. Sem barras de domínio: o contexto de uso importa mais que um número.",
+    "intro": "Organizadas por categoria e filtráveis pelo contexto real de uso — sem barras de domínio artificiais.",
+    "filterLabel": "Filtrar por contexto de uso",
+    "filterAll": "Todas",
     "categories": {
-      "development": "Desenvolvimento",
-      "automation": "Automação",
-      "data": "Dados",
-      "tools": "Ferramentas"
+      "development": "Desenvolvimento & Interfaces",
+      "automation": "Automação & Integração",
+      "data": "Dados & Bancos de Dados",
+      "tools": "Ferramentas & Runtime"
     },
-    "usedIn": "Usado em",
-    "professionalBadge": "Uso profissional",
-    "legend": "Marcadas com “Uso profissional”: tecnologias documentadas no projeto FLOW.",
-    "selectHint": "Selecione uma tecnologia para ver o contexto."
+    "contexts": {
+      "professional": "Experiência profissional",
+      "project": "Projetos pessoais",
+      "study": "Em desenvolvimento"
+    },
+    "levelBasic": "básico",
+    "usedIn": "Documentado em",
+    "usageTitle": "Uso prático documentado",
+    "openProject": "Abrir {project}",
+    "professionalBadge": "Experiência profissional",
+    "legend": "Laranja = experiência profissional prática (Suzano) · Azul = projetos pessoais (THE CUBE / SYNAPSE) · Neutro = em desenvolvimento / formação.",
+    "selectHint": "Selecione uma tecnologia para ver exemplos práticos de uso e os projetos documentados."
   },
   "contact": {
     "title": "Contato",
-    "intro": "O caminho mais direto é por e-mail ou LinkedIn.",
+    "intro": "Aberto a novas oportunidades (presencial ou remoto). O caminho mais direto é e-mail ou LinkedIn.",
     "email": "E-mail",
+    "phone": "Telefone",
+    "location": "Localização",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "copyEmail": "Copiar e-mail"
+    "copyEmail": "Copiar e-mail",
+    "copyPhone": "Copiar telefone"
   },
   "github": {
-    "title": "Repositórios públicos no GitHub",
+    "title": "Repositórios no GitHub",
     "loading": "Buscando repositórios…",
     "none": "Nenhum repositório público encontrado.",
+    "fork": "Fork",
+    "homepage": "Live Demo",
+    "update": "Atualizar do GitHub",
+    "updating": "Atualizando…",
+    "connected": "Conectado ao GitHub",
+    "cached": "Cache local ativo",
+    "lastSync": "Sincronizado em {when}",
     "errors": {
       "rate_limited": "O limite de requisições do GitHub foi atingido.",
       "network": "Não foi possível conectar ao GitHub.",
@@ -189,56 +514,99 @@
     },
     "fallback": "Exibindo a lista local de projetos, sem dados em tempo real.",
     "stale": "Exibindo dados salvos de {when}.",
-    "updated": "Atualizado em {date}",
-    "language": "Linguagem",
-    "fork": "fork",
-    "updatedLabel": "Última atualização"
+    "updated": "Atualizado em {date}"
   },
   "terminal": {
     "title": "Terminal",
-    "welcome": "THE CUBE · terminal do portfólio. Digite “help” para ver os comandos.",
-    "hint": "Tab completa · ↑↓ histórico · Ctrl+L limpa",
+    "welcome": "THE CUBE // BUILD CLI · Consulte projetos, arquitetura, stack e métricas sem sair daqui. Clique em uma sugestão abaixo ou digite “help”.",
+    "hint": "Tab completa · ↑↓ histórico · Ctrl+L limpa · Esc sai do campo",
     "inputLabel": "Entrada de comando do terminal",
+    "suggestionsLabel": "Comandos sugeridos",
     "unknown": "comando não reconhecido: {cmd}. Digite “help”.",
-    "noSuchApp": "área desconhecida: {app}",
-    "usageOpen": "uso: open <projects|tech|experience|about|terminal|contact>",
-    "opening": "abrindo {app}…",
+    "didYouMean": "comando não reconhecido: {cmd}. Você quis dizer “{suggestion}”?",
+    "noSuchApp": "destino desconhecido: {app}",
+    "noSuchProject": "projeto desconhecido: {project}. Disponíveis: flow, visconf, synapse, the-cube, python-course.",
+    "usageOpen": "uso: open <projects|tech|experience|about|terminal|contact|flow|visconf|synapse|the-cube>",
+    "usageProject": "uso: project <flow|visconf|synapse|the-cube|python-course>",
+    "usageArchitecture": "uso: architecture <flow|visconf|synapse|the-cube>",
+    "usageDemo": "uso: demo <flow|visconf|synapse|the-cube>",
+    "usageSource": "uso: source <flow|visconf|synapse|the-cube|python-course>",
+    "usageCompare": "uso: compare <projeto1> <projeto2> (ex.: compare flow synapse)",
+    "usageFind": "uso: find <termo> (ex.: find sap, find sqlite, find summit)",
+    "findEmpty": "nenhum resultado encontrado para “{term}”.",
+    "findHeader": "Resultados para “{term}” ({count}):",
+    "opening": "abrindo {target}…",
     "usageLang": "uso: lang <pt-BR|en>",
     "langChanged": "idioma alterado para {language}",
-    "helpHeader": "Comandos disponíveis:",
-    "helpShortcuts": "Atalhos: Ctrl/⌘+K central de comandos · Ctrl/Alt+1–4 projetos, tecnologias, experiência, terminal · Esc fecha a janela ativa",
+    "historyEmpty": "(histórico vazio nesta sessão)",
+    "tutorialOpening": "iniciando guia interativo do THE CUBE…",
+    "introReplaying": "reproduzindo abertura cinematográfica do THE CUBE…",
+    "recruiterOpening": "abrindo Modo Recrutador…",
+    "resumeOpening": "abrindo visualizador de currículo…",
+    "noLiveDemo": "{project} não possui deploy público hospedado; abrindo a visão de arquitetura/simulação.",
+    "resumeHeader": "Currículos em PDF (fidelidade ao documento original):",
+    "compareHeader": "Comparativo: {a} vs. {b}",
+    "helpHeader": "Comandos disponíveis (execução segura, somente leitura):",
+    "helpExplore": "Consulta direta (sem abrir janelas):",
+    "helpNavigate": "Navegação e sistema:",
+    "helpShortcuts": "Atalhos: Ctrl/⌘+K central de comandos · Alt+1–4 projetos, tecnologias, experiência, terminal · Esc fecha janela",
     "cmd": {
-      "help": "lista os comandos",
-      "about": "quem sou eu",
-      "projects": "lista os projetos",
-      "skills": "tecnologias por categoria",
-      "experience": "experiência profissional",
-      "education": "formação",
-      "contact": "formas de contato",
-      "github": "perfil e repositório do FLOW",
-      "clear": "limpa a tela",
+      "help": "lista comandos e atalhos",
+      "whoami": "resumo rápido do perfil",
+      "about": "posicionamento e foco profissional",
+      "projects": "lista projetos com status",
+      "project": "detalha um projeto (ex.: project synapse)",
+      "architecture": "abre a arquitetura interativa (ex.: architecture flow)",
+      "demo": "abre demo ou simulação (ex.: demo the-cube)",
+      "source": "abre código-fonte e status no GitHub (ex.: source synapse)",
+      "stack": "stack técnica por categoria",
+      "skills": "tecnologias por contexto real + idiomas",
+      "experience": "experiência na Suzano S.A.",
+      "education": "formação acadêmica e cursos",
+      "timeline": "linha do tempo cronológica",
+      "achievements": "conquistas verificáveis (Summit PRO+)",
+      "impact": "métricas comprovadas com contexto",
+      "compare": "compara dois projetos (ex.: compare flow synapse)",
+      "resume": "abre visualizador de currículo PT-BR e EN",
+      "find": "pesquisa no portfólio (ex.: find sap)",
+      "contact": "e-mail, telefone, LinkedIn e GitHub",
+      "github": "perfil e repositórios principais",
+      "recruiter": "abre o Modo Recrutador (resumo rápido)",
+      "intro": "reproduz a abertura 3D cinematográfica",
+      "tutorial": "abre o guia interativo",
+      "history": "histórico de comandos da sessão",
       "date": "data e hora atuais",
-      "whoami": "identifica o portfólio",
-      "open": "abre uma área (ex.: open projects)",
-      "lang": "troca o idioma (ex.: lang en)"
-    },
-    "noWindowed": "(nenhuma)"
+      "open": "abre área ou projeto (ex.: open synapse)",
+      "lang": "troca idioma (ex.: lang en)",
+      "clear": "limpa o terminal"
+    }
   },
   "palette": {
     "label": "Central de comandos",
-    "placeholder": "Digite um comando ou busque uma área…",
+    "placeholder": "Busque áreas, projetos (FLOW, SYNAPSE, VISCONF), currículo ou ações…",
     "empty": "Nada encontrado.",
     "hints": "↑↓ navegar · Enter selecionar · Esc fechar",
     "groups": {
       "apps": "Áreas",
+      "projects": "Projetos",
       "actions": "Ações",
       "language": "Idioma"
     },
     "openApp": "Abrir {app}",
-    "resume": "Baixar currículo (PDF)",
-    "resumeKeywords": "cv curriculo resume pdf download",
+    "openProject": "Estudo de caso: {project}",
+    "resume": "Visualizar currículo em PDF ({locale})",
+    "resumeKeywords": "cv curriculo resume pdf visualizar baixar",
+    "recruiter": "Abrir Modo Recrutador",
+    "recruiterKeywords": "recruiter recrutador rh resumo hiring cv",
+    "replayIntro": "Rever abertura cinematográfica 3D",
+    "replayIntroKeywords": "intro abertura animacao 3d replay gamecube",
     "repo": "Abrir repositório do FLOW no GitHub",
+    "synapseRepo": "Abrir repositório do SYNAPSE no GitHub",
     "profile": "Abrir perfil no GitHub",
+    "tutorial": "Abrir guia interativo (Tutorial)",
+    "tutorialKeywords": "tutorial guia ajuda help onboarding",
+    "toggleSound": "Alternar áudio do sistema",
+    "soundKeywords": "som audio mute sound efeito ambiente",
     "switchTo": "Idioma: {language}",
     "languageKeywords": "idioma language lingua"
   },

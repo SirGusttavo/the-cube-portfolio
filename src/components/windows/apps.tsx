@@ -46,13 +46,3 @@ export const APPS: Record<AppId, AppDefinition> = {
   terminal: { icon: TerminalSquare, Content: TerminalApp },
   contact: { icon: Mail, Content: ContactApp },
 };
-
-/** Ordem de exibição na barra de tarefas. */
-export const TASKBAR_ORDER: readonly AppId[] = [
-  "projects",
-  "tech",
-  "experience",
-  "about",
-  "terminal",
-  "contact",
-];

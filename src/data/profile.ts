@@ -3,9 +3,9 @@ import data from "./profile.json";
 
 /**
  * Fonte única das informações pessoais. O mesmo `profile.json` é lido pelo
- * gerador de PDF em Python (scripts/build_resume.py).
+ * gerador de currículos em PDF (scripts/build_resume.mjs).
  */
 export const profile: Profile = {
   ...data,
-  tagline: "Build. Debug. Improve.",
+  tagline: "EXPLORE. DISCOVER. BUILD.",
 };

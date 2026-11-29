@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { loadRepos, type GithubResult } from "@/lib/github";
 
 function safeStorage(): Storage | null {
@@ -9,26 +9,47 @@ function safeStorage(): Storage | null {
   }
 }
 
-/** `result === null` significa carregando. A requisição é cancelada ao desmontar. */
+/**
+ * Gerencia a consulta ao `/api/github/repos`.
+ * - `result === null`: carregamento inicial.
+ * - `refreshing`: atualização manual em andamento (`UPDATE FROM GITHUB`) sem apagar os dados já exibidos.
+ * - `refresh()` / `retry()`: força nova requisição ignorando o cache local.
+ */
 export function useGithubRepos() {
-  const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<GithubResult | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+  const controllerRef = useRef<AbortController | null>(null);
 
-  useEffect(() => {
+  const run = useCallback((force: boolean) => {
+    controllerRef.current?.abort();
     const controller = new AbortController();
-    loadRepos({ fetchFn: fetch, storage: safeStorage(), signal: controller.signal })
+    controllerRef.current = controller;
+
+    if (force) setRefreshing(true);
+
+    loadRepos({
+      fetchFn: (input, init) => window.fetch(input, init),
+      storage: safeStorage(),
+      signal: controller.signal,
+      force,
+    })
       .then((r) => {
-        if (!controller.signal.aborted) setResult(r);
+        if (!controller.signal.aborted) {
+          setResult(r);
+          setRefreshing(false);
+        }
       })
       .catch(() => {
-        /* AbortError: o componente já foi desmontado */
+        if (!controller.signal.aborted) setRefreshing(false);
       });
-    return () => controller.abort();
-  }, [attempt]);
+  }, []);
 
-  const retry = () => {
-    setResult(null);
-    setAttempt((a) => a + 1);
-  };
-  return { result, retry };
+  useEffect(() => {
+    queueMicrotask(() => run(false));
+    return () => controllerRef.current?.abort();
+  }, [run]);
+
+  const refresh = useCallback(() => run(true), [run]);
+
+  return { result, refreshing, refresh, retry: refresh };
 }

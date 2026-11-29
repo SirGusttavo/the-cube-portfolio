@@ -21,59 +21,130 @@ export interface CubeFaceConfig {
 export interface Profile {
   name: string;
   githubUser: string;
+  githubHandle: string;
   github: string;
   linkedin: string;
   email: string;
+  phone: string;
+  location: string;
   /** Assinatura da marca; não é traduzida. */
   tagline: string;
 }
 
-/** Quanto ao vínculo do repositório com o autor. Nunca assumir autoria sem confirmação. */
-export type ProjectKind = "professional" | "learning" | "personal" | "fork";
+/** Classificação honesta do vínculo e estágio de cada projeto. */
+export type ProjectKind = "professional" | "personal" | "active" | "learning";
+
+export type ProjectTier = "featured" | "complementary";
+
+export type ProjectStatus = "production" | "awarded" | "active" | "live" | "learning";
+
+export type ProjectId = "flow" | "visconf" | "synapse" | "the-cube" | "python-course";
 
 /** Chave de texto em `projects.*` nos dicionários. */
-export type ProjectTextKey = "flow" | "pythonCourse" | "pip";
+export type ProjectTextKey = "flow" | "visconf" | "synapse" | "theCube" | "pythonCourse";
+
+export type ProjectDemoKind =
+  "flow-pipeline" | "visconf-bom" | "synapse-arch" | "cube-system";
+
+export type ProjectDemoType =
+  "hosted-web" | "conceptual-simulation" | "architecture-explorer" | "code-only";
+
+export type DeploymentStatus = "live" | "conceptual" | "local-cli";
+
+export type ProjectViewTab = "overview" | "architecture" | "demo" | "source";
+
+export type FlowModuleId = "pgr" | "sap" | "lot" | "prod" | "visconf" | "techlyst";
 
 export interface ProjectModule {
-  id: "pgr" | "sap" | "lot" | "prod" | "visconf" | "techlyst";
+  id: FlowModuleId;
   name: string;
+  /** Duração aproximada antes/depois (em minutos) para barra comparativa proporcional. */
+  beforeMinutes?: number;
+  afterMinutes?: number;
+  /** Rótulo de vazão quando o ganho é de throughput e não de duração fixa. */
+  throughputBadge?: string;
+  /** Quando o módulo também possui um estudo de caso dedicado (ex.: VISCONF). */
+  caseStudyId?: ProjectId;
 }
 
 export interface Project {
-  id: string;
+  id: ProjectId;
   textKey: ProjectTextKey;
   name: string;
   kind: ProjectKind;
+  tier: ProjectTier;
+  status: ProjectStatus;
+  /** URL pública do repositório no GitHub. */
   repository: string;
-  /** Para forks: repositório do autor original. */
-  originalRepository?: string;
-  /** Nomes de tecnologia exibidos como estão (não traduzidos). */
-  technologies?: string[];
+  /** Nome exato do repositório no GitHub para enriquecimento via `/api/github/repos`. */
+  repoName: string;
+  /** URL pública da demonstração hospedada, apenas quando verificada. */
+  demoUrl?: string;
+  deploymentStatus: DeploymentStatus;
+  architectureAvailable: boolean;
+  demoType: ProjectDemoType;
+  /** Tecnologias exibidas como nomes próprios (não traduzidos). */
+  technologies: string[];
   modules?: ProjectModule[];
+  demo?: ProjectDemoKind;
 }
 
 export interface ExperienceEntry {
-  id: string;
+  id: "suzano";
   organization: string;
-  /** IDs de projetos em `projects.ts` entregues nesta etapa. */
-  deliverables: string[];
+  location: string;
+  deliverables: ProjectId[];
+  technologies: string[];
 }
 
 export interface EducationEntry {
   id: "etec" | "cruzeiro";
   institution: string;
   textKey: "etec" | "cruzeiro";
+  period: string;
+}
+
+export interface CourseEntry {
+  id: string;
+  name: string;
+  nameEn: string;
+  provider: string;
+  hours: number;
+}
+
+export interface SpokenLanguage {
+  id: "english" | "spanish";
+  textKey: "english" | "spanish";
 }
 
 export type TechCategoryId = "development" | "automation" | "data" | "tools";
+
+/**
+ * Diferenciação obrigatória dos três níveis de uso real:
+ * - professional: experiência profissional prática (Suzano / FLOW / VISCONF)
+ * - project: tecnologias aplicadas em projetos pessoais (THE CUBE / SYNAPSE)
+ * - study: conhecimentos em desenvolvimento / formação acadêmica e cursos
+ */
+export type TechUsageContext = "professional" | "project" | "study";
 
 export interface Technology {
   id: string;
   name: string;
   category: TechCategoryId;
-  /**
-   * Projetos em que o uso está documentado. Deliberadamente opcional: só
-   * preenchido com evidência. Sem barras de proficiência.
-   */
-  usedIn?: string[];
+  context: TechUsageContext;
+  /** Nível explícito apenas quando declarado no currículo (ex.: "basic"). */
+  levelNote?: "basic";
+  /** Projetos em que o uso está documentado. */
+  usedIn?: ProjectId[];
+  /** Exemplos concretos de aplicação verificada (PT-BR e EN). */
+  usagePt?: string[];
+  usageEn?: string[];
+}
+
+export type DiscoveryCardId = "currently" | "featured" | "achievements" | "impact";
+
+export interface DiscoveryCardConfig {
+  id: DiscoveryCardId;
+  targetApp?: AppId;
+  targetProject?: ProjectId;
 }

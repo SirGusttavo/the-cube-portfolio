@@ -1,38 +1,160 @@
-# The Cube
+<div align="center">
 
-Portfólio interativo 3D e ambiente desktop web de **Gustavo Morais**.
-**EXPLORE. DISCOVER. BUILD.**
+# ◈ The Cube
 
-Um cubo modular 4×4×4 (56 blocos com miolo oco) coordena uma experiência dividida em quatro pilares distintos:
+### EXPLORE. DISCOVER. BUILD.
 
-- **CUBO (`EXPLORE`)**: navegação espacial pelas 6 áreas principais + mapa acessível das faces (`CubeCompass`) e fallback sem WebGL.
-- **INFO CARDS (`DISCOVER`)**: painel inferior de descoberta rápida (`CURRENTLY`, `FEATURED`, `ACHIEVEMENTS`, `IMPACT`) com expansão inline e links contextuais.
-- **TERMINAL (`BUILD`)**: CLI segura para consulta direta de projetos, comparações (`compare flow synapse`), busca (`find`), métricas e currículos.
-- **TASKBAR (`MANAGE`)**: gerenciamento de janelas abertas (foco, minimizar, maximizar/restaurar, fechar), Central de Comandos (`Ctrl/⌘+K`), som opcional, tutorial interativo, idioma (PT-BR / EN) e relógio.
+**An interactive 3D portfolio and digital workspace.**
 
-## Comandos
+Um ambiente interativo que reúne projetos, experiências e tecnologias em uma interface inspirada em sistemas desktop, combinando desenvolvimento web, exploração espacial e interação 3D.
+
+<br />
+
+[**🌐 Acessar The Cube**](https://the-cube-portfolio.vercel.app) · [**💻 Código-fonte**](https://github.com/SirGusttavo/the-cube-portfolio)
+
+<br />
+
+`Next.js` `React` `TypeScript` `Three.js` `React Three Fiber` `Tailwind CSS`
+
+</div>
+
+---
+
+## ◈ Beyond a Portfolio
+
+The Cube nasceu da ideia de transformar um portfólio convencional em uma experiência de exploração.
+
+No centro da interface está um cubo modular 4×4×4, composto por 56 blocos e um núcleo oco. Cada uma de suas seis faces representa uma área de navegação, conectando projetos, trajetória, tecnologias e outras informações.
+
+A experiência é organizada em quatro pilares:
+
+### 01 — EXPLORE
+**Spatial Navigation**
+
+O cubo é o ponto central da experiência. Suas seis faces funcionam como áreas independentes de navegação, acompanhadas por um mapa acessível (`CubeCompass`) e alternativas para dispositivos sem suporte a WebGL.
+
+### 02 — DISCOVER
+**Contextual Insights**
+
+Os Info Cards apresentam informações relevantes sobre trajetória, projetos, conquistas e resultados, com conteúdo expansível e links contextuais.
+
+- `CURRENTLY`
+- `FEATURED`
+- `ACHIEVEMENTS`
+- `IMPACT`
+
+### 03 — BUILD
+**Interactive Terminal**
+
+Uma interface de linha de comando que permite explorar o conteúdo do portfólio sem depender exclusivamente da navegação visual.
+
+Entre os recursos estão consultas de projetos, pesquisas, métricas, currículos e comparações, como:
 
 ```bash
-npm ci               # instala dependências exatas do lockfile
-npm run dev          # ambiente local em http://localhost:3000
-npm run build        # build de produção (Next.js Turbopack)
-npm run typecheck    # tsc --noEmit
-npm run lint         # eslint
-npm run format:check # prettier --check .
-npm test             # vitest run
-npm run resume       # gera public/resume/gustavo-morais-{pt-BR,en}.pdf
+compare flow synapse
+find python
 ```
 
-Requer Node 22+ (validado em Node 26). Para `npm run resume`, utiliza Chrome ou Edge instalado no sistema (ou variável `CHROME_PATH`).
+### 04 — MANAGE
+**Desktop Experience**
 
-## Documentação Técnica
+A Taskbar concentra os controles do ambiente:
 
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — camadas da aplicação, fronteira R3F/DOM e estabilidade das janelas.
-- [`docs/INTERACTIONS.md`](docs/INTERACTIONS.md) — funcionamento do Cubo, Info Cards, Terminal, Taskbar, tutorial e sons opcionais.
-- [`docs/PROJECTS.md`](docs/PROJECTS.md) — catálogo atual (`FLOW`, `VISCONF`, `SYNAPSE`, `The Cube`, `Python Course`) e como adicionar novos projetos.
-- [`docs/RESUME.md`](docs/RESUME.md) — funcionamento do gerador de currículos PDF e como atualizar PT-BR e EN.
-- [`docs/DECISIONS.md`](docs/DECISIONS.md) — pesquisa de design, remoção do GSAP, decisões de arquitetura e reconciliação de dados.
+- Gerenciamento de janelas.
+- Foco, minimização e restauração.
+- Central de Comandos (`Ctrl/⌘ + K`).
+- Controles de áudio.
+- Alternância entre português e inglês.
+- Tutorial interativo e relógio.
 
-## Regras de Conteúdo
+---
 
-Nenhuma métrica, link ou captura é inventada. Todos os dados profissionais, projetos e resultados são sincronizados a partir de `src/data/` e `src/i18n/locales/`.
+## ◈ Technology Stack
+
+| Tecnologia | Aplicação |
+|---|---|
+| Next.js | Framework e estrutura da aplicação |
+| React | Construção da interface |
+| TypeScript | Tipagem e segurança |
+| Three.js | Renderização 3D |
+| React Three Fiber | Integração entre React e Three.js |
+| Drei | Componentes e recursos auxiliares para 3D |
+| Tailwind CSS | Estilização e responsividade |
+
+---
+
+## ◈ Getting Started
+
+### Requirements
+
+- Node.js 22+
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/SirGusttavo/the-cube-portfolio.git
+cd the-cube-portfolio
+npm ci
+npm run dev
+```
+
+A aplicação estará disponível em `http://localhost:3000`.
+
+### Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Inicia o ambiente de desenvolvimento |
+| `npm run build` | Gera o build de produção com Next.js Turbopack |
+| `npm run typecheck` | Verifica os tipos com TypeScript |
+| `npm run lint` | Executa o ESLint |
+| `npm run format:check` | Verifica a formatação com Prettier |
+| `npm test` | Executa os testes com Vitest |
+| `npm run resume` | Gera os currículos em PDF |
+
+> **Resume Generator:** requer Google Chrome ou Microsoft Edge instalado. Também aceita o caminho do navegador pela variável `CHROME_PATH`.
+
+Os currículos são gerados em:
+
+```text
+public/resume/
+├── gustavo-morais-pt-BR.pdf
+└── gustavo-morais-en.pdf
+```
+
+---
+
+## ◈ Documentation
+
+A documentação técnica e as decisões de implementação estão disponíveis em `docs/`.
+
+| Document | Content |
+|---|---|
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Arquitetura, camadas da aplicação e integração R3F/DOM |
+| [INTERACTIONS.md](docs/INTERACTIONS.md) | Navegação, interações, Terminal, Taskbar e áudio |
+| [PROJECTS.md](docs/PROJECTS.md) | Catálogo de projetos e inclusão de novas iniciativas |
+| [RESUME.md](docs/RESUME.md) | Geração e atualização dos currículos |
+| [DECISIONS.md](docs/DECISIONS.md) | Decisões técnicas e evolução da arquitetura |
+
+---
+
+## ◈ Data Integrity
+
+A consistência das informações é parte fundamental do projeto.
+
+Os dados de trajetória, projetos, métricas e conquistas são centralizados em `src/data/` e `src/i18n/locales/`, permitindo manter as informações sincronizadas entre os componentes e os idiomas disponíveis.
+
+Nenhuma métrica, conquista ou funcionalidade é apresentada como real sem corresponder à implementação ou aos resultados documentados.
+
+---
+
+<div align="center">
+
+**EXPLORE. DISCOVER. BUILD.**
+
+Designed & developed by **Gustavo Morais**
+
+[LinkedIn](https://www.linkedin.com/) · [GitHub](https://github.com/SirGusttavo) · [The Cube](https://the-cube-portfolio.vercel.app)
+
+</div>

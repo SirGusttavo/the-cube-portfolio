@@ -292,6 +292,11 @@ function ProjectExplorerView({
   );
 }
 
+const VISCONF_COLLABORATOR = {
+  name: "João Pedro Gama",
+  linkedinUrl: "https://www.linkedin.com/in/jo%C3%A3o-pedro-53335522b/",
+} as const;
+
 function ProjectOverviewTab({
   project,
   onChangeSubtab,
@@ -302,7 +307,31 @@ function ProjectOverviewTab({
   const { t } = useI18n();
   return (
     <div className="space-y-5">
-      <p className="text-sm leading-relaxed text-ink">{t(textKey(project, "summary"))}</p>
+      <div className="space-y-2">
+        <p className="text-sm leading-relaxed text-ink">
+          {t(textKey(project, "summary"))}
+        </p>
+
+        {project.id === "visconf" && (
+          <p className="text-sm leading-relaxed text-ink-secondary">
+            {t("projects.visconf.collabBefore")}
+            <a
+              href={VISCONF_COLLABORATOR.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex cursor-pointer items-center gap-1 font-medium text-accent underline decoration-accent/45 underline-offset-4 transition-all hover:text-accent-light hover:decoration-accent hover:drop-shadow-[0_0_8px_rgba(255,121,0,0.45)]"
+            >
+              <span>{VISCONF_COLLABORATOR.name}</span>
+              <ExternalLinkIcon
+                aria-hidden
+                className="size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+              <span className="sr-only"> ({t("common.newTab")})</span>
+            </a>
+            {t("projects.visconf.collabAfter")}
+          </p>
+        )}
+      </div>
 
       {project.id === "flow" && (
         <p

@@ -66,6 +66,7 @@ let crossfadeTimer: ReturnType<typeof setInterval> | null = null;
 let crossfading = false;
 let activeDeckGain = 0; // multiplicador 0..1 aplicado sobre state.volume
 let unlockCleanup: (() => void) | null = null;
+let unlockInFlight = false;
 let sfxCtx: AudioContext | null = null;
 
 function emit() {
@@ -174,6 +175,7 @@ function cancelFades() {
 }
 
 function removeUnlockListeners() {
+  unlockInFlight = false;
   if (unlockCleanup) {
     unlockCleanup();
     unlockCleanup = null;
@@ -360,21 +362,51 @@ function fadeActiveTo(targetGain: number, durationMs: number, onDone?: () => voi
 function armFirstInteractionUnlock() {
   if (typeof window === "undefined" || unlockCleanup) return;
 
+  const events = ["pointerdown", "click", "touchend", "keydown"] as const;
+
   const onInteract = (e: Event) => {
     // Se o clique inicial foi diretamente no controle de áudio, deixa o controle agir sem conflito.
-    const target = e.target as HTMLElement | null;
+    const target = e.target as { closest?: (selector: string) => unknown } | null;
     if (target?.closest?.("[data-audio-control]")) return;
-    removeUnlockListeners();
-    if (state.enabled && state.ambient && state.volume > 0 && !state.playing) {
-      startDeckPlayback(false);
+    if (unlockInFlight) return;
+    if (!state.enabled || !state.ambient || state.volume <= 0 || state.playing) {
+      removeUnlockListeners();
+      return;
+    }
+    unlockInFlight = true;
+    startDeckPlayback(true);
+  };
+
+  const onVisibility = () => {
+    if (
+      typeof document !== "undefined" &&
+      document.visibilityState === "visible" &&
+      state.autoplayBlocked &&
+      !state.playing &&
+      !unlockInFlight &&
+      state.enabled &&
+      state.ambient &&
+      state.volume > 0
+    ) {
+      unlockInFlight = true;
+      startDeckPlayback(true);
     }
   };
 
-  window.addEventListener("pointerdown", onInteract, { passive: true });
-  window.addEventListener("keydown", onInteract, { passive: true });
+  for (const ev of events) {
+    window.addEventListener(ev, onInteract, { capture: true, passive: true });
+  }
+  if (typeof document !== "undefined" && document.addEventListener) {
+    document.addEventListener("visibilitychange", onVisibility);
+  }
+
   unlockCleanup = () => {
-    window.removeEventListener("pointerdown", onInteract);
-    window.removeEventListener("keydown", onInteract);
+    for (const ev of events) {
+      window.removeEventListener(ev, onInteract, true);
+    }
+    if (typeof document !== "undefined" && document.removeEventListener) {
+      document.removeEventListener("visibilitychange", onVisibility);
+    }
   };
 }
 
@@ -396,6 +428,7 @@ function startDeckPlayback(isAutoplayAttempt: boolean) {
 
   const playPromise = deck.play();
   if (!playPromise) {
+    removeUnlockListeners();
     setState({ playing: true, autoplayBlocked: false });
     fadeActiveTo(1, FADE_IN_MS);
     return;
@@ -408,6 +441,7 @@ function startDeckPlayback(isAutoplayAttempt: boolean) {
       fadeActiveTo(1, FADE_IN_MS);
     })
     .catch(() => {
+      unlockInFlight = false;
       if (isAutoplayAttempt) {
         setState({ playing: false, autoplayBlocked: true });
         armFirstInteractionUnlock();

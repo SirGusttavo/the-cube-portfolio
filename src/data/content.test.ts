@@ -132,4 +132,15 @@ describe("integridade dos dados do portfólio", () => {
     expect(translate("pt-BR", "audio.ambient").toLowerCase()).not.toContain("industrial");
     expect(translate("en", "audio.ambient").toLowerCase()).not.toContain("industrial");
   });
+
+  it("exibe o reconhecimento exato de colaboração do VISCONF com João Pedro Gama em PT-BR e EN", () => {
+    const ptFull = `${translate("pt-BR", "projects.visconf.collabBefore")}João Pedro Gama${translate("pt-BR", "projects.visconf.collabAfter")}`;
+    const enFull = `${translate("en", "projects.visconf.collabBefore")}João Pedro Gama${translate("en", "projects.visconf.collabAfter")}`;
+    expect(ptFull).toBe(
+      "Desenvolvido em parceria com João Pedro Gama. Clique no nome para conhecer seu LinkedIn e descobrir mais sobre seus projetos.",
+    );
+    expect(enFull).toBe(
+      "Developed in collaboration with João Pedro Gama. Click his name to visit his LinkedIn profile and explore his other projects.",
+    );
+  });
 });

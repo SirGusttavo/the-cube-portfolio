@@ -170,6 +170,34 @@ describe("motor de áudio Quiet Worlds V2 (src/lib/sound.ts)", () => {
     expect(FakeAudio.instances[0].volume).toBeCloseTo(0.1, 3);
   });
 
+  it("mantém o desbloqueio armado se pointerdown for rejeitado (Safari/iOS) e inicia no click/touchend seguinte", async () => {
+    const { fakeWindow } = setupBrowserEnv();
+    FakeAudio.blockNextPlay = true;
+    const { sound } = await import("@/lib/sound");
+
+    sound.initAutoplay();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(sound.getState().autoplayBlocked).toBe(true);
+
+    // Simula Safari/iOS rejeitando play() no pointerdown
+    FakeAudio.blockNextPlay = true;
+    fakeWindow.dispatch("pointerdown", { target: { closest: () => null } });
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(sound.getState().playing).toBe(false);
+    expect(sound.getState().autoplayBlocked).toBe(true);
+
+    // Evento click/touchend imediatamente seguinte desbloqueia e inicia fade-in
+    fakeWindow.dispatch("click", { target: { closest: () => null } });
+    await Promise.resolve();
+    expect(sound.getState().playing).toBe(true);
+    expect(sound.getState().autoplayBlocked).toBe(false);
+
+    vi.advanceTimersByTime(1900);
+    expect(FakeAudio.instances[0].volume).toBeCloseTo(0.1, 3);
+  });
+
   it("respeita prefers-reduced-motion sem autoplay, mas permite Play manual", async () => {
     setupBrowserEnv({ reducedMotion: true });
     const { sound } = await import("@/lib/sound");

@@ -90,7 +90,7 @@ export const projects: readonly Project[] = [
   {
     id: "the-cube",
     textKey: "theCube",
-    name: "THE CUBE",
+    name: "The Cube",
     kind: "personal",
     tier: "featured",
     status: "live",

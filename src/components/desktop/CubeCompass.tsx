@@ -52,7 +52,7 @@ export function CubeCompass({ onSelectFace }: { onSelectFace: (face: FaceId) => 
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label={t("cube.compassLabel")}
-        className="chrome flex h-9 items-center gap-1.5 rounded-xl border border-line/65 bg-[rgba(12,14,18,0.88)] px-2.5 text-xs text-ink transition-all hover:border-accent/70 active:scale-[0.98] sm:gap-2 sm:px-3"
+        className="chrome flex h-9 items-center gap-1 rounded-xl border border-line/65 bg-[rgba(12,14,18,0.88)] px-2 text-xs text-ink transition-all hover:border-accent/70 active:scale-[0.98] sm:gap-2 sm:px-3"
       >
         <Box aria-hidden className="size-3.5 text-accent" />
         <span className="hidden font-mono text-[10px] tracking-[0.18em] text-accent uppercase sm:inline">
@@ -71,13 +71,13 @@ export function CubeCompass({ onSelectFace }: { onSelectFace: (face: FaceId) => 
         <div
           role="menu"
           aria-label={t("cube.compassLabel")}
-          className="chrome panel-reveal absolute right-0 mt-2 w-72 rounded-xl border border-line/70 bg-[rgba(12,14,18,0.97)] p-2 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.9)]"
+          className="panel-reveal fixed inset-x-3 top-14 z-50 max-h-[calc(100dvh-6.5rem)] overflow-y-auto rounded-xl border border-line/80 bg-[#0b0d12]/97 p-2 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.95)] backdrop-blur-xl sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-72"
         >
-          <div className="flex items-center justify-between px-2.5 pt-1 pb-2">
+          <div className="flex items-center justify-between gap-2 px-2.5 pt-1 pb-2">
             <span className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase">
               {t("cube.compassToggle")}
             </span>
-            <span className="font-mono text-[10px] text-ink-muted">
+            <span className="shrink-0 font-mono text-[10px] text-ink-muted">
               {exploredFaces.length}/{faces.length}
             </span>
           </div>
@@ -98,16 +98,16 @@ export function CubeCompass({ onSelectFace }: { onSelectFace: (face: FaceId) => 
                     }
                     className="flex w-full items-start justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-accent/12"
                   >
-                    <span className="min-w-0">
+                    <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2">
-                        <span className="font-mono text-[10px] text-accent">
+                        <span className="shrink-0 font-mono text-[10px] text-accent">
                           {String(face.index).padStart(2, "0")}
                         </span>
-                        <span className="text-xs font-medium text-ink">
+                        <span className="text-xs font-medium break-words text-ink">
                           {t(`faces.${face.id}.label`)}
                         </span>
                       </span>
-                      <span className="mt-0.5 block truncate text-[11px] text-ink-secondary">
+                      <span className="mt-0.5 block text-[11px] leading-snug break-words text-ink-secondary">
                         {t(`faces.${face.id}.hint`)}
                       </span>
                     </span>

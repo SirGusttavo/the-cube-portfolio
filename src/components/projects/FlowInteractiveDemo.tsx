@@ -211,27 +211,27 @@ function VisconfSimulator() {
   const completed = stepIdx >= steps.length;
 
   return (
-    <div className="space-y-3 rounded-xl border border-accent/35 bg-[#0c0e13] p-3.5">
+    <div className="min-w-0 max-w-full space-y-3 rounded-xl border border-accent/35 bg-[#0c0e13] p-3 sm:p-3.5">
       {/* Barra superior estilo janela Tkinter do VISCONF */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/50 pb-2.5">
-        <div>
-          <p className="font-mono text-[11px] font-semibold text-accent">
+        <div className="min-w-0 flex-1">
+          <p className="font-mono text-[11px] font-semibold break-words text-accent">
             VISCONF · Plan Reader · Desconto · Explosão · Pallets · Relatório
           </p>
-          <p className="text-[10px] text-ink-muted">
+          <p className="text-[10px] break-words text-ink-muted">
             {isPt
               ? "Simulação ilustrativa da interface Tkinter (dados fictícios, sem conexão ao SAP)"
               : "Illustrative Tkinter interface simulation (fictional data, no SAP connection)"}
           </p>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
             disabled={running || activeRows.length === 0}
             onClick={runPipeline}
             className="inline-flex items-center gap-1.5 rounded-lg border border-accent/65 bg-accent/18 px-2.5 py-1 font-mono text-[11px] font-medium text-ink transition-colors hover:bg-accent/28 disabled:opacity-50"
           >
-            <Play aria-hidden className="size-3 text-accent" />
+            <Play aria-hidden className="size-3 shrink-0 text-accent" />
             {isPt ? "Executar Pipeline" : "Run Pipeline"}
           </button>
           {stepIdx >= 0 && (
@@ -248,8 +248,8 @@ function VisconfSimulator() {
       </div>
 
       {/* Controles inspirados nas 3 seções reais do VISCONF */}
-      <div className="grid gap-2.5 sm:grid-cols-3">
-        <div className="rounded-lg border border-line/45 bg-black/35 p-2.5">
+      <div className="grid min-w-0 gap-2.5 sm:grid-cols-3">
+        <div className="min-w-0 rounded-lg border border-line/45 bg-black/35 p-2.5">
           <span className="block font-mono text-[9.5px] text-accent uppercase">
             1 · {isPt ? "Fonte do Plano" : "Plan Source"}
           </span>
@@ -261,11 +261,11 @@ function VisconfSimulator() {
           </span>
         </div>
 
-        <div className="rounded-lg border border-line/45 bg-black/35 p-2.5">
+        <div className="min-w-0 rounded-lg border border-line/45 bg-black/35 p-2.5">
           <span className="block font-mono text-[9.5px] text-accent uppercase">
             2 · {isPt ? "Datas de Interesse" : "Target Dates"}
           </span>
-          <div className="mt-1.5 flex gap-1">
+          <div className="mt-1.5 flex flex-wrap gap-1">
             <button
               type="button"
               onClick={() => setDatePreset("2d")}
@@ -291,7 +291,7 @@ function VisconfSimulator() {
           </div>
         </div>
 
-        <div className="rounded-lg border border-line/45 bg-black/35 p-2.5">
+        <div className="min-w-0 rounded-lg border border-line/45 bg-black/35 p-2.5">
           <span className="block font-mono text-[9.5px] text-accent uppercase">
             3 · {isPt ? "Linhas Ativas" : "Active Lines"}
           </span>
@@ -316,14 +316,14 @@ function VisconfSimulator() {
 
       {/* Progresso e log das 5 etapas */}
       {stepIdx >= 0 && (
-        <div className="space-y-1.5 rounded-lg border border-line/50 bg-black/50 p-2.5 font-mono text-[11px]">
+        <div className="min-w-0 space-y-1.5 rounded-lg border border-line/50 bg-black/50 p-2.5 font-mono text-[11px]">
           {steps.map((label, idx) => {
             const done = stepIdx > idx;
             const active = stepIdx === idx && running;
             return (
               <div
                 key={label}
-                className={`flex items-center gap-2 ${
+                className={`flex items-start gap-2 ${
                   done
                     ? "text-success"
                     : active
@@ -331,8 +331,8 @@ function VisconfSimulator() {
                       : "text-ink-muted/60"
                 }`}
               >
-                <CheckCircle2 aria-hidden className="size-3 shrink-0" />
-                <span>{label}</span>
+                <CheckCircle2 aria-hidden className="mt-0.5 size-3 shrink-0" />
+                <span className="min-w-0 flex-1 break-words">{label}</span>
               </div>
             );
           })}
@@ -340,7 +340,7 @@ function VisconfSimulator() {
       )}
 
       {/* Tabela de Necessidade Líquida de Insumos */}
-      <div className="overflow-x-auto rounded-lg border border-line/50 bg-black/35">
+      <div className="max-w-full overflow-x-auto rounded-lg border border-line/50 bg-black/35">
         <table className="w-full text-left font-mono text-[11px]">
           <thead className="border-b border-line/50 bg-white/[0.03] text-[10px] text-ink-muted uppercase">
             <tr>
@@ -363,10 +363,14 @@ function VisconfSimulator() {
                   <td className="px-2.5 py-1.5 text-ink">
                     <span className="text-accent-light">{row.code}</span> · {row.material}
                   </td>
-                  <td className="px-2 py-1.5 text-right">{planned}</td>
-                  <td className="px-2 py-1.5 text-right">-{row.produced}</td>
-                  <td className="px-2 py-1.5 text-right">-{row.stock}</td>
-                  <td className="px-2.5 py-1.5 text-right font-semibold">
+                  <td className="px-2 py-1.5 text-right whitespace-nowrap">{planned}</td>
+                  <td className="px-2 py-1.5 text-right whitespace-nowrap">
+                    -{row.produced}
+                  </td>
+                  <td className="px-2 py-1.5 text-right whitespace-nowrap">
+                    -{row.stock}
+                  </td>
+                  <td className="px-2.5 py-1.5 text-right font-semibold whitespace-nowrap">
                     <span className={net > 0 ? "text-accent-light" : "text-success"}>
                       {completed ? `${net} ${row.unit}` : "—"}
                     </span>
@@ -429,16 +433,16 @@ function TechlystSimulator() {
       : `~${threads * 45} mat/h (${threads} thread${threads > 1 ? "s" : ""})`;
 
   return (
-    <div className="space-y-3 rounded-xl border border-accent/35 bg-[#0c0e13] p-3.5">
+    <div className="min-w-0 max-w-full space-y-3 rounded-xl border border-accent/35 bg-[#0c0e13] p-3 sm:p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/50 pb-2.5">
-        <div>
-          <p className="font-mono text-[11px] font-semibold text-accent">
+        <div className="min-w-0 flex-1">
+          <p className="font-mono text-[11px] font-semibold break-words text-accent">
             TECHLYST ·{" "}
             {isPt
               ? "Extração e Tratamento (BOM) — C203"
               : "BOM Extraction & Cleaning — C203"}
           </p>
-          <p className="text-[10px] text-ink-muted">
+          <p className="text-[10px] break-words text-ink-muted">
             {isPt
               ? "Simulação ilustrativa da interface Tkinter + paralelismo C203/MM03 (SKUs fictícios)"
               : "Illustrative Tkinter UI + parallel C203/MM03 simulation (fictional SKUs)"}
@@ -448,16 +452,16 @@ function TechlystSimulator() {
           type="button"
           disabled={running || skuList.length === 0}
           onClick={startExtraction}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-accent/65 bg-accent/18 px-2.5 py-1 font-mono text-[11px] font-medium text-ink transition-colors hover:bg-accent/28 disabled:opacity-50"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-accent/65 bg-accent/18 px-2.5 py-1 font-mono text-[11px] font-medium text-ink transition-colors hover:bg-accent/28 disabled:opacity-50"
         >
-          <Play aria-hidden className="size-3 text-accent" />
+          <Play aria-hidden className="size-3 shrink-0 text-accent" />
           {isPt ? "Iniciar Extração" : "Start Extraction"}
         </button>
       </div>
 
       {/* Formulário fiel ao techlyst.py */}
-      <div className="grid gap-2.5 sm:grid-cols-[1.2fr_1fr]">
-        <label className="block space-y-1">
+      <div className="grid min-w-0 gap-2.5 sm:grid-cols-[1.2fr_1fr]">
+        <label className="block min-w-0 space-y-1">
           <span className="font-mono text-[9.5px] text-accent uppercase">
             {isPt ? "SKUs (um por linha — fictícios)" : "SKUs (one per line — fictional)"}
           </span>
@@ -469,20 +473,20 @@ function TechlystSimulator() {
           />
         </label>
 
-        <div className="space-y-2 rounded-lg border border-line/50 bg-black/35 p-2.5">
-          <label className="flex items-center justify-between gap-2 text-[11px]">
+        <div className="min-w-0 space-y-2 rounded-lg border border-line/50 bg-black/35 p-2.5">
+          <label className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
             <span className="font-mono text-[10px] text-accent">CENTRO:</span>
             <select
               value={plant}
               onChange={(e) => setPlant(e.target.value)}
-              className="rounded border border-line/60 bg-[#12151d] px-2 py-0.5 font-mono text-[11px] text-ink"
+              className="max-w-full rounded border border-line/60 bg-[#12151d] px-2 py-0.5 font-mono text-[11px] text-ink"
             >
               <option>1000 - Plant-A</option>
               <option>2000 - Plant-B</option>
               <option>3000 - Plant-C</option>
             </select>
           </label>
-          <div className="flex items-center justify-between gap-2 text-[11px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
             <span className="font-mono text-[10px] text-accent">THREADS:</span>
             <div className="flex gap-1">
               {([1, 2, 3, 4] as const).map((n) => (
@@ -501,7 +505,7 @@ function TechlystSimulator() {
               ))}
             </div>
           </div>
-          <p className="flex items-center justify-between font-mono text-[10px] text-ink-muted">
+          <p className="flex flex-wrap items-center justify-between gap-1 font-mono text-[10px] text-ink-muted">
             <span>BASE INSUMOS: v1.0</span>
             <span className="text-accent-light">{throughputLabel}</span>
           </p>
@@ -509,11 +513,11 @@ function TechlystSimulator() {
       </div>
 
       {/* Lanes paralelas de workers */}
-      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+      <div className="grid min-w-0 grid-cols-2 gap-1.5 sm:grid-cols-4">
         {Array.from({ length: threads }, (_, i) => (
           <div
             key={i}
-            className={`rounded-lg border px-2 py-1.5 font-mono text-[10px] ${
+            className={`min-w-0 rounded-lg border px-2 py-1.5 font-mono text-[10px] ${
               running
                 ? "border-accent/55 bg-accent/10 text-ink"
                 : processed.length > 0
@@ -521,11 +525,11 @@ function TechlystSimulator() {
                   : "border-line/50 bg-black/35 text-ink-muted"
             }`}
           >
-            <span className="flex items-center gap-1">
-              <Cpu aria-hidden className="size-3" />
+            <span className="flex items-center gap-1 truncate">
+              <Cpu aria-hidden className="size-3 shrink-0" />
               Worker 0{i + 1}
             </span>
-            <span className="block text-[9.5px] opacity-80">
+            <span className="block truncate text-[9.5px] opacity-80">
               {running
                 ? "C203 → MM03…"
                 : processed.length > 0
@@ -540,7 +544,7 @@ function TechlystSimulator() {
 
       {/* Tabela Excel formatada de saída */}
       {processed.length > 0 && (
-        <div className="overflow-x-auto rounded-lg border border-line/50 bg-black/40">
+        <div className="max-w-full overflow-x-auto rounded-lg border border-line/50 bg-black/40">
           <table className="w-full text-left font-mono text-[11px]">
             <thead className="border-b border-line/50 bg-white/[0.03] text-[10px] text-ink-muted uppercase">
               <tr>
@@ -553,12 +557,12 @@ function TechlystSimulator() {
             <tbody className="divide-y divide-line/35 text-ink-secondary">
               {processed.map((sku, i) => (
                 <tr key={`${sku}-${i}`}>
-                  <td className="px-2.5 py-1.5 text-ink">{sku}</td>
-                  <td className="px-2 py-1.5">{plant.split(" ")[0]}</td>
-                  <td className="px-2 py-1.5">
+                  <td className="px-2.5 py-1.5 whitespace-nowrap text-ink">{sku}</td>
+                  <td className="px-2 py-1.5 whitespace-nowrap">{plant.split(" ")[0]}</td>
+                  <td className="px-2 py-1.5 whitespace-nowrap">
                     MATERIAL-{String.fromCharCode(65 + (i % 5))}
                   </td>
-                  <td className="px-2.5 py-1.5 text-right text-success">
+                  <td className="px-2.5 py-1.5 text-right whitespace-nowrap text-success">
                     {isPt ? "Validado" : "Validated"}
                   </td>
                 </tr>
@@ -617,30 +621,30 @@ function LotMinerSimulator() {
   const last = processed[processed.length - 1];
 
   return (
-    <div className="space-y-3 rounded-xl border border-accent/35 bg-[#0c0e13] p-3.5">
+    <div className="min-w-0 max-w-full space-y-3 rounded-xl border border-accent/35 bg-[#0c0e13] p-3 sm:p-3.5">
       {/* Cabeçalho fiel à JanelaProgresso do Lot Miner */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/50 pb-2.5">
-        <div>
-          <p className="font-mono text-[11px] font-semibold text-accent">
+        <div className="min-w-0 flex-1">
+          <p className="font-mono text-[11px] font-semibold break-words text-accent">
             LOT MINER ·{" "}
             {isPt
               ? "Auditoria SSRS (2 Edges × 4 abas offscreen)"
               : "SSRS Audit (2 Edges × 4 offscreen tabs)"}
           </p>
-          <p className="text-[10px] text-ink-muted">
+          <p className="text-[10px] break-words text-ink-muted">
             {isPt
               ? "Simulação ilustrativa da JanelaProgresso (lotes fictícios, sem conexão ao SSRS)"
               : "Illustrative JanelaProgresso simulation (fictional lots, no SSRS connection)"}
           </p>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             disabled={running}
             onClick={start}
             className="inline-flex items-center gap-1.5 rounded-lg border border-accent/65 bg-accent/18 px-2.5 py-1 font-mono text-[11px] font-medium text-ink transition-colors hover:bg-accent/28 disabled:opacity-50"
           >
-            <Play aria-hidden className="size-3 text-accent" />
+            <Play aria-hidden className="size-3 shrink-0 text-accent" />
             {isPt ? "Iniciar Extração" : "Start Extraction"}
           </button>
           {running && (
@@ -649,7 +653,7 @@ function LotMinerSimulator() {
               onClick={stopPartial}
               className="inline-flex items-center gap-1 rounded-lg border border-red-500/60 bg-red-500/15 px-2 py-1 font-mono text-[10px] text-red-300 hover:bg-red-500/25"
             >
-              <Square aria-hidden className="size-2.5" />
+              <Square aria-hidden className="size-2.5 shrink-0" />
               {isPt ? "Parar e Salvar Parcial" : "Stop & Save Partial"}
             </button>
           )}
@@ -657,7 +661,7 @@ function LotMinerSimulator() {
       </div>
 
       {/* Barra de progresso + métricas da JanelaProgresso */}
-      <div className="space-y-2 rounded-lg border border-line/50 bg-black/40 p-3">
+      <div className="min-w-0 space-y-2 rounded-lg border border-line/50 bg-black/40 p-3">
         <div className="flex items-center justify-between font-mono text-xs">
           <span className="font-semibold text-ink">
             {count} / {LOT_SAMPLE.length} {isPt ? "lotes" : "lots"}
@@ -671,15 +675,15 @@ function LotMinerSimulator() {
           />
         </div>
 
-        <div className="grid grid-cols-3 gap-2 pt-1 font-mono text-[10px]">
-          <div className="rounded bg-white/[0.03] px-2 py-1">
-            <span className="block text-ink-muted">
+        <div className="grid min-w-0 grid-cols-2 gap-2 pt-1 font-mono text-[10px] sm:grid-cols-3">
+          <div className="min-w-0 rounded bg-white/[0.03] px-2 py-1">
+            <span className="block truncate text-ink-muted">
               {isPt ? "Média/lote" : "Avg/lot"}
             </span>
             <span className="text-ink">{count > 0 ? "~2.0 s" : "—"}</span>
           </div>
-          <div className="rounded bg-white/[0.03] px-2 py-1">
-            <span className="block text-ink-muted">
+          <div className="min-w-0 rounded bg-white/[0.03] px-2 py-1">
+            <span className="block truncate text-ink-muted">
               OK / {isPt ? "Revisar" : "Review"}
             </span>
             <span className="text-ink">
@@ -687,8 +691,8 @@ function LotMinerSimulator() {
               <span className="text-accent-light">{revCount}</span>
             </span>
           </div>
-          <div className="rounded bg-white/[0.03] px-2 py-1">
-            <span className="block text-ink-muted">
+          <div className="col-span-2 min-w-0 rounded bg-white/[0.03] px-2 py-1 sm:col-span-1">
+            <span className="block truncate text-ink-muted">
               {isPt ? "Último lote" : "Last lot"}
             </span>
             <span className="text-ink">{last ? last.lot : "—"}</span>
@@ -696,11 +700,13 @@ function LotMinerSimulator() {
         </div>
 
         {stoppedPartial && (
-          <p className="flex items-center gap-1.5 font-mono text-[10px] text-accent-light">
-            <Terminal aria-hidden className="size-3" />
-            {isPt
-              ? `Execução interrompida com segurança: ${count} lotes salvos parcialmente.`
-              : `Safely stopped: ${count} lots saved partially.`}
+          <p className="flex items-start gap-1.5 font-mono text-[10px] break-words text-accent-light">
+            <Terminal aria-hidden className="mt-0.5 size-3 shrink-0" />
+            <span>
+              {isPt
+                ? `Execução interrompida com segurança: ${count} lotes salvos parcialmente.`
+                : `Safely stopped: ${count} lots saved partially.`}
+            </span>
           </p>
         )}
       </div>

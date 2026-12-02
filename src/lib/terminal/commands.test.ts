@@ -186,13 +186,13 @@ describe("runCommand", () => {
     expect(runCommand("date", en).lines[0]).toMatch(/November/);
   });
 
-  it("projects lista FLOW, VISCONF (sem Engine), SYNAPSE, THE CUBE e não contém fork", () => {
+  it("projects lista FLOW, VISCONF (sem Engine), SYNAPSE, The Cube e não contém fork", () => {
     const text = runCommand("projects", pt).lines.join("\n");
     expect(text).toContain("FLOW");
     expect(text).toContain("VISCONF");
     expect(text).not.toContain("VISCONF Engine");
     expect(text).toContain("SYNAPSE");
-    expect(text).toContain("THE CUBE");
+    expect(text).toContain("The Cube");
     expect(text.toLowerCase()).not.toContain("picture-in-picture");
     expect(text.toLowerCase()).not.toContain("fork");
   });

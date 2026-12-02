@@ -1,6 +1,6 @@
 # Registro de Decisões Técnicas e Pesquisa de Design
 
-Este documento registra as decisões arquiteturais tomadas na evolução do **THE CUBE**, suas justificativas técnicas e os insights de pesquisa que orientaram o design.
+Este documento registra as decisões arquiteturais tomadas na evolução do **The Cube**, suas justificativas técnicas e os insights de pesquisa que orientaram o design.
 
 ---
 
@@ -13,7 +13,7 @@ Foram analisados padrões de portfólios interativos 3D, interfaces inspiradas e
 - **O paradoxo dos 30 segundos**: portfólios 3D encantam na exploração, mas recrutadores precisam localizar resumo, currículo, projetos e contato em segundos.
   - _Aplicação_: **Modo Recrutador** discreto no cabeçalho, **Visualizador de Currículo** (`ResumeModal`) sem download forçado, `CubeCompass`, Info Cards e `Ctrl/⌘+K`.
 - **Transparência sobre deploys e código**: fingir deploys online ou rodar shell falso quebra credibilidade técnica.
-  - _Aplicação_: separação explícita entre **Código-Fonte**, **Live Demo** (apenas URLs verificadas como `https://the-cube-portfolio.vercel.app`) e **Arquitetura** (fluxos interativos clicáveis para FLOW, VISCONF, SYNAPSE e THE CUBE).
+  - _Aplicação_: separação explícita entre **Código-Fonte**, **Live Demo** (apenas URLs verificadas como `https://the-cube-portfolio.vercel.app`) e **Arquitetura** (fluxos interativos clicáveis para FLOW, VISCONF, SYNAPSE e The Cube).
 
 ---
 

@@ -28,23 +28,23 @@ export function ContactApp() {
   };
 
   return (
-    <div className="space-y-4 p-6">
-      <p className="text-sm text-ink-secondary">{t("contact.intro")}</p>
+    <div className="min-w-0 space-y-4 p-4 sm:p-6">
+      <p className="text-sm break-words text-ink-secondary">{t("contact.intro")}</p>
       <ul className="space-y-2">
-        <li className="flex items-stretch gap-2">
+        <li className="flex min-w-0 items-stretch gap-2">
           <a href={`mailto:${profile.email}`} className={`${row} min-w-0 flex-1`}>
             <Mail aria-hidden className="size-5 shrink-0 text-accent" />
             <span className="min-w-0">
               <span className="block text-[11px] text-ink-muted">
                 {t("contact.email")}
               </span>
-              <span className="block truncate">{profile.email}</span>
+              <span className="block truncate text-xs sm:text-sm">{profile.email}</span>
             </span>
           </a>
           <button
             type="button"
             onClick={() => copyText("email", profile.email)}
-            className={`${buttonClass} shrink-0`}
+            className={`${buttonClass} shrink-0 px-2.5 sm:px-3`}
             aria-label={t("contact.copyEmail")}
           >
             {copiedField === "email" ? (
@@ -52,13 +52,13 @@ export function ContactApp() {
             ) : (
               <Copy aria-hidden className="size-4" />
             )}
-            <span aria-live="polite">
+            <span aria-live="polite" className="hidden sm:inline">
               {copiedField === "email" ? t("common.copied") : t("common.copy")}
             </span>
           </button>
         </li>
 
-        <li className="flex items-stretch gap-2">
+        <li className="flex min-w-0 items-stretch gap-2">
           <a
             href={`tel:${profile.phone.replace(/[^\d+]/g, "")}`}
             className={`${row} min-w-0 flex-1`}
@@ -68,13 +68,13 @@ export function ContactApp() {
               <span className="block text-[11px] text-ink-muted">
                 {t("contact.phone")}
               </span>
-              <span className="block truncate">{profile.phone}</span>
+              <span className="block truncate text-xs sm:text-sm">{profile.phone}</span>
             </span>
           </a>
           <button
             type="button"
             onClick={() => copyText("phone", profile.phone)}
-            className={`${buttonClass} shrink-0`}
+            className={`${buttonClass} shrink-0 px-2.5 sm:px-3`}
             aria-label={t("contact.copyPhone")}
           >
             {copiedField === "phone" ? (
@@ -82,7 +82,7 @@ export function ContactApp() {
             ) : (
               <Copy aria-hidden className="size-4" />
             )}
-            <span aria-live="polite">
+            <span aria-live="polite" className="hidden sm:inline">
               {copiedField === "phone" ? t("common.copied") : t("common.copy")}
             </span>
           </button>

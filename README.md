@@ -1,4 +1,4 @@
-# THE CUBE
+# The Cube
 
 Portfólio interativo 3D e ambiente desktop web de **Gustavo Morais**.
 **EXPLORE. DISCOVER. BUILD.**
@@ -29,7 +29,7 @@ Requer Node 22+ (validado em Node 26). Para `npm run resume`, utiliza Chrome ou 
 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — camadas da aplicação, fronteira R3F/DOM e estabilidade das janelas.
 - [`docs/INTERACTIONS.md`](docs/INTERACTIONS.md) — funcionamento do Cubo, Info Cards, Terminal, Taskbar, tutorial e sons opcionais.
-- [`docs/PROJECTS.md`](docs/PROJECTS.md) — catálogo atual (`FLOW`, `VISCONF`, `SYNAPSE`, `THE CUBE`, `Python Course`) e como adicionar novos projetos.
+- [`docs/PROJECTS.md`](docs/PROJECTS.md) — catálogo atual (`FLOW`, `VISCONF`, `SYNAPSE`, `The Cube`, `Python Course`) e como adicionar novos projetos.
 - [`docs/RESUME.md`](docs/RESUME.md) — funcionamento do gerador de currículos PDF e como atualizar PT-BR e EN.
 - [`docs/DECISIONS.md`](docs/DECISIONS.md) — pesquisa de design, remoção do GSAP, decisões de arquitetura e reconciliação de dados.
 

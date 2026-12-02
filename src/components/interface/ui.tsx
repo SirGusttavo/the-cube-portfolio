@@ -23,7 +23,7 @@ export function ExternalLink({
 }
 
 export const buttonClass =
-  "inline-flex items-center gap-1 rounded-lg border border-line/70 px-3 py-1.5 text-xs text-ink transition-colors hover:border-accent hover:text-accent";
+  "inline-flex max-w-full items-center gap-1 rounded-lg border border-line/70 px-3 py-1.5 text-xs text-ink transition-colors hover:border-accent hover:text-accent";
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
@@ -35,7 +35,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 
 export function Chip({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded-md border border-line/60 bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-ink-secondary">
+    <span className="inline-block max-w-full rounded-md border border-line/60 bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] break-words text-ink-secondary">
       {children}
     </span>
   );

@@ -46,9 +46,11 @@ export function TechApp() {
       : technologies.filter((x) => x.context === f).length;
 
   return (
-    <div className="space-y-5 p-6">
+    <div className="min-w-0 space-y-5 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-ink-secondary">{t("tech.intro")}</p>
+        <p className="min-w-0 flex-1 text-xs break-words text-ink-secondary">
+          {t("tech.intro")}
+        </p>
 
         {/* Alternância integrada: Lista por Categoria | Mapa de Conexões */}
         <div
@@ -100,17 +102,22 @@ export function TechApp() {
                 setSelectedId(null);
                 setFocusedProjectId(null);
               }}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] transition-colors ${
+              className={`inline-flex max-w-full items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] transition-colors ${
                 active
                   ? "border-accent bg-accent/14 text-ink"
                   : "border-line/60 bg-white/[0.02] text-ink-secondary hover:border-accent/55 hover:text-ink"
               }`}
             >
               {f !== "all" && (
-                <span aria-hidden className={`size-1.5 rounded-full ${CONTEXT_DOT[f]}`} />
+                <span
+                  aria-hidden
+                  className={`size-1.5 shrink-0 rounded-full ${CONTEXT_DOT[f]}`}
+                />
               )}
-              <span>{label}</span>
-              <span className="font-mono text-[10px] text-ink-muted">{countFor(f)}</span>
+              <span className="truncate">{label}</span>
+              <span className="shrink-0 font-mono text-[10px] text-ink-muted">
+                {countFor(f)}
+              </span>
             </button>
           );
         })}
@@ -140,7 +147,7 @@ export function TechApp() {
             <section
               key={category}
               aria-labelledby={`tech-${category}`}
-              className="space-y-2"
+              className="min-w-0 space-y-2"
             >
               <Eyebrow>
                 <span id={`tech-${category}`}>{t(`tech.categories.${category}`)}</span>
@@ -149,12 +156,12 @@ export function TechApp() {
                 {items.map((tech) => {
                   const active = tech.id === selectedId;
                   return (
-                    <li key={tech.id}>
+                    <li key={tech.id} className="max-w-full">
                       <button
                         type="button"
                         aria-pressed={active}
                         onClick={() => setSelectedId(active ? null : tech.id)}
-                        className={`flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs transition-all active:scale-[0.98] ${
+                        className={`flex max-w-full items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs transition-all active:scale-[0.98] sm:px-3 ${
                           active
                             ? "border-accent bg-accent/12 text-ink"
                             : "border-line/60 text-ink-secondary hover:border-accent/60 hover:text-ink"
@@ -162,11 +169,11 @@ export function TechApp() {
                       >
                         <span
                           aria-hidden
-                          className={`size-1.5 rounded-full ${CONTEXT_DOT[tech.context]}`}
+                          className={`size-1.5 shrink-0 rounded-full ${CONTEXT_DOT[tech.context]}`}
                         />
-                        <span>{tech.name}</span>
+                        <span className="break-words">{tech.name}</span>
                         {tech.levelNote === "basic" && (
-                          <span className="font-mono text-[10px] text-ink-muted">
+                          <span className="shrink-0 font-mono text-[10px] text-ink-muted">
                             ({t("tech.levelBasic")})
                           </span>
                         )}
@@ -183,12 +190,12 @@ export function TechApp() {
       {/* Explorador interativo da tecnologia selecionada */}
       <div
         aria-live="polite"
-        className="min-h-20 rounded-xl border border-line/55 bg-white/[0.02] p-4 text-sm"
+        className="min-h-20 min-w-0 rounded-xl border border-line/55 bg-white/[0.02] p-3.5 text-sm sm:p-4"
       >
         {selected ? (
-          <div className="space-y-3">
+          <div className="min-w-0 space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="font-display text-base font-semibold text-ink">
+              <p className="font-display text-base font-semibold break-words text-ink">
                 {selected.name}
               </p>
               <span className="rounded border border-line/60 px-1.5 py-0.5 font-mono text-[10px] text-accent-light">
@@ -201,7 +208,7 @@ export function TechApp() {
               )}
             </div>
 
-            <p className="text-xs text-ink-muted">
+            <p className="text-xs break-words text-ink-muted">
               {t(`tech.categories.${selected.category}`)}
             </p>
 
@@ -210,7 +217,7 @@ export function TechApp() {
                 <p className="font-mono text-[10px] tracking-[0.16em] text-accent uppercase">
                   {t("tech.usageTitle")}
                 </p>
-                <ul className="list-disc space-y-1 pl-4 text-xs leading-relaxed text-ink-secondary">
+                <ul className="list-disc space-y-1 pl-4 text-xs leading-relaxed break-words text-ink-secondary">
                   {usageItems.map((line) => (
                     <li key={line}>{line}</li>
                   ))}
@@ -232,7 +239,7 @@ export function TechApp() {
                       className="inline-flex items-center gap-1 rounded-lg border border-accent/45 bg-accent/10 px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:bg-accent/20"
                     >
                       {t("tech.openProject", { project: proj.name })}
-                      <ArrowUpRight aria-hidden className="size-3 text-accent" />
+                      <ArrowUpRight aria-hidden className="size-3 shrink-0 text-accent" />
                     </button>
                   ))}
                 </div>
@@ -244,7 +251,9 @@ export function TechApp() {
         )}
       </div>
 
-      <p className="text-[11px] leading-relaxed text-ink-muted">{t("tech.legend")}</p>
+      <p className="text-[11px] leading-relaxed break-words text-ink-muted">
+        {t("tech.legend")}
+      </p>
     </div>
   );
 }
@@ -294,23 +303,23 @@ function TechConnectionMap({
   const anySelection = Boolean(selectedTechId || focusedProjectId);
 
   return (
-    <section className="space-y-2.5 rounded-xl border border-line/55 bg-black/35 p-3.5">
+    <section className="min-w-0 space-y-2.5 rounded-xl border border-line/55 bg-black/35 p-2.5 sm:p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Eyebrow>
           {isPt
             ? "Mapa de Conexões · Stack → Projetos"
             : "Connection Map · Stack → Projects"}
         </Eyebrow>
-        <span className="font-mono text-[10px] text-ink-muted">
+        <span className="font-mono text-[10px] break-words text-ink-muted">
           {isPt
             ? "Clique em uma tecnologia ou projeto para destacar conexões"
             : "Click a technology or project to highlight connections"}
         </span>
       </div>
 
-      <div className="grid grid-cols-[minmax(115px,1fr)_minmax(72px,0.9fr)_minmax(115px,1fr)] items-stretch gap-1">
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(28px,0.45fr)_minmax(0,1fr)] items-stretch gap-1 sm:grid-cols-[minmax(115px,1fr)_minmax(72px,0.9fr)_minmax(115px,1fr)]">
         {/* Coluna esquerda: Tecnologias */}
-        <div className="flex flex-col justify-around gap-1">
+        <div className="flex min-w-0 flex-col justify-around gap-1">
           {items.map((tech) => {
             const active =
               tech.id === selectedTechId ||
@@ -322,7 +331,7 @@ function TechConnectionMap({
                 type="button"
                 aria-pressed={tech.id === selectedTechId}
                 onClick={() => onSelectTech(tech.id)}
-                className={`flex items-center gap-1.5 rounded-lg border px-2 py-1 text-left text-[11px] transition-all ${
+                className={`flex min-w-0 items-center gap-1.5 rounded-lg border px-1.5 py-1 text-left text-[10.5px] transition-all sm:px-2 sm:text-[11px] ${
                   active
                     ? "border-accent bg-accent/15 text-ink"
                     : anySelection
@@ -369,7 +378,7 @@ function TechConnectionMap({
         </svg>
 
         {/* Coluna direita: Projetos */}
-        <div className="flex flex-col justify-around gap-1.5">
+        <div className="flex min-w-0 flex-col justify-around gap-1.5">
           {projects.map((proj) => {
             const linkedToSelectedTech =
               selectedTechId !== null &&
@@ -379,7 +388,7 @@ function TechConnectionMap({
             return (
               <div
                 key={proj.id}
-                className={`flex items-center justify-between gap-1 rounded-lg border px-2 py-1.5 transition-all ${
+                className={`flex min-w-0 items-center justify-between gap-1 rounded-lg border px-1.5 py-1.5 transition-all sm:px-2 ${
                   active
                     ? "border-accent bg-accent/15 text-ink"
                     : anySelection
@@ -391,7 +400,7 @@ function TechConnectionMap({
                   type="button"
                   aria-pressed={focusedProjectId === proj.id}
                   onClick={() => onSelectProject(proj.id)}
-                  className="min-w-0 flex-1 truncate text-left font-mono text-[11px] font-medium hover:text-ink"
+                  className="min-w-0 flex-1 truncate text-left font-mono text-[10.5px] font-medium hover:text-ink sm:text-[11px]"
                 >
                   {proj.name}
                 </button>

@@ -70,31 +70,33 @@ export function RecruiterModal({ onClose }: { onClose: () => void }) {
 
   return (
     <div
-      className="chrome fixed inset-0 z-[65] flex items-center justify-center bg-black/75 p-3 sm:p-5"
+      className="chrome fixed inset-0 z-[65] flex items-center justify-center bg-black/75 p-2 sm:p-5"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label={t("recruiter.title")}
-        className="window-enter flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-accent/45 bg-[rgba(11,13,17,0.98)] shadow-[0_32px_90px_-14px_rgba(0,0,0,0.95)]"
+        className="window-enter flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-accent/45 bg-[rgba(11,13,17,0.98)] shadow-[0_32px_90px_-14px_rgba(0,0,0,0.95)]"
       >
         {/* Cabeçalho */}
-        <header className="flex shrink-0 items-start justify-between gap-3 border-b border-line/55 px-5 py-4">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded border border-accent/50 bg-accent/12 px-2 py-0.5 font-mono text-[10px] tracking-[0.18em] text-accent-light uppercase">
+        <header className="flex shrink-0 items-start justify-between gap-2.5 border-b border-line/55 px-3.5 py-3 sm:px-5 sm:py-4">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="rounded border border-accent/50 bg-accent/12 px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] text-accent-light uppercase">
                 {t("recruiter.title")}
               </span>
-              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-ink-muted">
-                <MapPin aria-hidden className="size-3 text-accent" />
-                {t("about.location")}
+              <span className="inline-flex min-w-0 items-center gap-1 font-mono text-[11px] text-ink-muted">
+                <MapPin aria-hidden className="size-3 shrink-0 text-accent" />
+                <span className="truncate">{t("about.location")}</span>
               </span>
             </div>
-            <h2 className="mt-1.5 font-display text-2xl font-semibold text-ink">
+            <h2 className="mt-1.5 font-display text-xl font-semibold break-words text-ink sm:text-2xl">
               {profile.name}
             </h2>
-            <p className="text-xs text-ink-secondary">{t("header.role")}</p>
+            <p className="text-xs leading-snug break-words text-ink-secondary">
+              {t("header.role")}
+            </p>
           </div>
           <button
             type="button"
@@ -107,37 +109,39 @@ export function RecruiterModal({ onClose }: { onClose: () => void }) {
         </header>
 
         {/* Conteúdo escaneável */}
-        <div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5">
+        <div className="min-h-0 flex-1 space-y-4 overflow-x-hidden overflow-y-auto p-3.5 sm:space-y-6 sm:p-5">
           {/* Resumo + Ações de Currículo */}
-          <section className="grid gap-4 rounded-xl border border-line/55 bg-white/[0.02] p-4 md:grid-cols-[1.4fr_1fr]">
-            <div className="space-y-2">
+          <section className="grid min-w-0 gap-3.5 rounded-xl border border-line/55 bg-white/[0.02] p-3.5 sm:gap-4 sm:p-4 md:grid-cols-[1.4fr_1fr]">
+            <div className="min-w-0 space-y-2">
               <Eyebrow>{t("recruiter.summaryTitle")}</Eyebrow>
-              <p className="text-sm leading-relaxed text-ink">{t("about.p1")}</p>
-              <p className="text-xs leading-relaxed text-ink-secondary">
+              <p className="text-sm leading-relaxed break-words text-ink">
+                {t("about.p1")}
+              </p>
+              <p className="text-xs leading-relaxed break-words text-ink-secondary">
                 {t("about.focusAreas")}
               </p>
-              <p className="font-mono text-[10px] text-accent-light">
+              <p className="font-mono text-[10px] leading-relaxed break-words text-accent-light">
                 {t("experience.availability")}
               </p>
             </div>
-            <div className="flex flex-col justify-between gap-2.5 rounded-xl border border-accent/35 bg-accent/[0.05] p-3.5">
-              <div>
+            <div className="flex min-w-0 flex-col justify-between gap-2.5 rounded-xl border border-accent/35 bg-accent/[0.05] p-3 sm:p-3.5">
+              <div className="min-w-0">
                 <Eyebrow>{t("recruiter.resumeTitle")}</Eyebrow>
-                <p className="mt-1 font-mono text-[10px] text-ink-muted">
+                <p className="mt-1 font-mono text-[10px] leading-relaxed break-words text-ink-muted">
                   {t("resumeModal.meta")}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={openViewer} className={buttonClass}>
-                  <FileText aria-hidden className="size-3.5 text-accent" />
-                  {t("recruiter.openResume")}
+                  <FileText aria-hidden className="size-3.5 shrink-0 text-accent" />
+                  <span>{t("recruiter.openResume")}</span>
                 </button>
                 <a href={RESUME_FILES["pt-BR"]} download className={buttonClass}>
-                  <FileDown aria-hidden className="size-3.5 text-accent" />
+                  <FileDown aria-hidden className="size-3.5 shrink-0 text-accent" />
                   PT-BR
                 </a>
                 <a href={RESUME_FILES.en} download className={buttonClass}>
-                  <FileDown aria-hidden className="size-3.5 text-accent" />
+                  <FileDown aria-hidden className="size-3.5 shrink-0 text-accent" />
                   EN
                 </a>
               </div>
@@ -145,21 +149,21 @@ export function RecruiterModal({ onClose }: { onClose: () => void }) {
           </section>
 
           {/* Experiência & Formação */}
-          <div className="grid gap-4 md:grid-cols-2">
-            <section className="space-y-2.5 rounded-xl border border-line/55 bg-white/[0.02] p-4">
+          <div className="grid min-w-0 gap-3.5 sm:gap-4 md:grid-cols-2">
+            <section className="min-w-0 space-y-2.5 rounded-xl border border-line/55 bg-white/[0.02] p-3.5 sm:p-4">
               <div className="flex items-center gap-2">
-                <Briefcase aria-hidden className="size-4 text-accent" />
+                <Briefcase aria-hidden className="size-4 shrink-0 text-accent" />
                 <Eyebrow>{t("recruiter.experienceTitle")}</Eyebrow>
               </div>
-              <div>
-                <h3 className="font-display text-base font-semibold text-ink">
+              <div className="min-w-0">
+                <h3 className="font-display text-base leading-snug font-semibold break-words text-ink">
                   {job.organization} — {t("experience.current.role")}
                 </h3>
-                <p className="font-mono text-[11px] text-ink-muted">
+                <p className="mt-0.5 font-mono text-[11px] break-words text-ink-muted">
                   {job.location} · {t("experience.current.period")}
                 </p>
               </div>
-              <ul className="list-disc space-y-1 pl-4 text-xs leading-relaxed text-ink-secondary">
+              <ul className="list-disc space-y-1 pl-4 text-xs leading-relaxed break-words text-ink-secondary">
                 <li>{t("experience.current.b1")}</li>
                 <li>{t("experience.current.b2")}</li>
                 <li>{t("experience.current.b3")}</li>
@@ -167,19 +171,21 @@ export function RecruiterModal({ onClose }: { onClose: () => void }) {
               </ul>
             </section>
 
-            <section className="space-y-3 rounded-xl border border-line/55 bg-white/[0.02] p-4">
+            <section className="min-w-0 space-y-3 rounded-xl border border-line/55 bg-white/[0.02] p-3.5 sm:p-4">
               <div className="flex items-center gap-2">
-                <GraduationCap aria-hidden className="size-4 text-accent" />
+                <GraduationCap aria-hidden className="size-4 shrink-0 text-accent" />
                 <Eyebrow>{t("recruiter.educationTitle")}</Eyebrow>
               </div>
               <ul className="space-y-2.5">
                 {education.map((ed) => (
-                  <li key={ed.id} className="border-l-2 border-accent/60 pl-3">
-                    <p className="text-xs font-medium text-ink">
+                  <li key={ed.id} className="min-w-0 border-l-2 border-accent/60 pl-3">
+                    <p className="text-xs font-medium break-words text-ink">
                       {t(`experience.${ed.textKey}`)}
                     </p>
-                    <p className="text-[11px] text-ink-secondary">{ed.institution}</p>
-                    <p className="font-mono text-[10px] text-ink-muted">
+                    <p className="text-[11px] break-words text-ink-secondary">
+                      {ed.institution}
+                    </p>
+                    <p className="font-mono text-[10px] break-words text-ink-muted">
                       {ed.textKey === "cruzeiro"
                         ? t("experience.cruzeiroNote")
                         : t("experience.etecNote")}
@@ -201,29 +207,29 @@ export function RecruiterModal({ onClose }: { onClose: () => void }) {
           </div>
 
           {/* 4 Projetos principais */}
-          <section className="space-y-2.5">
+          <section className="min-w-0 space-y-2.5">
             <Eyebrow>{t("recruiter.projectsTitle")}</Eyebrow>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid min-w-0 gap-3 sm:grid-cols-2">
               {featuredProjects.map((proj) => (
                 <div
                   key={proj.id}
-                  className="flex flex-col justify-between gap-2.5 rounded-xl border border-line/55 bg-white/[0.02] p-3.5"
+                  className="flex min-w-0 flex-col justify-between gap-2.5 rounded-xl border border-line/55 bg-white/[0.02] p-3 sm:p-3.5"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-display text-base font-semibold text-ink">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-start justify-between gap-1.5">
+                      <h3 className="font-display text-base font-semibold break-words text-ink">
                         {proj.name}
                       </h3>
-                      <span className="rounded border border-accent/40 bg-accent/10 px-1.5 py-0.5 font-mono text-[10px] text-accent-light">
+                      <span className="max-w-full rounded border border-accent/40 bg-accent/10 px-1.5 py-0.5 font-mono text-[10px] leading-tight break-words text-accent-light">
                         {t(`projects.statuses.${proj.status}`)}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
+                    <p className="mt-1.5 text-xs leading-relaxed break-words text-ink-secondary">
                       {t(`projects.${proj.textKey}.results` as TKey)}
                     </p>
                   </div>
-                  <div className="flex items-center justify-between gap-2 pt-1">
-                    <span className="truncate font-mono text-[10px] text-ink-muted">
+                  <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 pt-1">
+                    <span className="min-w-0 flex-1 font-mono text-[10px] leading-relaxed break-words text-ink-muted">
                       {proj.technologies.slice(0, 4).join(" · ")}
                     </span>
                     <button
@@ -241,20 +247,20 @@ export function RecruiterModal({ onClose }: { onClose: () => void }) {
           </section>
 
           {/* Tecnologias por contexto */}
-          <section className="space-y-2.5">
+          <section className="min-w-0 space-y-2.5">
             <Eyebrow>{t("recruiter.techTitle")}</Eyebrow>
-            <div className="grid gap-2.5 sm:grid-cols-3">
+            <div className="grid min-w-0 gap-2.5 sm:grid-cols-3">
               {TECH_CONTEXTS.map((ctx) => {
                 const items = technologies.filter((x) => x.context === ctx);
                 return (
                   <div
                     key={ctx}
-                    className="rounded-xl border border-line/50 bg-white/[0.02] p-3"
+                    className="min-w-0 rounded-xl border border-line/50 bg-white/[0.02] p-3"
                   >
-                    <p className="font-mono text-[10px] tracking-[0.14em] text-accent uppercase">
+                    <p className="font-mono text-[10px] tracking-[0.14em] break-words text-accent uppercase">
                       {t(`tech.contexts.${ctx}`)}
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+                    <p className="mt-1.5 text-xs leading-relaxed break-words text-ink-secondary">
                       {items
                         .map((x) =>
                           x.levelNote === "basic"
@@ -270,20 +276,20 @@ export function RecruiterModal({ onClose }: { onClose: () => void }) {
           </section>
 
           {/* Contato direto */}
-          <section className="space-y-2.5 rounded-xl border border-line/55 bg-white/[0.02] p-4">
+          <section className="min-w-0 space-y-2.5 rounded-xl border border-line/55 bg-white/[0.02] p-3.5 sm:p-4">
             <Eyebrow>{t("recruiter.contactTitle")}</Eyebrow>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => copyText("email", profile.email)}
-                className={buttonClass}
+                className={`${buttonClass} max-w-full`}
               >
-                <Mail aria-hidden className="size-3.5 text-accent" />
-                <span>{profile.email}</span>
+                <Mail aria-hidden className="size-3.5 shrink-0 text-accent" />
+                <span className="truncate">{profile.email}</span>
                 {copied === "email" ? (
-                  <Check aria-hidden className="size-3.5 text-success" />
+                  <Check aria-hidden className="size-3.5 shrink-0 text-success" />
                 ) : (
-                  <Copy aria-hidden className="size-3 text-ink-muted" />
+                  <Copy aria-hidden className="size-3 shrink-0 text-ink-muted" />
                 )}
               </button>
               <button
@@ -293,9 +299,9 @@ export function RecruiterModal({ onClose }: { onClose: () => void }) {
               >
                 <span>{profile.phone}</span>
                 {copied === "phone" ? (
-                  <Check aria-hidden className="size-3.5 text-success" />
+                  <Check aria-hidden className="size-3.5 shrink-0 text-success" />
                 ) : (
-                  <Copy aria-hidden className="size-3 text-ink-muted" />
+                  <Copy aria-hidden className="size-3 shrink-0 text-ink-muted" />
                 )}
               </button>
               <ExternalLink
@@ -316,7 +322,7 @@ export function RecruiterModal({ onClose }: { onClose: () => void }) {
           </section>
         </div>
 
-        <footer className="flex shrink-0 items-center justify-between border-t border-line/45 px-5 py-2.5 text-[11px] text-ink-muted">
+        <footer className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-line/45 px-3.5 py-2.5 text-[11px] text-ink-muted sm:px-5">
           <span>{t("recruiter.subtitle")}</span>
           <span className="hidden font-mono text-[10px] sm:inline">
             {t("recruiter.hint")}

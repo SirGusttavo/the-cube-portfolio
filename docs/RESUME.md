@@ -1,6 +1,6 @@
 # Geração e Atualização dos Currículos em PDF
 
-O THE CUBE distribui dois currículos em PDF prontos para leitura, impressão e sistemas ATS:
+O The Cube distribui dois currículos em PDF prontos para leitura, impressão e sistemas ATS:
 
 - `public/resume/gustavo-morais-pt-BR.pdf` (reprodução fiel ao currículo original de referência);
 - `public/resume/gustavo-morais-en.pdf` (versão em inglês com terminologia internacional de tecnologia, preservando o mesmo layout visual).
@@ -40,7 +40,7 @@ Se o Chrome ou Edge estiver em um caminho personalizado, defina a variável de a
 
 ---
 
-## 3. Pontos de Download no THE CUBE
+## 3. Pontos de Download no The Cube
 
 Os arquivos em `public/resume/` são referenciados de forma centralizada por `RESUME_FILES` em `src/components/panels/ExperienceApp.tsx` e acessíveis em cinco pontos:
 

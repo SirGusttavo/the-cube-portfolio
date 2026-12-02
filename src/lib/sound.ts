@@ -1,5 +1,5 @@
 /**
- * Identidade sonora do THE CUBE — Trilha original "Quiet Worlds (V2)".
+ * Identidade sonora do The Cube — Trilha original "Quiet Worlds (V2)".
  *
  * - Trilha ambiente principal: `/audio/the_cube_quiet_worlds_v2.wav` (composição aprovada, intacta).
  * - Arquitetura singleton fora da árvore React: nunca recarrega nem cria múltiplas instâncias

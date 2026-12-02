@@ -18,15 +18,15 @@ export function Header({ onSelectFace }: { onSelectFace: (face: FaceId) => void 
   const { openResume, openRecruiter } = useWindows();
 
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 px-3.5 py-3.5 sm:gap-3 sm:px-4 md:px-8 md:py-5">
-      <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
+    <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4 sm:py-3.5 md:px-8 md:py-5">
+      <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3.5">
         <Logo className="size-7 shrink-0 text-accent sm:size-8 md:size-9" />
         <div className="hidden h-7 w-px shrink-0 bg-line/80 sm:block" aria-hidden />
         <div className="min-w-0 leading-tight">
-          <p className="truncate font-display text-[13px] font-semibold tracking-[0.14em] text-ink uppercase sm:text-sm sm:tracking-[0.18em]">
+          <p className="truncate font-display text-xs font-semibold tracking-[0.12em] text-ink uppercase sm:text-sm sm:tracking-[0.18em]">
             {profile.name}
           </p>
-          <p className="truncate font-mono text-[10px] tracking-[0.16em] text-ink-muted uppercase sm:tracking-[0.18em]">
+          <p className="truncate font-mono text-[9.5px] tracking-[0.14em] text-ink-muted uppercase sm:text-[10px] sm:tracking-[0.18em]">
             <span className="sm:hidden">{t("header.shortRole")}</span>
             <span className="hidden sm:inline">{t("header.role")}</span>
           </p>
@@ -42,7 +42,7 @@ export function Header({ onSelectFace }: { onSelectFace: (face: FaceId) => void 
           onClick={openRecruiter}
           aria-label={t("header.recruiterAria")}
           title={t("header.recruiterAria")}
-          className="chrome pointer-events-auto inline-flex h-9 items-center gap-1.5 rounded-xl border border-line/65 bg-[rgba(12,14,18,0.85)] px-2.5 font-mono text-[11px] text-ink-secondary transition-all hover:border-accent/65 hover:text-ink active:scale-[0.97]"
+          className="chrome pointer-events-auto inline-flex h-9 items-center gap-1.5 rounded-xl border border-line/65 bg-[rgba(12,14,18,0.85)] px-2 font-mono text-[11px] text-ink-secondary transition-all hover:border-accent/65 hover:text-ink active:scale-[0.97] sm:px-2.5"
         >
           <Briefcase aria-hidden className="size-3.5 text-accent" />
           <span className="hidden md:inline">{t("header.recruiterCta")}</span>
@@ -54,7 +54,7 @@ export function Header({ onSelectFace }: { onSelectFace: (face: FaceId) => void 
           onClick={openResume}
           aria-label={t("header.resumeAria")}
           title={t("header.resumeAria")}
-          className="chrome pointer-events-auto inline-flex h-9 items-center gap-1.5 rounded-xl border border-accent/55 bg-accent/10 px-2.5 font-mono text-[11px] font-medium text-ink transition-all hover:bg-accent/20 active:scale-[0.97]"
+          className="chrome pointer-events-auto inline-flex h-9 items-center gap-1.5 rounded-xl border border-accent/55 bg-accent/10 px-2 font-mono text-[11px] font-medium text-ink transition-all hover:bg-accent/20 active:scale-[0.97] sm:px-2.5"
         >
           <FileText aria-hidden className="size-3.5 text-accent" />
           <span>{t("header.resumeCta")}</span>

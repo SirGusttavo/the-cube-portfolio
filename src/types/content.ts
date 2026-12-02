@@ -122,7 +122,7 @@ export type TechCategoryId = "development" | "automation" | "data" | "tools";
 /**
  * Diferenciação obrigatória dos três níveis de uso real:
  * - professional: experiência profissional prática (Suzano / FLOW / VISCONF)
- * - project: tecnologias aplicadas em projetos pessoais (THE CUBE / SYNAPSE)
+ * - project: tecnologias aplicadas em projetos pessoais (The Cube / SYNAPSE)
  * - study: conhecimentos em desenvolvimento / formação acadêmica e cursos
  */
 export type TechUsageContext = "professional" | "project" | "study";

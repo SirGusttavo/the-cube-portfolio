@@ -682,22 +682,24 @@ export function ArchitectureExplorer({ project }: { project: Project }) {
   return (
     <section
       aria-label={t("projects.architecture.title")}
-      className="space-y-4 rounded-xl border border-line/60 bg-white/[0.02] p-4"
+      className="min-w-0 space-y-4 rounded-xl border border-line/60 bg-white/[0.02] p-3 sm:p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <BadgeIcon aria-hidden className="size-4 text-accent" />
+          <BadgeIcon aria-hidden className="size-4 shrink-0 text-accent" />
           <Eyebrow>{t("projects.architecture.title")}</Eyebrow>
         </div>
-        <span className="font-mono text-[10px] text-ink-muted">{provenanceLabel}</span>
+        <span className="font-mono text-[10px] break-words text-ink-muted">
+          {provenanceLabel}
+        </span>
       </div>
 
-      <p className="text-xs text-ink-secondary">
+      <p className="text-xs break-words text-ink-secondary">
         {t("projects.architecture.selectStage")}
       </p>
 
       {/* Fluxo clicável de etapas */}
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid min-w-0 gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {stages.map((stage) => {
           const active = stage.id === current.id;
           const isRelated = current.connectsTo?.includes(stage.id) ?? false;
@@ -709,7 +711,7 @@ export function ArchitectureExplorer({ project }: { project: Project }) {
               type="button"
               aria-pressed={active}
               onClick={() => setSelectedId(stage.id)}
-              className={`flex flex-col rounded-lg border px-3 py-2.5 text-left transition-all active:scale-[0.985] ${
+              className={`flex min-w-0 flex-col rounded-lg border px-3 py-2.5 text-left transition-all active:scale-[0.985] ${
                 active
                   ? "border-accent bg-accent/14 text-ink shadow-[0_0_20px_-10px_rgba(255,121,0,0.65)]"
                   : isRelated
@@ -727,19 +729,21 @@ export function ArchitectureExplorer({ project }: { project: Project }) {
                   {isRelated && !active ? " · ⇄" : ""}
                 </span>
                 {stage.status === "implemented" && (
-                  <CheckCircle2 aria-hidden className="size-3 text-success" />
+                  <CheckCircle2 aria-hidden className="size-3 shrink-0 text-success" />
                 )}
                 {stage.status === "in-progress" && (
-                  <Clock aria-hidden className="size-3 text-accent-light" />
+                  <Clock aria-hidden className="size-3 shrink-0 text-accent-light" />
                 )}
                 {stage.status === "planned" && (
-                  <Clock aria-hidden className="size-3 text-ink-muted" />
+                  <Clock aria-hidden className="size-3 shrink-0 text-ink-muted" />
                 )}
               </div>
-              <span className="mt-1 font-mono text-[11px] font-semibold tracking-wider text-ink">
+              <span className="mt-1 font-mono text-[11px] font-semibold tracking-wider break-words text-ink">
                 {stage.title}
               </span>
-              <span className="mt-0.5 text-[10px] text-ink-muted">{stage.subtitle}</span>
+              <span className="mt-0.5 text-[10px] leading-snug break-words text-ink-muted">
+                {stage.subtitle}
+              </span>
             </button>
           );
         })}
@@ -748,20 +752,20 @@ export function ArchitectureExplorer({ project }: { project: Project }) {
       {/* Detalhe da etapa selecionada */}
       <div
         aria-live="polite"
-        className="space-y-3 rounded-xl border border-line/55 bg-black/40 p-4"
+        className="min-w-0 space-y-3 rounded-xl border border-line/55 bg-black/40 p-3 sm:p-4"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div className="min-w-0 flex-1">
+            <span className="block font-mono text-[10px] tracking-[0.16em] break-words text-accent uppercase sm:tracking-[0.2em]">
               STAGE {current.code} · {current.subtitle}
             </span>
-            <h4 className="font-display text-lg font-semibold text-ink">
+            <h4 className="font-display text-base font-semibold break-words text-ink sm:text-lg">
               {current.title}
             </h4>
           </div>
           {current.status && (
             <span
-              className={`rounded-md border px-2 py-0.5 font-mono text-[10px] ${
+              className={`max-w-full rounded-md border px-2 py-0.5 font-mono text-[10px] leading-tight break-words ${
                 current.status === "implemented"
                   ? "border-success/40 bg-success/10 text-success"
                   : current.status === "in-progress"
@@ -780,30 +784,36 @@ export function ArchitectureExplorer({ project }: { project: Project }) {
           )}
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="space-y-1 rounded-lg border border-line/45 bg-white/[0.02] p-3">
+        <div className="grid min-w-0 gap-3 sm:grid-cols-2">
+          <div className="min-w-0 space-y-1 rounded-lg border border-line/45 bg-white/[0.02] p-3">
             <Eyebrow>{t("projects.architecture.whatHappens")}</Eyebrow>
-            <p className="text-xs leading-relaxed text-ink">{current.whatHappens}</p>
+            <p className="text-xs leading-relaxed break-words text-ink">
+              {current.whatHappens}
+            </p>
           </div>
-          <div className="space-y-1 rounded-lg border border-line/45 bg-white/[0.02] p-3">
+          <div className="min-w-0 space-y-1 rounded-lg border border-line/45 bg-white/[0.02] p-3">
             <Eyebrow>{t("projects.architecture.problemSolved")}</Eyebrow>
-            <p className="text-xs leading-relaxed text-ink-secondary">
+            <p className="text-xs leading-relaxed break-words text-ink-secondary">
               {current.problemSolved}
             </p>
           </div>
-          <div className="space-y-1 rounded-lg border border-line/45 bg-white/[0.02] p-3">
+          <div className="min-w-0 space-y-1 rounded-lg border border-line/45 bg-white/[0.02] p-3">
             <Eyebrow>{t("projects.architecture.myRole")}</Eyebrow>
-            <p className="text-xs leading-relaxed text-ink-secondary">{current.myRole}</p>
+            <p className="text-xs leading-relaxed break-words text-ink-secondary">
+              {current.myRole}
+            </p>
           </div>
-          <div className="space-y-1 rounded-lg border border-accent/35 bg-accent/[0.04] p-3">
+          <div className="min-w-0 space-y-1 rounded-lg border border-accent/35 bg-accent/[0.04] p-3">
             <Eyebrow>{t("projects.architecture.outcome")}</Eyebrow>
-            <p className="text-xs leading-relaxed text-ink">{current.outcome}</p>
+            <p className="text-xs leading-relaxed break-words text-ink">
+              {current.outcome}
+            </p>
           </div>
         </div>
 
         {/* Relações interativas entre módulos (especialmente no SYNAPSE) */}
         {current.connectsTo && current.connectsTo.length > 0 && (
-          <div className="space-y-1.5">
+          <div className="min-w-0 space-y-1.5">
             <Eyebrow>
               {isPt
                 ? "Conexões diretas na arquitetura"
@@ -818,7 +828,7 @@ export function ArchitectureExplorer({ project }: { project: Project }) {
                     key={target.id}
                     type="button"
                     onClick={() => setSelectedId(target.id)}
-                    className="rounded-lg border border-accent/40 bg-accent/10 px-2.5 py-1 font-mono text-[10.5px] text-ink transition-colors hover:bg-accent/20"
+                    className="max-w-full rounded-lg border border-accent/40 bg-accent/10 px-2.5 py-1 text-left font-mono text-[10.5px] break-words text-ink transition-colors hover:bg-accent/20"
                   >
                     ⇄ {target.code} · {target.title}
                   </button>
@@ -828,7 +838,7 @@ export function ArchitectureExplorer({ project }: { project: Project }) {
           </div>
         )}
 
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <Eyebrow>{t("projects.architecture.technologies")}</Eyebrow>
           <ul className="flex flex-wrap gap-1.5">
             {current.technologies.map((tech) => (

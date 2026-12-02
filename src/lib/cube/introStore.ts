@@ -1,5 +1,5 @@
 /**
- * Controlador de estado da abertura cinematográfica do THE CUBE (~5,2 s).
+ * Controlador de estado da abertura cinematográfica do The Cube (~5,2 s).
  *
  * Estados:
  * - `pending`: estado inicial SSR/hidratação — evita qualquer flash visual do

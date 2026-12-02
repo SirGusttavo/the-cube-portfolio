@@ -181,23 +181,27 @@ export function TerminalApp() {
 
   return (
     <div
-      className="flex h-full flex-col bg-black/45 font-mono text-[12.5px] leading-relaxed"
+      className="flex h-full min-w-0 flex-col bg-black/45 font-mono text-[11.5px] leading-relaxed sm:text-[12.5px]"
       onClick={(e) => {
         if (!(e.target as HTMLElement).closest("a, button")) input.current?.focus();
       }}
     >
-      <div role="log" aria-live="polite" className="min-h-0 flex-1 overflow-y-auto p-4">
+      <div
+        role="log"
+        aria-live="polite"
+        className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-3 sm:p-4"
+      >
         {entries.map((e) => (
           <div
             key={e.id}
             className={
               e.kind === "error"
-                ? "text-red-400"
+                ? "break-words text-red-400"
                 : e.kind === "input"
-                  ? "mt-2.5 text-ink first:mt-0"
+                  ? "mt-2.5 break-words text-ink first:mt-0"
                   : e.kind === "output"
-                    ? outputLineClass(e.text)
-                    : ""
+                    ? `${outputLineClass(e.text)} break-words`
+                    : "break-words"
             }
           >
             {e.kind === "welcome" ? (
@@ -236,9 +240,9 @@ export function TerminalApp() {
         ))}
       </div>
 
-      <div className="shrink-0 border-t border-line/40 p-3">
-        <label className="flex items-center gap-2">
-          <span aria-hidden className="shrink-0 text-accent">
+      <div className="shrink-0 border-t border-line/40 p-2.5 sm:p-3">
+        <label className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+          <span aria-hidden className="shrink-0 text-[11px] text-accent sm:text-[12.5px]">
             {PROMPT}
           </span>
           <input
@@ -255,7 +259,9 @@ export function TerminalApp() {
             className="min-w-0 flex-1 bg-transparent text-ink caret-accent outline-none"
           />
         </label>
-        <p className="mt-1 text-[10px] text-ink-muted">{t("terminal.hint")}</p>
+        <p className="mt-1 text-[10px] break-words text-ink-muted">
+          {t("terminal.hint")}
+        </p>
       </div>
     </div>
   );

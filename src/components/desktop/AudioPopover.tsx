@@ -104,7 +104,7 @@ export function AudioPopover() {
           role="dialog"
           data-audio-control
           aria-label={t("audio.title")}
-          className="panel-reveal fixed right-3 bottom-16 z-[60] w-72 space-y-3 rounded-2xl border border-line/80 bg-[#0b0d12]/96 p-3.5 shadow-[0_22px_56px_-10px_rgba(0,0,0,0.95)] backdrop-blur-xl sm:absolute sm:right-0 sm:bottom-11"
+          className="panel-reveal fixed right-3 bottom-16 z-[60] w-[min(18rem,calc(100vw-1.5rem))] space-y-3 rounded-2xl border border-line/80 bg-[#0b0d12]/96 p-3.5 shadow-[0_22px_56px_-10px_rgba(0,0,0,0.95)] backdrop-blur-xl sm:absolute sm:right-0 sm:bottom-11 sm:w-72"
         >
           {/* Cabeçalho + Silenciar */}
           <div className="flex items-center justify-between gap-2">

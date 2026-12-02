@@ -165,7 +165,7 @@ export function ProjectsApp() {
         id="ppanel"
         role="tabpanel"
         aria-labelledby={`ptab-${tab}`}
-        className="min-h-0 flex-1 overflow-y-auto p-5"
+        className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-3.5 sm:p-5"
       >
         {tab === "github" ? (
           <>
@@ -227,21 +227,21 @@ function ProjectExplorerView({
   const effectiveTab = availableTabs.some((x) => x.id === subtab) ? subtab : "overview";
 
   return (
-    <article className="space-y-5">
+    <article className="min-w-0 space-y-4 sm:space-y-5">
       {/* Cabeçalho do projeto */}
-      <header className="relative overflow-hidden rounded-xl border border-line/60 bg-gradient-to-br from-white/[0.04] via-black/40 to-accent/[0.07] p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <header className="relative min-w-0 overflow-hidden rounded-xl border border-line/60 bg-gradient-to-br from-white/[0.04] via-black/40 to-accent/[0.07] p-3.5 sm:p-4">
+        <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
           <Eyebrow>{t(`projects.kinds.${project.kind}`)}</Eyebrow>
           <span
-            className={`rounded-md border px-2 py-0.5 font-mono text-[10px] ${statusAccent}`}
+            className={`max-w-full rounded-md border px-2 py-0.5 font-mono text-[10px] leading-tight break-words ${statusAccent}`}
           >
             {t(`projects.statuses.${project.status}`)}
           </span>
         </div>
-        <h3 className="mt-2 font-display text-2xl font-semibold text-ink">
+        <h3 className="mt-2 font-display text-xl font-semibold break-words text-ink sm:text-2xl">
           {project.name}
         </h3>
-        <p className="mt-0.5 text-sm text-ink-secondary">
+        <p className="mt-0.5 text-sm leading-snug break-words text-ink-secondary">
           {t(textKey(project, "tagline"))}
         </p>
 
@@ -268,9 +268,9 @@ function ProjectExplorerView({
               >
                 <Icon
                   aria-hidden
-                  className={`size-3.5 ${active ? "text-accent" : "text-ink-muted"}`}
+                  className={`size-3.5 shrink-0 ${active ? "text-accent" : "text-ink-muted"}`}
                 />
-                {item.label}
+                <span>{item.label}</span>
               </button>
             );
           })}
@@ -306,14 +306,14 @@ function ProjectOverviewTab({
 }) {
   const { t } = useI18n();
   return (
-    <div className="space-y-5">
-      <div className="space-y-2">
-        <p className="text-sm leading-relaxed text-ink">
+    <div className="min-w-0 space-y-4 sm:space-y-5">
+      <div className="min-w-0 space-y-2">
+        <p className="text-sm leading-relaxed break-words text-ink">
           {t(textKey(project, "summary"))}
         </p>
 
         {project.id === "visconf" && (
-          <p className="text-sm leading-relaxed text-ink-secondary">
+          <p className="text-sm leading-relaxed break-words text-ink-secondary">
             {t("projects.visconf.collabBefore")}
             <a
               href={VISCONF_COLLABORATOR.linkedinUrl}
@@ -336,23 +336,23 @@ function ProjectOverviewTab({
       {project.id === "flow" && (
         <p
           role="note"
-          className="flex gap-2 rounded-lg border border-accent/40 bg-accent/5 p-3 text-xs text-ink-secondary"
+          className="flex gap-2 rounded-lg border border-accent/40 bg-accent/5 p-3 text-xs leading-relaxed break-words text-ink-secondary"
         >
           <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-          {t("projects.flow.notice")}
+          <span className="min-w-0 flex-1">{t("projects.flow.notice")}</span>
         </p>
       )}
 
-      <div className="grid gap-3 sm:grid-cols-2">
-        <section className="space-y-1 rounded-xl border border-line/50 bg-white/[0.02] p-3.5">
+      <div className="grid min-w-0 gap-3 sm:grid-cols-2">
+        <section className="min-w-0 space-y-1 rounded-xl border border-line/50 bg-white/[0.02] p-3 sm:p-3.5">
           <Eyebrow>{t("projects.labels.problem")}</Eyebrow>
-          <p className="text-xs leading-relaxed text-ink-secondary">
+          <p className="text-xs leading-relaxed break-words text-ink-secondary">
             {t(textKey(project, "problem"))}
           </p>
         </section>
-        <section className="space-y-1 rounded-xl border border-line/50 bg-white/[0.02] p-3.5">
+        <section className="min-w-0 space-y-1 rounded-xl border border-line/50 bg-white/[0.02] p-3 sm:p-3.5">
           <Eyebrow>{t("projects.labels.solution")}</Eyebrow>
-          <p className="text-xs leading-relaxed text-ink-secondary">
+          <p className="text-xs leading-relaxed break-words text-ink-secondary">
             {t(textKey(project, "solution"))}
           </p>
         </section>
@@ -361,14 +361,17 @@ function ProjectOverviewTab({
       {/* Resumo visual / módulos */}
       <ProjectDemo project={project} />
 
-      <section className="space-y-1.5">
+      <section className="min-w-0 space-y-1.5">
         <Eyebrow>{t("projects.labels.features")}</Eyebrow>
-        <p className="text-xs leading-relaxed text-ink-secondary">
+        <p className="text-xs leading-relaxed break-words text-ink-secondary">
           {t(textKey(project, "features"))}
         </p>
       </section>
 
-      <section aria-label={t("projects.labels.technologies")} className="space-y-2">
+      <section
+        aria-label={t("projects.labels.technologies")}
+        className="min-w-0 space-y-2"
+      >
         <Eyebrow>{t("projects.labels.technologies")}</Eyebrow>
         <ul className="flex flex-wrap gap-1.5">
           {project.technologies.map((name) => (
@@ -379,16 +382,16 @@ function ProjectOverviewTab({
         </ul>
       </section>
 
-      <div className="grid gap-3 sm:grid-cols-2">
-        <section className="space-y-1 rounded-xl border border-line/50 bg-white/[0.02] p-3.5">
+      <div className="grid min-w-0 gap-3 sm:grid-cols-2">
+        <section className="min-w-0 space-y-1 rounded-xl border border-line/50 bg-white/[0.02] p-3 sm:p-3.5">
           <Eyebrow>{t("projects.labels.participation")}</Eyebrow>
-          <p className="text-xs leading-relaxed text-ink-secondary">
+          <p className="text-xs leading-relaxed break-words text-ink-secondary">
             {t(textKey(project, "participation"))}
           </p>
         </section>
-        <section className="space-y-1 rounded-xl border border-accent/35 bg-accent/[0.04] p-3.5">
+        <section className="min-w-0 space-y-1 rounded-xl border border-accent/35 bg-accent/[0.04] p-3 sm:p-3.5">
           <Eyebrow>{t("projects.labels.results")}</Eyebrow>
-          <p className="text-xs leading-relaxed text-ink">
+          <p className="text-xs leading-relaxed break-words text-ink">
             {t(textKey(project, "results"))}
           </p>
         </section>
@@ -409,7 +412,7 @@ function ProjectOverviewTab({
               onClick={() => onChangeSubtab("architecture")}
               className={buttonClass}
             >
-              <Layers aria-hidden className="size-3.5 text-accent" />
+              <Layers aria-hidden className="size-3.5 shrink-0 text-accent" />
               {t("projects.explorer.openArchitecture")}
             </button>
           )}
@@ -424,7 +427,9 @@ function ProjectOverviewTab({
           )}
         </div>
         {project.id === "flow" && (
-          <p className="text-[11px] text-ink-muted">{t("projects.flow.resultsNote")}</p>
+          <p className="text-[11px] break-words text-ink-muted">
+            {t("projects.flow.resultsNote")}
+          </p>
         )}
       </div>
     </div>
@@ -447,11 +452,11 @@ function ProjectDemoTab({
         : t("projects.explorer.conceptualBadge");
 
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line/55 bg-white/[0.02] px-3.5 py-2.5">
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
+    <div className="min-w-0 space-y-3">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-line/55 bg-white/[0.02] p-3 sm:px-3.5 sm:py-2.5">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
           <span
-            className={`inline-block shrink-0 rounded border px-2 py-0.5 font-mono text-[10px] ${
+            className={`inline-block max-w-full shrink-0 rounded border px-2 py-0.5 font-mono text-[10px] leading-tight ${
               project.deploymentStatus === "live"
                 ? "border-success/45 bg-success/10 text-success"
                 : "border-accent/40 bg-accent/10 text-accent-light"
@@ -459,11 +464,11 @@ function ProjectDemoTab({
           >
             {badgeLabel}
           </span>
-          <p className="text-xs text-ink-secondary">
+          <p className="min-w-0 text-xs break-all text-ink-secondary">
             {project.demoUrl ? project.demoUrl : t("projects.explorer.noHostedDemo")}
           </p>
         </div>
-        <div className="flex shrink-0 flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2">
           {project.demoUrl && (
             <ExternalLink
               href={project.demoUrl}
@@ -479,7 +484,7 @@ function ProjectDemoTab({
               onClick={() => onChangeSubtab("architecture")}
               className={buttonClass}
             >
-              <Layers aria-hidden className="size-3.5 text-accent" />
+              <Layers aria-hidden className="size-3.5 shrink-0 text-accent" />
               {t("projects.explorer.openArchitecture")}
             </button>
           )}
@@ -517,13 +522,13 @@ function ProjectSourceTab({ project }: { project: Project }) {
           : t("projects.explorer.repoNotFound");
 
   return (
-    <div className="space-y-4">
-      <section className="space-y-3 rounded-xl border border-line/60 bg-white/[0.02] p-4">
+    <div className="min-w-0 space-y-4">
+      <section className="min-w-0 space-y-3 rounded-xl border border-line/60 bg-white/[0.02] p-3.5 sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="space-y-0.5">
+          <div className="min-w-0 flex-1 space-y-0.5">
             <Eyebrow>{t("projects.explorer.repoStatus")}</Eyebrow>
-            <p className="font-mono text-xs text-ink">{project.repoName}</p>
-            <p className="text-[11px] text-ink-secondary">{statusLine}</p>
+            <p className="font-mono text-xs break-all text-ink">{project.repoName}</p>
+            <p className="text-[11px] break-words text-ink-secondary">{statusLine}</p>
           </div>
           <button
             type="button"
@@ -533,7 +538,7 @@ function ProjectSourceTab({ project }: { project: Project }) {
           >
             <RefreshCw
               aria-hidden
-              className={`size-3.5 text-accent ${refreshing ? "animate-spin" : ""}`}
+              className={`size-3.5 shrink-0 text-accent ${refreshing ? "animate-spin" : ""}`}
             />
             {refreshing
               ? t("projects.explorer.updating")
@@ -542,37 +547,41 @@ function ProjectSourceTab({ project }: { project: Project }) {
         </div>
 
         {project.id === "visconf" && (
-          <p className="flex gap-2 rounded-lg border border-accent/35 bg-accent/[0.05] p-2.5 text-xs text-ink-secondary">
+          <p className="flex gap-2 rounded-lg border border-accent/35 bg-accent/[0.05] p-2.5 text-xs leading-relaxed break-words text-ink-secondary">
             <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-            {t("projects.explorer.visconfRepoNote")}
+            <span className="min-w-0 flex-1">
+              {t("projects.explorer.visconfRepoNote")}
+            </span>
           </p>
         )}
 
-        <dl className="grid gap-3 rounded-lg border border-line/50 bg-black/35 p-3.5 text-xs sm:grid-cols-2">
-          <div>
+        <dl className="grid min-w-0 gap-3 rounded-lg border border-line/50 bg-black/35 p-3 text-xs sm:grid-cols-2 sm:p-3.5">
+          <div className="min-w-0">
             <dt className="font-mono text-[10px] text-ink-muted uppercase">
               {t("projects.explorer.repoLanguage")}
             </dt>
-            <dd className="mt-0.5 text-ink">
+            <dd className="mt-0.5 break-words text-ink">
               {liveRepo?.language ?? project.technologies[0]}
             </dd>
           </div>
-          <div>
+          <div className="min-w-0">
             <dt className="font-mono text-[10px] text-ink-muted uppercase">
               {t("projects.explorer.repoUpdated")}
             </dt>
-            <dd className="mt-0.5 font-mono text-ink">
+            <dd className="mt-0.5 font-mono break-words text-ink">
               {liveRepo?.updatedAt
                 ? fmt(liveRepo.updatedAt, { dateStyle: "medium" })
                 : "—"}
             </dd>
           </div>
           {liveRepo?.description && (
-            <div className="sm:col-span-2">
+            <div className="min-w-0 sm:col-span-2">
               <dt className="font-mono text-[10px] text-ink-muted uppercase">
                 {t("projects.explorer.repoDescription")}
               </dt>
-              <dd className="mt-0.5 text-ink-secondary">{liveRepo.description}</dd>
+              <dd className="mt-0.5 break-words text-ink-secondary">
+                {liveRepo.description}
+              </dd>
             </div>
           )}
         </dl>
@@ -591,7 +600,7 @@ function ProjectSourceTab({ project }: { project: Project }) {
               newTabLabel={t("common.newTab")}
               className={buttonClass}
             >
-              <ExternalLinkIcon aria-hidden className="size-3.5 text-accent" />
+              <ExternalLinkIcon aria-hidden className="size-3.5 shrink-0 text-accent" />
               {t("projects.explorer.openLiveDemo")}
             </ExternalLink>
           )}

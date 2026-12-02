@@ -71,31 +71,31 @@ export function OnboardingGuide({ onClose }: { onClose: () => void }) {
         aria-modal="true"
         aria-label={t("tutorial.dialogLabel")}
         tabIndex={-1}
-        className="panel-reveal w-full max-w-md rounded-2xl border border-accent/45 bg-[rgba(12,14,18,0.98)] p-6 shadow-[0_32px_90px_-14px_rgba(0,0,0,0.95)] outline-none focus-visible:outline-none"
+        className="panel-reveal max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl border border-accent/45 bg-[rgba(12,14,18,0.98)] p-4 shadow-[0_32px_90px_-14px_rgba(0,0,0,0.95)] outline-none focus-visible:outline-none sm:p-6"
       >
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-[10px] tracking-[0.22em] text-accent uppercase">
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase">
             {t(`tutorial.${current.key}.pillar`)}
           </span>
           <button
             type="button"
             onClick={onClose}
             aria-label={t("tutorial.skip")}
-            className="grid size-7 place-items-center rounded-lg text-ink-muted transition-colors hover:bg-white/10 hover:text-ink"
+            className="grid size-7 shrink-0 place-items-center rounded-lg text-ink-muted transition-colors hover:bg-white/10 hover:text-ink"
           >
             <X aria-hidden className="size-4" />
           </button>
         </div>
 
-        <div className="mt-4 flex items-start gap-3.5">
+        <div className="mt-4 flex items-start gap-3">
           <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-accent/40 bg-accent/10 text-accent">
             <Icon aria-hidden className="size-5" />
           </div>
-          <div className="space-y-1.5">
-            <h2 className="font-display text-lg leading-snug font-semibold text-ink">
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <h2 className="font-display text-base leading-snug font-semibold break-words text-ink sm:text-lg">
               {t(`tutorial.${current.key}.title`)}
             </h2>
-            <p className="text-xs leading-relaxed text-ink-secondary">
+            <p className="text-xs leading-relaxed break-words text-ink-secondary">
               {t(`tutorial.${current.key}.body`)}
             </p>
           </div>
@@ -112,7 +112,7 @@ export function OnboardingGuide({ onClose }: { onClose: () => void }) {
           ))}
         </div>
 
-        <div className="mt-5 flex items-center justify-between gap-2">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={onClose}
@@ -121,7 +121,7 @@ export function OnboardingGuide({ onClose }: { onClose: () => void }) {
             {t("tutorial.skip")}
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-[10px] text-ink-muted">
               {t("tutorial.stepCounter", { current: step + 1, total: STEPS.length })}
             </span>

@@ -79,8 +79,8 @@ const MILESTONES: readonly TimelineMilestone[] = [
   {
     id: "the-cube",
     period: "2026",
-    titlePt: "THE CUBE (Portfólio 3D)",
-    titleEn: "THE CUBE (3D Portfolio)",
+    titlePt: "The Cube (Portfólio 3D)",
+    titleEn: "The Cube (3D Portfolio)",
     detailPt:
       "Ambiente digital interativo em Next.js, Three.js, React Three Fiber e TypeScript organizado em quatro pilares.",
     detailEn:
@@ -109,19 +109,19 @@ export function ExperienceApp() {
     MILESTONES.find((m) => m.id === selectedMilestoneId) ?? MILESTONES[0];
 
   return (
-    <div className="space-y-6 p-6">
+    <div className="min-w-0 space-y-5 p-4 sm:space-y-6 sm:p-6">
       {experience.map((job) => (
-        <section key={job.id} className="space-y-3">
+        <section key={job.id} className="min-w-0 space-y-3">
           <Eyebrow>{t("experience.title")}</Eyebrow>
-          <div>
-            <h3 className="font-display text-xl font-semibold text-ink">
+          <div className="min-w-0">
+            <h3 className="font-display text-lg font-semibold break-words text-ink sm:text-xl">
               {job.organization} — {t("experience.current.role")}
             </h3>
-            <p className="text-xs text-ink-secondary">
+            <p className="text-xs break-words text-ink-secondary">
               {job.location} · {t("experience.current.period")}
             </p>
           </div>
-          <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-ink-secondary">
+          <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed break-words text-ink-secondary">
             <li>{t("experience.current.b1")}</li>
             <li>{t("experience.current.b2")}</li>
             <li>{t("experience.current.b3")}</li>
@@ -147,7 +147,7 @@ export function ExperienceApp() {
               className={buttonClass}
             >
               {t("experience.ctaFlow")}
-              <ArrowUpRight aria-hidden className="size-3.5 text-accent" />
+              <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-accent" />
             </button>
             <button
               type="button"
@@ -155,14 +155,14 @@ export function ExperienceApp() {
               className={buttonClass}
             >
               {t("experience.ctaVisconf")}
-              <ArrowUpRight aria-hidden className="size-3.5 text-accent" />
+              <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-accent" />
             </button>
           </div>
         </section>
       ))}
 
       {/* Linha do tempo visual interativa integrada à trajetória (sem duplicar seções) */}
-      <section className="space-y-2.5 rounded-xl border border-line/55 bg-white/[0.02] p-4">
+      <section className="min-w-0 space-y-2.5 rounded-xl border border-line/55 bg-white/[0.02] p-3 sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Eyebrow>
             {isPt ? "Linha do tempo · 2022–2028" : "Visual Timeline · 2022–2028"}
@@ -172,7 +172,7 @@ export function ExperienceApp() {
           </span>
         </div>
 
-        <div className="flex gap-1.5 overflow-x-auto pb-1">
+        <div className="flex max-w-full gap-1.5 overflow-x-auto pb-1">
           {MILESTONES.map((m) => {
             const active = m.id === activeMilestone.id;
             return (
@@ -200,14 +200,14 @@ export function ExperienceApp() {
 
         <div
           aria-live="polite"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line/45 bg-black/40 p-3"
+          className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-lg border border-line/45 bg-black/40 p-3"
         >
           <div className="min-w-0 flex-1 space-y-0.5">
-            <p className="font-mono text-[10px] text-accent-light">
+            <p className="font-mono text-[10px] break-words text-accent-light">
               {activeMilestone.period} ·{" "}
               {isPt ? activeMilestone.titlePt : activeMilestone.titleEn}
             </p>
-            <p className="text-xs leading-relaxed text-ink-secondary">
+            <p className="text-xs leading-relaxed break-words text-ink-secondary">
               {isPt ? activeMilestone.detailPt : activeMilestone.detailEn}
             </p>
           </div>
@@ -218,22 +218,22 @@ export function ExperienceApp() {
               className={buttonClass}
             >
               {t("recruiter.openCase")}
-              <ArrowUpRight aria-hidden className="size-3.5 text-accent" />
+              <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-accent" />
             </button>
           )}
         </div>
       </section>
 
-      <section className="space-y-3">
+      <section className="min-w-0 space-y-3">
         <Eyebrow>{t("experience.education")}</Eyebrow>
         <ul className="space-y-3">
           {education.map((e) => (
-            <li key={e.id} className="border-l-2 border-accent/60 pl-3">
-              <p className="text-sm font-medium text-ink">
+            <li key={e.id} className="min-w-0 border-l-2 border-accent/60 pl-3">
+              <p className="text-sm font-medium break-words text-ink">
                 {t(`experience.${e.textKey}`)}
               </p>
-              <p className="text-xs text-ink-secondary">{e.institution}</p>
-              <p className="font-mono text-[11px] text-ink-muted">
+              <p className="text-xs break-words text-ink-secondary">{e.institution}</p>
+              <p className="font-mono text-[11px] break-words text-ink-muted">
                 {e.textKey === "cruzeiro"
                   ? t("experience.cruzeiroNote")
                   : t("experience.etecNote")}
@@ -243,15 +243,17 @@ export function ExperienceApp() {
         </ul>
       </section>
 
-      <section className="space-y-2">
+      <section className="min-w-0 space-y-2">
         <Eyebrow>{t("experience.courses")}</Eyebrow>
         <ul className="space-y-1.5 text-xs text-ink-secondary">
           {courses.map((c) => (
             <li
               key={c.id}
-              className="flex items-center justify-between gap-2 rounded-lg border border-line/45 bg-white/[0.02] px-3 py-2"
+              className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 rounded-lg border border-line/45 bg-white/[0.02] px-3 py-2"
             >
-              <span className="text-ink">{locale === "pt-BR" ? c.name : c.nameEn}</span>
+              <span className="min-w-0 flex-1 break-words text-ink">
+                {locale === "pt-BR" ? c.name : c.nameEn}
+              </span>
               <span className="shrink-0 font-mono text-[10px] text-ink-muted">
                 {c.provider} · {c.hours}h
               </span>
@@ -260,7 +262,7 @@ export function ExperienceApp() {
         </ul>
       </section>
 
-      <section className="space-y-2">
+      <section className="min-w-0 space-y-2">
         <Eyebrow>{t("experience.languages")}</Eyebrow>
         <div className="flex flex-wrap gap-2">
           {spokenLanguages.map((lang) => (
@@ -269,24 +271,26 @@ export function ExperienceApp() {
         </div>
       </section>
 
-      <section className="space-y-2 rounded-xl border border-accent/35 bg-accent/[0.04] p-4">
+      <section className="min-w-0 space-y-2 rounded-xl border border-accent/35 bg-accent/[0.04] p-3.5 sm:p-4">
         <Eyebrow>{t("experience.resume")}</Eyebrow>
-        <p className="text-xs text-ink-secondary">{t("experience.resumeHint")}</p>
+        <p className="text-xs break-words text-ink-secondary">
+          {t("experience.resumeHint")}
+        </p>
         <div className="flex flex-wrap gap-2 pt-1">
           <button type="button" onClick={openResume} className={buttonClass}>
-            <ArrowUpRight aria-hidden className="size-4 text-accent" />
+            <ArrowUpRight aria-hidden className="size-4 shrink-0 text-accent" />
             {t("recruiter.openResume")}
           </button>
           <a href={RESUME_FILES["pt-BR"]} download className={buttonClass}>
-            <FileDown aria-hidden className="size-4 text-accent" />
+            <FileDown aria-hidden className="size-4 shrink-0 text-accent" />
             {t("experience.resumePt")}
           </a>
           <a href={RESUME_FILES.en} download className={buttonClass}>
-            <FileDown aria-hidden className="size-4 text-accent" />
+            <FileDown aria-hidden className="size-4 shrink-0 text-accent" />
             {t("experience.resumeEn")}
           </a>
         </div>
-        <p className="pt-1 font-mono text-[10px] text-ink-muted">
+        <p className="pt-1 font-mono text-[10px] break-words text-ink-muted">
           {t("experience.availability")}
         </p>
       </section>

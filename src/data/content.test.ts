@@ -143,4 +143,14 @@ describe("integridade dos dados do portfólio", () => {
       "Developed in collaboration with João Pedro Gama. Click his name to visit his LinkedIn profile and explore his other projects.",
     );
   });
+
+  it("padroniza a marca como The Cube sem ocorrências visíveis de THE CUBE", () => {
+    expect(findProject("the-cube")?.name).toBe("The Cube");
+    expect(translate("pt-BR", "meta.title")).toContain("The Cube");
+    expect(translate("en", "meta.title")).toContain("The Cube");
+    expect(translate("pt-BR", "meta.title")).not.toContain("THE CUBE");
+    expect(translate("en", "meta.title")).not.toContain("THE CUBE");
+    expect(translate("pt-BR", "terminal.welcome")).toContain("The Cube");
+    expect(translate("en", "terminal.welcome")).toContain("The Cube");
+  });
 });

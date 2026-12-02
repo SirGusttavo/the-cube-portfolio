@@ -26,7 +26,7 @@ import { ResumeModal } from "./ResumeModal";
 import { Taskbar } from "./Taskbar";
 
 /**
- * Monta as quatro camadas do THE CUBE + abertura cinematográfica integrada:
+ * Monta as quatro camadas do The Cube + abertura cinematográfica integrada:
  * - EXPLORE: Cubo 3D (cena única R3F) + CubeCompass
  * - DISCOVER: DiscoveryDeck (Info Cards)
  * - BUILD: Terminal interativo (dentro da WindowLayer)

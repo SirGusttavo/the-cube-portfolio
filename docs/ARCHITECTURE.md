@@ -1,6 +1,6 @@
-# Arquitetura do THE CUBE
+# Arquitetura do The Cube
 
-Este documento descreve a arquitetura real do **THE CUBE** em camadas, seus arquivos principais e o fluxo de dados entre a cena 3D (incluindo a abertura cinematográfica integrada), a interface desktop, o Project Explorer, o terminal, os Info Cards e o gerador de currículos.
+Este documento descreve a arquitetura real do **The Cube** em camadas, seus arquivos principais e o fluxo de dados entre a cena 3D (incluindo a abertura cinematográfica integrada), a interface desktop, o Project Explorer, o terminal, os Info Cards e o gerador de currículos.
 
 ## 1. Visão Geral das Camadas
 

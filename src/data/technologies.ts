@@ -39,11 +39,11 @@ export const technologies: readonly Technology[] = [
     usedIn: ["synapse", "the-cube"],
     usagePt: [
       "SYNAPSE: runtime tipado, Security Baseline, File/Git Managers e testes",
-      "THE CUBE: arquitetura frontend/API estrita, i18n tipado e física pura do cubo",
+      "The Cube: arquitetura frontend/API estrita, i18n tipado e física pura do cubo",
     ],
     usageEn: [
       "SYNAPSE: typed runtime, Security Baseline, File/Git Managers, and tests",
-      "THE CUBE: strict frontend/API architecture, typed i18n, and pure cube physics",
+      "The Cube: strict frontend/API architecture, typed i18n, and pure cube physics",
     ],
   },
   {
@@ -53,10 +53,10 @@ export const technologies: readonly Technology[] = [
     context: "project",
     usedIn: ["the-cube"],
     usagePt: [
-      "THE CUBE: App Router, Route Handler /api/github/repos e ambiente desktop interativo",
+      "The Cube: App Router, Route Handler /api/github/repos e ambiente desktop interativo",
     ],
     usageEn: [
-      "THE CUBE: App Router, /api/github/repos Route Handler, and interactive desktop shell",
+      "The Cube: App Router, /api/github/repos Route Handler, and interactive desktop shell",
     ],
   },
   {
@@ -66,10 +66,10 @@ export const technologies: readonly Technology[] = [
     context: "project",
     usedIn: ["the-cube"],
     usagePt: [
-      "THE CUBE: cubo modular 4×4×4 (56 blocos), abertura 3D contínua e metal escovado procedural",
+      "The Cube: cubo modular 4×4×4 (56 blocos), abertura 3D contínua e metal escovado procedural",
     ],
     usageEn: [
-      "THE CUBE: modular 4×4×4 cube (56 blocks), seamless 3D intro, and procedural brushed metal",
+      "The Cube: modular 4×4×4 cube (56 blocks), seamless 3D intro, and procedural brushed metal",
     ],
   },
   {
@@ -79,10 +79,10 @@ export const technologies: readonly Technology[] = [
     context: "project",
     usedIn: ["the-cube"],
     usagePt: [
-      "THE CUBE: layout responsivo, animações CSS e gerador fiel de currículos em PDF",
+      "The Cube: layout responsivo, animações CSS e gerador fiel de currículos em PDF",
     ],
     usageEn: [
-      "THE CUBE: responsive layouts, CSS transitions, and layout-faithful PDF resume builder",
+      "The Cube: responsive layouts, CSS transitions, and layout-faithful PDF resume builder",
     ],
   },
   {
@@ -92,9 +92,9 @@ export const technologies: readonly Technology[] = [
     context: "project",
     usedIn: ["the-cube"],
     usagePt: [
-      "THE CUBE: sistema de tokens preto e laranja e responsividade desktop/mobile",
+      "The Cube: sistema de tokens preto e laranja e responsividade desktop/mobile",
     ],
-    usageEn: ["THE CUBE: black-and-orange token system and responsive desktop/mobile UI"],
+    usageEn: ["The Cube: black-and-orange token system and responsive desktop/mobile UI"],
   },
   {
     id: "tkinter",
@@ -313,11 +313,11 @@ export const technologies: readonly Technology[] = [
     usedIn: ["synapse", "the-cube"],
     usagePt: [
       "SYNAPSE: runtime CLI/segurança (Node 22+, node:sqlite)",
-      "THE CUBE: ambiente Next.js e script de geração de currículos PDF",
+      "The Cube: ambiente Next.js e script de geração de currículos PDF",
     ],
     usageEn: [
       "SYNAPSE: CLI/security runtime (Node 22+, node:sqlite)",
-      "THE CUBE: Next.js toolchain and single-source PDF resume script",
+      "The Cube: Next.js toolchain and single-source PDF resume script",
     ],
   },
   {
@@ -340,10 +340,10 @@ export const technologies: readonly Technology[] = [
     context: "professional",
     usedIn: ["flow", "synapse", "the-cube"],
     usagePt: [
-      "Hospedagem de repositórios públicos e integração via API no Project Explorer do THE CUBE",
+      "Hospedagem de repositórios públicos e integração via API no Project Explorer do The Cube",
     ],
     usageEn: [
-      "Public repository hosting and live API integration in THE CUBE Project Explorer",
+      "Public repository hosting and live API integration in The Cube Project Explorer",
     ],
   },
   {
@@ -363,11 +363,11 @@ export const technologies: readonly Technology[] = [
     usedIn: ["synapse", "the-cube"],
     usagePt: [
       "SYNAPSE: suíte unitária, integração e auditoria adversarial",
-      "THE CUBE: testes de física do cubo, janelas, terminal, i18n e API do GitHub",
+      "The Cube: testes de física do cubo, janelas, terminal, i18n e API do GitHub",
     ],
     usageEn: [
       "SYNAPSE: unit, integration, and adversarial security test suites",
-      "THE CUBE: cube physics, window manager, terminal, i18n, and GitHub API tests",
+      "The Cube: cube physics, window manager, terminal, i18n, and GitHub API tests",
     ],
   },
 ];

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Gustavo Morais — THE CUBE",
+    "title": "Gustavo Morais — The Cube",
     "description": "Back-end Development, Process Automation, and Systems Integration. Interactive 3D portfolio of Gustavo Morais."
   },
   "header": {
@@ -13,7 +13,7 @@
     "recruiterAria": "Open Recruiter Mode (fast structured summary)"
   },
   "intro": {
-    "aria": "THE CUBE cinematic startup sequence",
+    "aria": "The Cube cinematic startup sequence",
     "skip": "Skip intro",
     "replay": "Replay intro"
   },
@@ -33,7 +33,7 @@
     "volume": "Volume",
     "sfx": "Interface effects (SFX)",
     "ambient": "Quiet Worlds (V2)",
-    "ambientHint": "Original THE CUBE ambient soundtrack.",
+    "ambientHint": "Original The Cube ambient soundtrack.",
     "replayIntro": "Replay 3D intro",
     "offHint": "Initial volume set to 10%, adjustable anytime."
   },
@@ -74,12 +74,12 @@
     "exploredBadge": "Visited",
     "keyboardHint": "Enter opens {face} · arrows rotate · 1–6 shortcut",
     "webglFallbackTitle": "Accessible exploration mode",
-    "webglFallbackHint": "Your device is displaying the alternative spatial grid. All 6 areas of THE CUBE are available below."
+    "webglFallbackHint": "Your device is displaying the alternative spatial grid. All 6 areas of The Cube are available below."
   },
   "faces": {
     "projects": {
       "label": "PROJECTS",
-      "hint": "FLOW, VISCONF, SYNAPSE & THE CUBE"
+      "hint": "FLOW, VISCONF, SYNAPSE & The Cube"
     },
     "tech": {
       "label": "TECH STACK",
@@ -177,11 +177,11 @@
     }
   },
   "tutorial": {
-    "bannerTitle": "First time in THE CUBE?",
+    "bannerTitle": "First time in The Cube?",
     "bannerBody": "Explore via the 3D Cube, inspect highlights in Info Cards, or take the 4-step tour.",
     "bannerStart": "Quick tour",
     "bannerDismiss": "Dismiss tip",
-    "dialogLabel": "THE CUBE welcome walkthrough",
+    "dialogLabel": "The Cube welcome walkthrough",
     "stepCounter": "Step {current} of {total}",
     "skip": "Skip guide",
     "prev": "Previous",
@@ -284,7 +284,7 @@
       "demo": "Visual demonstration",
       "demoConceptual": "Conceptual simulation based on actual workflow behavior (no corporate data).",
       "demoVerified": "Actual architecture verified in the public repository.",
-      "demoLive": "Live telemetry from your current THE CUBE session.",
+      "demoLive": "Live telemetry from your current The Cube session.",
       "modules": "FLOW modules",
       "process": "Process",
       "before": "Before",
@@ -484,7 +484,7 @@
     "usageTitle": "Documented hands-on usage",
     "openProject": "Open {project}",
     "professionalBadge": "Professional experience",
-    "legend": "Orange = hands-on professional experience (Suzano) · Sky = personal projects (THE CUBE / SYNAPSE) · Neutral = in development / training.",
+    "legend": "Orange = hands-on professional experience (Suzano) · Sky = personal projects (The Cube / SYNAPSE) · Neutral = in development / training.",
     "selectHint": "Select a technology to see concrete usage examples and documented projects."
   },
   "contact": {
@@ -520,7 +520,7 @@
   },
   "terminal": {
     "title": "Terminal",
-    "welcome": "THE CUBE // BUILD CLI · Query projects, architecture, stack, and metrics directly here. Click a suggestion below or type “help”.",
+    "welcome": "The Cube // BUILD CLI · Query projects, architecture, stack, and metrics directly here. Click a suggestion below or type “help”.",
     "hint": "Tab completes · ↑↓ history · Ctrl+L clears · Esc leaves input",
     "inputLabel": "Terminal command input",
     "suggestionsLabel": "Suggested commands",
@@ -541,8 +541,8 @@
     "usageLang": "usage: lang <pt-BR|en>",
     "langChanged": "language changed to {language}",
     "historyEmpty": "(command history is empty in this session)",
-    "tutorialOpening": "launching THE CUBE interactive walkthrough…",
-    "introReplaying": "replaying THE CUBE 3D cinematic intro…",
+    "tutorialOpening": "launching The Cube interactive walkthrough…",
+    "introReplaying": "replaying The Cube 3D cinematic intro…",
     "recruiterOpening": "opening Recruiter Mode…",
     "resumeOpening": "opening PDF resume viewer…",
     "noLiveDemo": "{project} has no public hosted deployment; opening its architecture/simulation view.",

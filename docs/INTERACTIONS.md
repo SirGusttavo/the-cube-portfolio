@@ -1,6 +1,6 @@
 # Interações, Abertura Cinematográfica e Quatro Pilares
 
-O **THE CUBE** separa sua experiência em quatro camadas complementares, precedidas por uma abertura cinematográfica 3D integrada à mesma cena principal:
+O **The Cube** separa sua experiência em quatro camadas complementares, precedidas por uma abertura cinematográfica 3D integrada à mesma cena principal:
 
 | Pilar        | Interface                                    | Responsabilidade                                                                  |
 | ------------ | -------------------------------------------- | --------------------------------------------------------------------------------- |
@@ -18,7 +18,7 @@ O **THE CUBE** separa sua experiência em quatro camadas complementares, precedi
   1. **Tempo 1 — Ignição do núcleo (`0,0–0,83 s`)**: núcleo âmbar acende com anéis mecânicos e malha construtiva; a interface principal permanece em `pending` (zero flash do desktop).
   2. **Tempo 2 — Montagem modular (`0,83–2,70 s`)**: 56 blocos se encaixam em 4 ondas (vértices → arestas → centros → 6 destaques laranja) com aproximação orbital.
   3. **Tempo 3 — Consolidação (`2,70–3,40 s`)**: micro-recuo tátil, pulso coletivo das 6 faces e ascensão do colar metálico inferior.
-  4. **Tempo 4 — Marca & Assinatura (`2,80–4,68 s`)**: apresentação teatral de `THE CUBE`, filete luminoso e revelação escalonada de `EXPLORE. DISCOVER. BUILD.` com tempo confortável de leitura.
+  4. **Tempo 4 — Marca & Assinatura (`2,80–4,68 s`)**: apresentação teatral de `The Cube`, filete luminoso e revelação escalonada de `EXPLORE. DISCOVER. BUILD.` com tempo confortável de leitura.
   5. **Tempo 5 — Transição contínua (`4,68–5,20 s`)**: câmera e cubo atingem o repouso exato enquanto o HUD principal surge por fade suave (`duration-700`).
 - **Regras de UX**:
   - Primeira visita da sessão (`sessionStorage: the-cube.intro.seen`); sempre ignorável (`Pular abertura`, `Esc` ou `Espaço`); respeita `prefers-reduced-motion` e ausência de WebGL; reexecutável no painel de áudio, `Ctrl/⌘+K` ou comando `intro`.

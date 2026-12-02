@@ -63,36 +63,36 @@ function FlowPipelineDemo({ project }: { project: Project }) {
   return (
     <section
       aria-label={t("projects.labels.modules")}
-      className="space-y-3 rounded-xl border border-line/60 bg-white/[0.02] p-4"
+      className="min-w-0 space-y-3 rounded-xl border border-line/60 bg-white/[0.02] p-3 sm:p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Eyebrow>
           {t("projects.labels.modules")} · {modules.length}
         </Eyebrow>
-        <span className="font-mono text-[10px] text-ink-muted">
+        <span className="font-mono text-[10px] break-words text-ink-muted">
           {t("projects.labels.demoConceptual")}
         </span>
       </div>
 
       {/* Seletor de módulos */}
-      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <ul className="grid min-w-0 grid-cols-2 gap-1.5 sm:grid-cols-3 sm:gap-2">
         {modules.map((m, idx) => {
           const active = m.id === moduleId;
           const hasInteractiveUi =
             m.id === "visconf" || m.id === "techlyst" || m.id === "lot";
           return (
-            <li key={m.id}>
+            <li key={m.id} className="min-w-0">
               <button
                 type="button"
                 aria-pressed={active}
                 onClick={() => setModuleId(m.id)}
-                className={`w-full rounded-lg border px-3 py-2 text-left transition-all active:scale-[0.985] ${
+                className={`w-full min-w-0 rounded-lg border px-2.5 py-2 text-left transition-all active:scale-[0.985] sm:px-3 ${
                   active
                     ? "border-accent bg-accent/12 text-ink"
                     : "border-line/50 bg-black/25 text-ink-secondary hover:border-accent/55 hover:text-ink"
                 }`}
               >
-                <span className="flex items-center justify-between font-mono text-[10px] text-accent">
+                <span className="flex items-center justify-between gap-1 font-mono text-[10px] text-accent">
                   <span>{String(idx + 1).padStart(2, "0")}</span>
                   {hasInteractiveUi && (
                     <span className="rounded bg-accent/15 px-1 text-[9px] text-accent-light">
@@ -110,13 +110,13 @@ function FlowPipelineDemo({ project }: { project: Project }) {
       {/* Painel estruturado do módulo */}
       <div
         aria-live="polite"
-        className="space-y-3 rounded-lg border border-line/50 bg-black/35 p-3.5"
+        className="min-w-0 space-y-3 rounded-lg border border-line/50 bg-black/35 p-3 sm:p-3.5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className="font-display text-base font-semibold text-ink">
+          <h4 className="font-display text-base font-semibold break-words text-ink">
             {current.name}
           </h4>
-          <span className="rounded-md border border-accent/40 bg-accent/10 px-2 py-0.5 font-mono text-xs text-accent-light">
+          <span className="max-w-full rounded-md border border-accent/40 bg-accent/10 px-2 py-0.5 font-mono text-xs break-words text-accent-light">
             {t(`${base}.result` as TKey)}
           </span>
         </div>
@@ -125,12 +125,12 @@ function FlowPipelineDemo({ project }: { project: Project }) {
         <FlowInteractiveDemo moduleId={current.id} />
 
         {/* Fluxo visual Entrada -> Processamento -> Saída */}
-        <div className="grid gap-2 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center">
-          <div className="rounded-lg border border-line/50 bg-white/[0.02] p-2.5">
+        <div className="grid min-w-0 gap-2 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center">
+          <div className="min-w-0 rounded-lg border border-line/50 bg-white/[0.02] p-2.5">
             <span className="block font-mono text-[9.5px] text-ink-muted uppercase">
               01 · INPUT
             </span>
-            <span className="mt-0.5 block text-xs text-ink">
+            <span className="mt-0.5 block text-xs break-words text-ink">
               {t(`${base}.input` as TKey)}
             </span>
           </div>
@@ -138,11 +138,11 @@ function FlowPipelineDemo({ project }: { project: Project }) {
             aria-hidden
             className="mx-auto hidden size-3.5 text-accent sm:block"
           />
-          <div className="rounded-lg border border-accent/40 bg-accent/8 p-2.5">
+          <div className="min-w-0 rounded-lg border border-accent/40 bg-accent/8 p-2.5">
             <span className="block font-mono text-[9.5px] text-accent uppercase">
               02 · PYTHON
             </span>
-            <span className="mt-0.5 block text-xs text-ink">
+            <span className="mt-0.5 block text-xs break-words text-ink">
               {t(`${base}.stepProcess` as TKey)}
             </span>
           </div>
@@ -150,47 +150,55 @@ function FlowPipelineDemo({ project }: { project: Project }) {
             aria-hidden
             className="mx-auto hidden size-3.5 text-accent sm:block"
           />
-          <div className="rounded-lg border border-success/40 bg-success/8 p-2.5">
+          <div className="min-w-0 rounded-lg border border-success/40 bg-success/8 p-2.5">
             <span className="block font-mono text-[9.5px] text-success uppercase">
               03 · OUTPUT
             </span>
-            <span className="mt-0.5 block text-xs text-ink">
+            <span className="mt-0.5 block text-xs break-words text-ink">
               {t(`${base}.output` as TKey)}
             </span>
           </div>
         </div>
 
         {/* Ficha completa da métrica: processo, antes, depois, unidade e condições */}
-        <dl className="grid gap-2 rounded-lg border border-line/45 bg-white/[0.015] p-3 text-xs sm:grid-cols-2">
-          <div className="sm:col-span-2">
+        <dl className="grid min-w-0 gap-2 rounded-lg border border-line/45 bg-white/[0.015] p-3 text-xs sm:grid-cols-2">
+          <div className="min-w-0 sm:col-span-2">
             <dt className="font-mono text-[10px] text-ink-muted uppercase">
               {t("projects.labels.process")}
             </dt>
-            <dd className="mt-0.5 text-ink">{t(`${base}.process` as TKey)}</dd>
+            <dd className="mt-0.5 break-words text-ink">
+              {t(`${base}.process` as TKey)}
+            </dd>
           </div>
-          <div>
+          <div className="min-w-0">
             <dt className="font-mono text-[10px] text-ink-muted uppercase">
               {t("projects.labels.before")}
             </dt>
-            <dd className="mt-0.5 text-ink-secondary">{t(`${base}.before` as TKey)}</dd>
+            <dd className="mt-0.5 break-words text-ink-secondary">
+              {t(`${base}.before` as TKey)}
+            </dd>
           </div>
-          <div>
+          <div className="min-w-0">
             <dt className="font-mono text-[10px] text-accent uppercase">
               {t("projects.labels.after")}
             </dt>
-            <dd className="mt-0.5 font-medium text-ink">{t(`${base}.after` as TKey)}</dd>
+            <dd className="mt-0.5 font-medium break-words text-ink">
+              {t(`${base}.after` as TKey)}
+            </dd>
           </div>
-          <div>
+          <div className="min-w-0">
             <dt className="font-mono text-[10px] text-ink-muted uppercase">
               {t("projects.labels.unit")}
             </dt>
-            <dd className="mt-0.5 text-ink-secondary">{t(`${base}.unit` as TKey)}</dd>
+            <dd className="mt-0.5 break-words text-ink-secondary">
+              {t(`${base}.unit` as TKey)}
+            </dd>
           </div>
-          <div>
+          <div className="min-w-0">
             <dt className="font-mono text-[10px] text-ink-muted uppercase">
               {t("projects.labels.conditions")}
             </dt>
-            <dd className="mt-0.5 text-ink-secondary">
+            <dd className="mt-0.5 break-words text-ink-secondary">
               {t(`${base}.conditions` as TKey)}
             </dd>
           </div>
@@ -198,14 +206,14 @@ function FlowPipelineDemo({ project }: { project: Project }) {
 
         {/* Comparação proporcional */}
         {reductionPct !== null && (
-          <div className="space-y-1.5 pt-0.5">
-            <div className="flex items-center justify-between font-mono text-[10px] text-ink-muted">
-              <span>{t("projects.labels.beforeAfter")}</span>
-              <span className="text-accent">-{reductionPct}%</span>
+          <div className="min-w-0 space-y-1.5 pt-0.5">
+            <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-ink-muted">
+              <span className="truncate">{t("projects.labels.beforeAfter")}</span>
+              <span className="shrink-0 text-accent">-{reductionPct}%</span>
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-2 text-[11px]">
-                <span className="w-24 shrink-0 truncate text-ink-muted">
+                <span className="w-16 shrink-0 truncate text-ink-muted sm:w-24">
                   {t("projects.labels.before")}
                 </span>
                 <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
@@ -213,7 +221,7 @@ function FlowPipelineDemo({ project }: { project: Project }) {
                 </div>
               </div>
               <div className="flex items-center gap-2 text-[11px]">
-                <span className="w-24 shrink-0 truncate text-accent-light">
+                <span className="w-16 shrink-0 truncate text-accent-light sm:w-24">
                   {t("projects.labels.after")}
                 </span>
                 <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
@@ -228,13 +236,13 @@ function FlowPipelineDemo({ project }: { project: Project }) {
         )}
 
         {current.throughputBadge && (
-          <p className="font-mono text-[11px] text-accent-light">
+          <p className="font-mono text-[11px] break-words text-accent-light">
             ⚡ {current.throughputBadge}
           </p>
         )}
 
         {notes.length > 0 && (
-          <ul className="list-disc space-y-0.5 pl-4 text-xs text-ink-secondary">
+          <ul className="list-disc space-y-0.5 pl-4 text-xs break-words text-ink-secondary">
             {notes.map((n) => (
               <li key={n}>{t(n)}</li>
             ))}
@@ -249,7 +257,7 @@ function FlowPipelineDemo({ project }: { project: Project }) {
               className={buttonClass}
             >
               {t("projects.labels.openVisconfCase")}
-              <ArrowUpRight aria-hidden className="size-3.5 text-accent" />
+              <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-accent" />
             </button>
           </div>
         )}
@@ -263,36 +271,42 @@ function VisconfBomDemo() {
   return (
     <section
       aria-label={t("projects.labels.demo")}
-      className="space-y-3 rounded-xl border border-accent/40 bg-accent/[0.04] p-4"
+      className="min-w-0 space-y-3 rounded-xl border border-accent/40 bg-accent/[0.04] p-3 sm:p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Award aria-hidden className="size-4 text-accent" />
+          <Award aria-hidden className="size-4 shrink-0 text-accent" />
           <Eyebrow>{t("projects.statuses.awarded")}</Eyebrow>
         </div>
-        <span className="font-mono text-[10px] text-ink-muted">
+        <span className="font-mono text-[10px] break-words text-ink-muted">
           {t("projects.flow.modules.visconf.note1")}
         </span>
       </div>
 
       <FlowInteractiveDemo moduleId="visconf" />
 
-      <div className="grid gap-2 sm:grid-cols-3">
-        <div className="rounded-lg border border-line/55 bg-black/35 p-3">
+      <div className="grid min-w-0 gap-2 sm:grid-cols-3">
+        <div className="min-w-0 rounded-lg border border-line/55 bg-black/35 p-3">
           <span className="font-mono text-[10px] text-ink-muted">01 · INPUT</span>
-          <p className="mt-1 text-xs text-ink">{t("projects.visconf.demoStep1")}</p>
+          <p className="mt-1 text-xs break-words text-ink">
+            {t("projects.visconf.demoStep1")}
+          </p>
         </div>
-        <div className="rounded-lg border border-accent/45 bg-accent/10 p-3">
+        <div className="min-w-0 rounded-lg border border-accent/45 bg-accent/10 p-3">
           <span className="font-mono text-[10px] text-accent">02 · RULES</span>
-          <p className="mt-1 text-xs text-ink">{t("projects.visconf.demoStep2")}</p>
+          <p className="mt-1 text-xs break-words text-ink">
+            {t("projects.visconf.demoStep2")}
+          </p>
         </div>
-        <div className="rounded-lg border border-success/45 bg-success/10 p-3">
+        <div className="min-w-0 rounded-lg border border-success/45 bg-success/10 p-3">
           <span className="font-mono text-[10px] text-success">03 · OUTPUT</span>
-          <p className="mt-1 text-xs text-ink">{t("projects.visconf.demoStep3")}</p>
+          <p className="mt-1 text-xs break-words text-ink">
+            {t("projects.visconf.demoStep3")}
+          </p>
         </div>
       </div>
 
-      <p className="font-mono text-[10px] text-ink-muted">
+      <p className="font-mono text-[10px] break-words text-ink-muted">
         {t("projects.labels.demoConceptual")}
       </p>
     </section>
@@ -371,14 +385,14 @@ function SynapseArchDemo() {
   return (
     <section
       aria-label={t("projects.labels.demo")}
-      className="space-y-3 rounded-xl border border-line/60 bg-white/[0.02] p-4"
+      className="min-w-0 space-y-3 rounded-xl border border-line/60 bg-white/[0.02] p-3 sm:p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <ShieldCheck aria-hidden className="size-4 text-accent" />
+          <ShieldCheck aria-hidden className="size-4 shrink-0 text-accent" />
           <Eyebrow>SYNAPSE ARCHITECTURE</Eyebrow>
         </div>
-        <div className="flex rounded-lg border border-line/60 bg-black/40 p-0.5 text-[11px]">
+        <div className="flex max-w-full flex-wrap rounded-lg border border-line/60 bg-black/40 p-0.5 text-[11px]">
           <button
             type="button"
             aria-pressed={stage === "implemented"}
@@ -389,7 +403,7 @@ function SynapseArchDemo() {
                 : "text-ink-muted hover:text-ink"
             }`}
           >
-            <CheckCircle2 aria-hidden className="size-3 text-success" />
+            <CheckCircle2 aria-hidden className="size-3 shrink-0 text-success" />
             {t("projects.labels.implemented")}
           </button>
           <button
@@ -402,29 +416,33 @@ function SynapseArchDemo() {
                 : "text-ink-muted hover:text-ink"
             }`}
           >
-            <Clock aria-hidden className="size-3 text-accent" />
+            <Clock aria-hidden className="size-3 shrink-0 text-accent" />
             {t("projects.labels.planned")}
           </button>
         </div>
       </div>
 
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid min-w-0 gap-2 sm:grid-cols-2">
         {items.map((item) => (
           <div
             key={item.name}
-            className={`rounded-lg border p-2.5 ${
+            className={`min-w-0 rounded-lg border p-2.5 ${
               stage === "implemented"
                 ? "border-success/30 bg-success/[0.04]"
                 : "border-dashed border-line/70 bg-black/30"
             }`}
           >
-            <p className="font-mono text-[11px] font-medium text-ink">{item.name}</p>
-            <p className="mt-0.5 text-[11px] text-ink-secondary">{item.detail}</p>
+            <p className="font-mono text-[11px] font-medium break-words text-ink">
+              {item.name}
+            </p>
+            <p className="mt-0.5 text-[11px] break-words text-ink-secondary">
+              {item.detail}
+            </p>
           </div>
         ))}
       </div>
 
-      <p className="font-mono text-[10px] text-ink-muted">
+      <p className="font-mono text-[10px] break-words text-ink-muted">
         {t("projects.labels.demoVerified")}
       </p>
     </section>
@@ -488,25 +506,32 @@ function CubeSystemDemo() {
   return (
     <section
       aria-label={t("projects.labels.demo")}
-      className="space-y-3 rounded-xl border border-line/60 bg-white/[0.02] p-4"
+      className="min-w-0 space-y-3 rounded-xl border border-line/60 bg-white/[0.02] p-3 sm:p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Cpu aria-hidden className="size-4 text-accent" />
-          <Eyebrow>THE CUBE · 4-PILLAR SYSTEM</Eyebrow>
+          <Cpu aria-hidden className="size-4 shrink-0 text-accent" />
+          <Eyebrow>
+            <span className="normal-case">The Cube</span> · 4-PILLAR SYSTEM
+          </Eyebrow>
         </div>
-        <span className="font-mono text-[10px] text-success">
+        <span className="font-mono text-[10px] break-words text-success">
           {t("projects.labels.demoLive")}
         </span>
       </div>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid min-w-0 gap-2 sm:grid-cols-2">
         {pillars.map((p) => (
-          <div key={p.key} className="rounded-lg border border-line/50 bg-black/35 p-2.5">
+          <div
+            key={p.key}
+            className="min-w-0 rounded-lg border border-line/50 bg-black/35 p-2.5"
+          >
             <span className="font-mono text-[10px] tracking-[0.2em] text-accent">
               {p.key}
             </span>
-            <p className="mt-0.5 text-xs font-medium text-ink">{p.role}</p>
-            <p className="mt-0.5 text-[11px] text-ink-secondary">{p.detail}</p>
+            <p className="mt-0.5 text-xs font-medium break-words text-ink">{p.role}</p>
+            <p className="mt-0.5 text-[11px] break-words text-ink-secondary">
+              {p.detail}
+            </p>
           </div>
         ))}
       </div>

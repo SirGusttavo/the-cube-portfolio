@@ -11,7 +11,7 @@ const TAGLINE_WORDS = ["EXPLORE.", "DISCOVER.", "BUILD."] as const;
 /**
  * Overlay cinematográfico da abertura (sincronizado ao mesmo Canvas 3D, ~5,2 s):
  * - Tempo 1–2 (0..52%): foco absoluto na ignição do núcleo e montagem dos 56 blocos.
- * - Tempo 3–4 (54..90%): apresentação teatral de "THE CUBE", linha luminosa e
+ * - Tempo 3–4 (54..90%): apresentação teatral de "The Cube", linha luminosa e
  *   revelação escalonada de "EXPLORE. DISCOVER. BUILD." com respiro de leitura.
  * - Tempo 5 (90..100%): fade contínuo para a interface principal.
  * - Sempre ignorável via botão, Esc ou Espaço.
@@ -55,7 +55,7 @@ export function IntroOverlay() {
 
   const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
-  // Título "THE CUBE": entra em 0.54..0.64, sustenta até 0.85, sai em 0.85..0.95
+  // Título "The Cube": entra em 0.54..0.64, sustenta até 0.85, sai em 0.85..0.95
   const titleIn = clamp01((progress - 0.54) / 0.1);
   const titleOut = clamp01(1 - (progress - 0.85) / 0.1);
   const titleOpacity =
@@ -79,7 +79,7 @@ export function IntroOverlay() {
       className="pointer-events-none fixed inset-0 z-[55] flex flex-col items-center justify-end pb-14 sm:pb-20"
     >
       {/* Apresentação cinematográfica da marca + assinatura */}
-      <div className="flex flex-col items-center text-center">
+      <div className="flex max-w-[calc(100vw-2rem)] flex-col items-center text-center">
         <div
           style={{
             opacity: titleOpacity,
@@ -87,8 +87,8 @@ export function IntroOverlay() {
           }}
           className="transition-none"
         >
-          <p className="font-display text-3xl font-semibold tracking-[0.38em] text-ink uppercase sm:text-5xl">
-            THE <span className="text-accent">CUBE</span>
+          <p className="font-display text-3xl font-semibold tracking-[0.18em] text-ink sm:text-5xl sm:tracking-[0.24em]">
+            The <span className="text-accent">Cube</span>
           </p>
         </div>
 
@@ -103,7 +103,7 @@ export function IntroOverlay() {
         />
 
         {/* Revelação cadenciada: EXPLORE. DISCOVER. BUILD. */}
-        <p className="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-ink-secondary uppercase sm:gap-4 sm:text-xs">
+        <p className="flex flex-wrap items-center justify-center gap-2.5 font-mono text-[11px] tracking-[0.2em] text-ink-secondary uppercase sm:gap-4 sm:text-xs sm:tracking-[0.3em]">
           {TAGLINE_WORDS.map((word, idx) => {
             const op = wordOpacity(idx);
             return (
@@ -129,7 +129,7 @@ export function IntroOverlay() {
           sound.cancelIntroSequence();
           introStore.skip();
         }}
-        className="chrome pointer-events-auto fixed right-5 bottom-5 inline-flex items-center gap-1.5 rounded-xl border border-line/70 bg-[rgba(12,14,18,0.88)] px-3 py-1.5 font-mono text-[11px] text-ink-secondary transition-colors hover:border-accent hover:text-ink"
+        className="chrome pointer-events-auto fixed right-3 bottom-4 inline-flex items-center gap-1.5 rounded-xl border border-line/70 bg-[rgba(12,14,18,0.88)] px-3 py-1.5 font-mono text-[11px] text-ink-secondary transition-colors hover:border-accent hover:text-ink sm:right-5 sm:bottom-5"
       >
         <FastForward aria-hidden className="size-3.5 text-accent" />
         {t("intro.skip")}

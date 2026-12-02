@@ -1,4 +1,4 @@
-# Guia de Projetos & Project Explorer do THE CUBE
+# Guia de Projetos & Project Explorer do The Cube
 
 Os projetos são centralizados em **fonte única de dados** (`src/data/projects.ts`), alimentando simultaneamente o **Project Explorer** (`ProjectsApp`), os **Info Cards**, o **Terminal CLI** (`projects`, `project`, `architecture`, `demo`, `source`, `compare`, `find`), o **Modo Recrutador** e a **Central de Comandos**.
 
@@ -11,7 +11,7 @@ Cada projeto em destaque separa explicitamente quatro visões:
 1. **Visão Geral (`overview`)**: resumo, problema, solução, funcionalidades, tecnologias, participação e resultados.
 2. **Arquitetura (`architecture`)**: `ArchitectureExplorer.tsx` com estágios clicáveis detalhando o que acontece, problema resolvido, tecnologias, contribuição de Gustavo e resultado documentado.
 3. **Live Demo (`demo`)**:
-   - Quando existe deploy público verificado (`THE CUBE → https://the-cube-portfolio.vercel.app`), exibe o badge online e link direto;
+   - Quando existe deploy público verificado (`The Cube → https://the-cube-portfolio.vercel.app`), exibe o badge online e link direto;
    - Para ferramentas corporativas internas (`FLOW`, `VISCONF`) ou runtimes locais (`SYNAPSE`), informa com transparência que não há deploy público hospedado e oferece simulação conceitual ou arquitetura verificada.
 4. **Código-Fonte (`source`)**: exibe o repositório mapeado no GitHub (`repoName`), linguagem principal, último push, status de sincronização e botão **Atualizar do GitHub** (que ignora o cache local e solicita `/api/github/repos?refresh=1`).
 
@@ -24,7 +24,7 @@ Cada projeto em destaque separa explicitamente quatro visões:
 | `flow`          | FLOW          | `python_automation_process`     | Interno / conceitual                         | 5 estágios clicáveis   |
 | `visconf`       | VISCONF       | `python_automation_process`     | Interno / conceitual (5º Summit PRO+)        | 4 estágios BOM         |
 | `synapse`       | SYNAPSE       | `synapse`                       | Local CLI (Fases 0–2 entregues, 3–5 roadmap) | 6 camadas (Impl/Plan)  |
-| `the-cube`      | THE CUBE      | `the-cube-portfolio`            | `https://the-cube-portfolio.vercel.app`      | 4 pilares (ao vivo)    |
+| `the-cube`      | The Cube      | `the-cube-portfolio`            | `https://the-cube-portfolio.vercel.app`      | 4 pilares (ao vivo)    |
 | `python-course` | Python Course | `python-course`                 | Repositório de estudos                       | —                      |
 
 > **Integração GitHub (`src/lib/github.ts`, `src/app/api/github/repos/route.ts`, `src/hooks/useGithubRepos.ts`)**:

@@ -131,7 +131,7 @@ export function buildResumeContent(
             "Python, Selenium, tkinter, threading, PowerShell, pandas, openpyxl.",
         },
         {
-          title: "THE CUBE — Portfólio Interativo 3D",
+          title: "The Cube — Portfólio Interativo 3D",
           intro:
             "Desenvolvimento de um portfólio profissional interativo que utiliza um ambiente desktop inspirado em sistemas operacionais e um cubo tridimensional como interface de navegação.",
           bullets: [
@@ -251,7 +251,7 @@ export function buildResumeContent(
             "Python, Selenium, tkinter, threading, PowerShell, pandas, openpyxl.",
         },
         {
-          title: "THE CUBE — Interactive 3D Portfolio",
+          title: "The Cube — Interactive 3D Portfolio",
           intro:
             "Development of an interactive professional portfolio combining an OS-inspired web desktop environment with a 3D modular cube navigation interface.",
           bullets: [

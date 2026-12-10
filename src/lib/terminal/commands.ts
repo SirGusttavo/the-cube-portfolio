@@ -286,7 +286,7 @@ function runEasterEgg(name: EasterEggCommand, ctx: CommandContext): CommandResul
           ? [
               "▸ The Cube // telemetria do portfólio",
               `  proprietário : ${profile.name} (${profile.location})`,
-              `  foco atual   : Ciência de Dados (Jun/2028) + SYNAPSE (Fase 2)`,
+              `  foco atual   : Ciência de Dados (Jun/2028) + SYNAPSE (Stage 6.4)`,
               `  projetos     : ${projects.length} catalogados (${projects.filter((p) => p.tier === "featured").length} em destaque)`,
               `  comandos CLI : ${COMMAND_NAMES.length} seguros (somente leitura)`,
               `  status       : ${ctx.t("experience.availability")}`,
@@ -294,7 +294,7 @@ function runEasterEgg(name: EasterEggCommand, ctx: CommandContext): CommandResul
           : [
               "▸ The Cube // portfolio telemetry",
               `  owner        : ${profile.name} (${profile.location})`,
-              `  current focus: Data Science (Jun 2028) + SYNAPSE (Phase 2)`,
+              `  current focus: Data Science (Jun 2028) + SYNAPSE (Stage 6.4)`,
               `  projects     : ${projects.length} cataloged (${projects.filter((p) => p.tier === "featured").length} featured)`,
               `  CLI commands : ${COMMAND_NAMES.length} safe (read-only)`,
               `  status       : ${ctx.t("experience.availability")}`,
@@ -610,7 +610,7 @@ export function runCommand(input: string, ctx: CommandContext): CommandResult {
               "  2025 – Set/2026   | FLOW — 6 automações Python integrando SAP, SSRS, Selenium e Excel",
               "  2025 – 2026       | VISCONF (com João) — 5º lugar no Summit PRO+ Suzano Mogi (-95%)",
               "  2026 – Jun/2028   | Universidade Cruzeiro do Sul — Tecnologia em Ciência de Dados",
-              "  2026 (Atual)      | The Cube (Portfólio 3D) & SYNAPSE (Fase 2: Security, File & Git)",
+              "  2026 (Atual)      | The Cube (Portfólio 3D) & SYNAPSE (Stage 6.4: Autonomous AI Workspace)",
             ]
           : [
               "▸ Timeline",
@@ -619,7 +619,7 @@ export function runCommand(input: string, ctx: CommandContext): CommandResult {
               "  2025 – Sep 2026   | FLOW — 6 Python automations integrating SAP, SSRS, Selenium & Excel",
               "  2025 – 2026       | VISCONF (with João) — 5th place at Suzano Summit PRO+ Mogi (-95%)",
               "  2026 – Jun 2028   | Universidade Cruzeiro do Sul — Technologist Degree in Data Science",
-              "  2026 (Active)     | The Cube (3D Portfolio) & SYNAPSE (Phase 2: Security, File & Git)",
+              "  2026 (Active)     | The Cube (3D Portfolio) & SYNAPSE (Stage 6.4: Autonomous AI Workspace)",
             ],
         suggestions: ["achievements", "project synapse", "resume"],
       };

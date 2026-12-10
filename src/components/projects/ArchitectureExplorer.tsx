@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Award, CheckCircle2, Clock, Cpu, Layers, ShieldCheck } from "lucide-react";
+import { Award, CheckCircle2, Clock, Cpu, Layers } from "lucide-react";
 import { Chip, Eyebrow } from "@/components/interface/ui";
 import { useWindows } from "@/contexts/WindowManager";
 import { useI18n } from "@/i18n/I18nProvider";
 import type { Project } from "@/types/content";
+import { SynapseArchitectureView } from "./SynapseArchitectureView";
 
 interface ArchitectureStage {
   id: string;
@@ -298,214 +299,6 @@ function useVisconfStages(isPt: boolean): ArchitectureStage[] {
       ];
 }
 
-function useSynapseStages(isPt: boolean): ArchitectureStage[] {
-  return isPt
-    ? [
-        {
-          id: "s-task-engine",
-          code: "01",
-          title: "TASK ENGINE & CORE",
-          subtitle: "Implementado · Fases 1–2",
-          status: "implemented",
-          connectsTo: ["s-context", "s-orchestration", "s-tools", "s-memory"],
-          whatHappens:
-            "Carrega configuração JSON/JSONC validada por Zod, aplica a política default-deny (PolicyEngine com SHA-256) e despacha execuções tipadas de forma determinística.",
-          problemSolved:
-            "Impede que agentes executem ações não autorizadas ou inicializem o runtime com regras malformadas.",
-          technologies: ["TypeScript", "Zod", "PolicyEngine (SHA-256)", "Node.js"],
-          myRole:
-            "Design dos schemas fail-fast, políticas default-deny e testes unitários/adversariais.",
-          outcome: "Núcleo validado e auditado antes de conectar modelos externos.",
-        },
-        {
-          id: "s-context",
-          code: "02",
-          title: "CONTEXTO & GUARD",
-          subtitle: "Implementado · Fase 1",
-          status: "implemented",
-          connectsTo: ["s-task-engine", "s-tools", "s-memory"],
-          whatHappens:
-            "Confinamento canônico do workspace (WorkspaceGuard), limpeza de variáveis de ambiente (EnvSanitizer), Redactor de segredos e análise de comandos (CommandAnalyzer).",
-          problemSolved:
-            "Bloqueia vazamento de credenciais, path traversal, symlinks escapando do diretório e comandos destrutivos.",
-          technologies: ["WorkspaceGuard", "EnvSanitizer", "Redactor", "CommandAnalyzer"],
-          myRole: "Especificação de segurança e bateria completa de testes adversariais.",
-          outcome: "Security Baseline concluída com cobertura automatizada em Vitest.",
-        },
-        {
-          id: "s-memory",
-          code: "03",
-          title: "MEMÓRIA & SQLITE",
-          subtitle: "Implementado (Auditoria) · Sessões Fase 3",
-          status: "implemented",
-          connectsTo: ["s-task-engine", "s-context", "s-orchestration"],
-          whatHappens:
-            "Trilha append-only em node:sqlite e logs estruturados Pino JSON com redação automática já entregues; persistência de sessões multi-turno planejada para a Fase 3.",
-          problemSolved:
-            "Garante rastreabilidade imutável de cada decisão, aprovação ou bloqueio sem exigir banco externo.",
-          technologies: ["node:sqlite", "Pino JSON", "TypeScript"],
-          myRole: "Modelagem do schema SQLite local e integração com Redactor.",
-          outcome:
-            "Auditoria persistente ativa nas Fases 1–2; memória de sessão no roadmap.",
-        },
-        {
-          id: "s-tools",
-          code: "04",
-          title: "FERRAMENTAS (21)",
-          subtitle: "Implementado · Fase 2",
-          status: "implemented",
-          connectsTo: ["s-task-engine", "s-context", "s-orchestration"],
-          whatHappens:
-            "7 ferramentas tipadas de arquivo e 13 de Git executadas sem shell (shell: false + GitPreflight anti-hooks), todas registradas com contratos rígidos.",
-          problemSolved:
-            "Elimina shell.exec arbitrário, forçando toda leitura ou mutação a passar por validação de contexto.",
-          technologies: [
-            "File Manager (7)",
-            "Git Manager (13)",
-            "GitPreflight",
-            "shell: false",
-          ],
-          myRole:
-            "Implementação integral das 21 ferramentas e defesas contra hooks maliciosos.",
-          outcome:
-            "Fases 0–2 concluídas com testes unitários, de integração e adversariais.",
-        },
-        {
-          id: "s-orchestration",
-          code: "05",
-          title: "ORQUESTRAÇÃO & LOCK",
-          subtitle: "Em desenvolvimento · Lock Fase 2 / Loop Fase 3",
-          status: "in-progress",
-          connectsTo: ["s-task-engine", "s-tools", "s-memory", "s-providers"],
-          whatHappens:
-            "WorkspaceLock (FIFO RWLock justo) já está implementado e testado na Fase 2; o AgentLoop ponta a ponta para encadear chamadas de ferramentas está em foco para a Fase 3.",
-          problemSolved:
-            "Evita race conditions em escritas concorrentes e coordena ciclos controlados de decisão → execução.",
-          technologies: ["WorkspaceLock (FIFO RWLock)", "AgentLoop (Fase 3)", "CLI"],
-          myRole:
-            "WorkspaceLock implementado; arquitetura do AgentLoop especificada nos docs.",
-          outcome:
-            "Concorrência resolvida na Fase 2; ciclo de agente em evolução para a Fase 3.",
-        },
-        {
-          id: "s-providers",
-          code: "06",
-          title: "PROVEDORES & BROKER",
-          subtitle: "Planejado · Fases 3–5",
-          status: "planned",
-          connectsTo: ["s-orchestration", "s-task-engine"],
-          whatHappens:
-            "Marcos planejados: Agent Gateway (IAgentProvider), ApprovalBroker interativo (Fase 4) e conectores Multi-Provider (Anthropic, OpenAI, Gemini, Ollama) + MCP (Fase 5).",
-          problemSolved:
-            "Permitirá trocar provedores de IA mantendo exatamente a mesma camada de segurança e auditoria.",
-          technologies: ["IAgentProvider", "ApprovalBroker", "Multi-Provider", "MCP"],
-          myRole: "Especificação documentada nos 8 arquivos técnicos do repositório.",
-          outcome: "Claramente separado no roadmap — não apresentado como já disponível.",
-        },
-      ]
-    : [
-        {
-          id: "s-task-engine",
-          code: "01",
-          title: "TASK ENGINE & CORE",
-          subtitle: "Implemented · Phases 1–2",
-          status: "implemented",
-          connectsTo: ["s-context", "s-orchestration", "s-tools", "s-memory"],
-          whatHappens:
-            "Loads Zod-validated JSON/JSONC configs, enforces default-deny rules (SHA-256 PolicyEngine), and dispatches typed executions deterministically.",
-          problemSolved:
-            "Prevents unauthorized agent actions or starting the runtime with malformed policies.",
-          technologies: ["TypeScript", "Zod", "PolicyEngine (SHA-256)", "Node.js"],
-          myRole:
-            "Designed fail-fast schemas, default-deny policies, and adversarial test suites.",
-          outcome: "Core runtime audited before attaching external LLM providers.",
-        },
-        {
-          id: "s-context",
-          code: "02",
-          title: "CONTEXT & GUARD",
-          subtitle: "Implemented · Phase 1",
-          status: "implemented",
-          connectsTo: ["s-task-engine", "s-tools", "s-memory"],
-          whatHappens:
-            "Canonical workspace confinement (WorkspaceGuard), isolated environment scrubbing (EnvSanitizer), secret Redactor, and CommandAnalyzer.",
-          problemSolved:
-            "Blocks credential leaks, path traversal, symlink escapes, and destructive invocations.",
-          technologies: ["WorkspaceGuard", "EnvSanitizer", "Redactor", "CommandAnalyzer"],
-          myRole:
-            "Authored security baseline specification and adversarial Vitest coverage.",
-          outcome: "Security Baseline delivered and verified prior to tool exposure.",
-        },
-        {
-          id: "s-memory",
-          code: "03",
-          title: "MEMORY & SQLITE",
-          subtitle: "Implemented (Audit) · Sessions Phase 3",
-          status: "implemented",
-          connectsTo: ["s-task-engine", "s-context", "s-orchestration"],
-          whatHappens:
-            "Append-only node:sqlite audit trail and redacted Pino JSON logs are delivered; multi-turn session memory is planned for Phase 3.",
-          problemSolved:
-            "Guarantees immutable traceability for every approval, execution, or denial with zero external DB.",
-          technologies: ["node:sqlite", "Pino JSON", "TypeScript"],
-          myRole: "Designed local SQLite persistence and automatic secret redaction.",
-          outcome:
-            "Audit persistence live in Phases 1–2; session state mapped for Phase 3.",
-        },
-        {
-          id: "s-tools",
-          code: "04",
-          title: "TYPED TOOLS (21)",
-          subtitle: "Implemented · Phase 2",
-          status: "implemented",
-          connectsTo: ["s-task-engine", "s-context", "s-orchestration"],
-          whatHappens:
-            "7 typed file tools and 13 typed Git tools executed without a shell (shell: false + GitPreflight hook defense) under strict schemas.",
-          problemSolved:
-            "Eliminates arbitrary shell.exec, forcing every read or mutation through validated contracts.",
-          technologies: [
-            "File Manager (7)",
-            "Git Manager (13)",
-            "GitPreflight",
-            "shell: false",
-          ],
-          myRole: "Built all 21 tools and GitPreflight hook defenses.",
-          outcome: "Phases 0–2 complete with unit, integration, and adversarial tests.",
-        },
-        {
-          id: "s-orchestration",
-          code: "05",
-          title: "ORCHESTRATION & LOCK",
-          subtitle: "In progress · Lock Phase 2 / Loop Phase 3",
-          status: "in-progress",
-          connectsTo: ["s-task-engine", "s-tools", "s-memory", "s-providers"],
-          whatHappens:
-            "Fair FIFO WorkspaceLock (RWLock) is implemented and tested in Phase 2; the end-to-end AgentLoop coordinating multi-step tool calls is next in Phase 3.",
-          problemSolved:
-            "Prevents concurrent write corruption and structures controlled plan → execute cycles.",
-          technologies: ["WorkspaceLock (FIFO RWLock)", "AgentLoop (Phase 3)", "CLI"],
-          myRole:
-            "Delivered WorkspaceLock; authored AgentLoop architecture specification.",
-          outcome: "Concurrency safety complete; agent loop currently in roadmap focus.",
-        },
-        {
-          id: "s-providers",
-          code: "06",
-          title: "PROVIDERS & BROKER",
-          subtitle: "Planned · Phases 3–5",
-          status: "planned",
-          connectsTo: ["s-orchestration", "s-task-engine"],
-          whatHappens:
-            "Planned roadmap milestones: Agent Gateway (IAgentProvider), rich interactive ApprovalBroker (Phase 4), and Multi-Provider (Anthropic, OpenAI, Gemini, Ollama) + MCP (Phase 5).",
-          problemSolved:
-            "Enables swapping AI providers while preserving identical security and audit boundaries.",
-          technologies: ["IAgentProvider", "ApprovalBroker", "Multi-Provider", "MCP"],
-          myRole: "Documented across 8 technical specification files in the repository.",
-          outcome: "Transparently separated from delivered Phases 0–2.",
-        },
-      ];
-}
-
 function useCubeStages(
   isPt: boolean,
   exploredCount: number,
@@ -643,41 +436,34 @@ export function ArchitectureExplorer({ project }: { project: Project }) {
 
   const flowStages = useFlowStages(isPt);
   const visconfStages = useVisconfStages(isPt);
-  const synapseStages = useSynapseStages(isPt);
   const cubeStages = useCubeStages(isPt, exploredFaces.length, openCount);
+  const [selectedId, setSelectedId] = useState<string>("");
+
+  if (project.id === "synapse") {
+    return <SynapseArchitectureView />;
+  }
 
   const stages =
     project.id === "flow"
       ? flowStages
       : project.id === "visconf"
         ? visconfStages
-        : project.id === "synapse"
-          ? synapseStages
-          : project.id === "the-cube"
-            ? cubeStages
-            : [];
+        : project.id === "the-cube"
+          ? cubeStages
+          : [];
 
-  const [selectedId, setSelectedId] = useState<string>("");
   const current = stages.find((s) => s.id === selectedId) ?? stages[0];
 
   if (!current) return null;
 
   const badgeIcon =
-    project.id === "synapse"
-      ? ShieldCheck
-      : project.id === "visconf"
-        ? Award
-        : project.id === "the-cube"
-          ? Cpu
-          : Layers;
+    project.id === "visconf" ? Award : project.id === "the-cube" ? Cpu : Layers;
   const BadgeIcon = badgeIcon;
 
   const provenanceLabel =
-    project.id === "synapse"
-      ? t("projects.labels.demoVerified")
-      : project.id === "the-cube"
-        ? t("projects.labels.demoLive")
-        : t("projects.labels.demoConceptual");
+    project.id === "the-cube"
+      ? t("projects.labels.demoLive")
+      : t("projects.labels.demoConceptual");
 
   return (
     <section
@@ -777,8 +563,8 @@ export function ArchitectureExplorer({ project }: { project: Project }) {
                 ? t("projects.labels.implemented")
                 : current.status === "in-progress"
                   ? isPt
-                    ? "Em desenvolvimento (Fase 2 → 3)"
-                    : "In development (Phase 2 → 3)"
+                    ? "Em desenvolvimento"
+                    : "In development"
                   : t("projects.labels.planned")}
             </span>
           )}

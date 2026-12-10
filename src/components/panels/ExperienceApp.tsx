@@ -90,12 +90,12 @@ const MILESTONES: readonly TimelineMilestone[] = [
   {
     id: "synapse",
     period: "2026 (Atual)",
-    titlePt: "SYNAPSE (Fases 0–2)",
-    titleEn: "SYNAPSE (Phases 0–2)",
+    titlePt: "SYNAPSE (Stage 6.4)",
+    titleEn: "SYNAPSE (Stage 6.4)",
     detailPt:
-      "Runtime seguro para agentes de IA em TypeScript/Node.js com Security Baseline, WorkspaceLock e 21 ferramentas tipadas entregues.",
+      "Autonomous AI Workspace em TypeScript/Node.js: 33 módulos acíclicos, 17 migrations SQLite, 21 tools + 17 MCP STDIO, Ed25519/HMAC e WorkOrderOrchestrator.",
     detailEn:
-      "Safe AI agent execution runtime in TypeScript/Node.js with Security Baseline, WorkspaceLock, and 21 typed tools delivered.",
+      "Autonomous AI Workspace in TypeScript/Node.js: 33 acyclic modules, 17 SQLite migrations, 21 tools + 17 MCP STDIO, Ed25519/HMAC, and WorkOrderOrchestrator.",
     projectId: "synapse",
   },
 ];

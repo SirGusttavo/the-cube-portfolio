@@ -1,15 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Award,
-  CheckCircle2,
-  Clock,
-  Cpu,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, Cpu } from "lucide-react";
 import { Eyebrow, buttonClass } from "@/components/interface/ui";
 import { useWindows } from "@/contexts/WindowManager";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -18,6 +10,7 @@ import { COMMAND_NAMES } from "@/lib/terminal/commands";
 import type { FlowModuleId, Project } from "@/types/content";
 
 import { FlowInteractiveDemo } from "./FlowInteractiveDemo";
+import { SynapseWorkflowSimulator } from "./SynapseWorkflowSimulator";
 
 const MODULE_NOTES: Partial<Record<FlowModuleId, TKey[]>> = {
   visconf: ["projects.flow.modules.visconf.note1", "projects.flow.modules.visconf.note2"],
@@ -36,7 +29,7 @@ export function ProjectDemo({ project }: { project: Project }) {
     case "visconf-bom":
       return <VisconfBomDemo />;
     case "synapse-arch":
-      return <SynapseArchDemo />;
+      return <SynapseWorkflowSimulator />;
     case "cube-system":
       return <CubeSystemDemo />;
     default:
@@ -308,142 +301,6 @@ function VisconfBomDemo() {
 
       <p className="font-mono text-[10px] break-words text-ink-muted">
         {t("projects.labels.demoConceptual")}
-      </p>
-    </section>
-  );
-}
-
-function SynapseArchDemo() {
-  const { t, locale } = useI18n();
-  const [stage, setStage] = useState<"implemented" | "planned">("implemented");
-  const isPt = locale === "pt-BR";
-
-  const implementedBlocks = isPt
-    ? [
-        { name: "Config & Zod", detail: "JSON/JSONC + .env isolado" },
-        {
-          name: "Security Baseline",
-          detail: "Redactor, EnvSanitizer, WorkspaceGuard, PolicyEngine (SHA-256)",
-        },
-        { name: "WorkspaceLock", detail: "FIFO RWLock por workspace canônico" },
-        {
-          name: "File Manager (7)",
-          detail: "list, read, create, edit, search, move, delete",
-        },
-        { name: "Git Manager (13)", detail: "shell: false + GitPreflight anti-hooks" },
-        { name: "Audit & SQLite", detail: "Pino JSON + node:sqlite append-only" },
-      ]
-    : [
-        { name: "Config & Zod", detail: "JSON/JSONC + isolated .env loader" },
-        {
-          name: "Security Baseline",
-          detail: "Redactor, EnvSanitizer, WorkspaceGuard, PolicyEngine (SHA-256)",
-        },
-        { name: "WorkspaceLock", detail: "Fair FIFO RWLock per canonical workspace" },
-        {
-          name: "File Manager (7)",
-          detail: "list, read, create, edit, search, move, delete",
-        },
-        { name: "Git Manager (13)", detail: "shell: false + GitPreflight hook defense" },
-        { name: "Audit & SQLite", detail: "Pino JSON + append-only node:sqlite trail" },
-      ];
-
-  const plannedBlocks = isPt
-    ? [
-        { name: "Fase 3 · Agent Gateway", detail: "IAgentProvider + sessões no SQLite" },
-        {
-          name: "Fase 3 · AgentLoop",
-          detail: "Tool calling ponta a ponta + CLI interativa",
-        },
-        {
-          name: "Fase 4 · ApprovalBroker",
-          detail: "Aprovações condicionais ricas + política por workspace",
-        },
-        {
-          name: "Fase 5 · Multi-Provider",
-          detail: "Anthropic / OpenAI / Gemini / Ollama + MCP",
-        },
-      ]
-    : [
-        { name: "Phase 3 · Agent Gateway", detail: "IAgentProvider + SQLite sessions" },
-        {
-          name: "Phase 3 · AgentLoop",
-          detail: "End-to-end tool calling + interactive CLI",
-        },
-        {
-          name: "Phase 4 · ApprovalBroker",
-          detail: "Rich conditional approvals + per-workspace policies",
-        },
-        {
-          name: "Phase 5 · Multi-Provider",
-          detail: "Anthropic / OpenAI / Gemini / Ollama + MCP",
-        },
-      ];
-
-  const items = stage === "implemented" ? implementedBlocks : plannedBlocks;
-
-  return (
-    <section
-      aria-label={t("projects.labels.demo")}
-      className="min-w-0 space-y-3 rounded-xl border border-line/60 bg-white/[0.02] p-3 sm:p-4"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <ShieldCheck aria-hidden className="size-4 shrink-0 text-accent" />
-          <Eyebrow>SYNAPSE ARCHITECTURE</Eyebrow>
-        </div>
-        <div className="flex max-w-full flex-wrap rounded-lg border border-line/60 bg-black/40 p-0.5 text-[11px]">
-          <button
-            type="button"
-            aria-pressed={stage === "implemented"}
-            onClick={() => setStage("implemented")}
-            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 transition-colors ${
-              stage === "implemented"
-                ? "bg-accent/20 text-ink"
-                : "text-ink-muted hover:text-ink"
-            }`}
-          >
-            <CheckCircle2 aria-hidden className="size-3 shrink-0 text-success" />
-            {t("projects.labels.implemented")}
-          </button>
-          <button
-            type="button"
-            aria-pressed={stage === "planned"}
-            onClick={() => setStage("planned")}
-            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 transition-colors ${
-              stage === "planned"
-                ? "bg-accent/20 text-ink"
-                : "text-ink-muted hover:text-ink"
-            }`}
-          >
-            <Clock aria-hidden className="size-3 shrink-0 text-accent" />
-            {t("projects.labels.planned")}
-          </button>
-        </div>
-      </div>
-
-      <div className="grid min-w-0 gap-2 sm:grid-cols-2">
-        {items.map((item) => (
-          <div
-            key={item.name}
-            className={`min-w-0 rounded-lg border p-2.5 ${
-              stage === "implemented"
-                ? "border-success/30 bg-success/[0.04]"
-                : "border-dashed border-line/70 bg-black/30"
-            }`}
-          >
-            <p className="font-mono text-[11px] font-medium break-words text-ink">
-              {item.name}
-            </p>
-            <p className="mt-0.5 text-[11px] break-words text-ink-secondary">
-              {item.detail}
-            </p>
-          </div>
-        ))}
-      </div>
-
-      <p className="font-mono text-[10px] break-words text-ink-muted">
-        {t("projects.labels.demoVerified")}
       </p>
     </section>
   );

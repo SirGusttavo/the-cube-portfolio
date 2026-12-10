@@ -137,11 +137,11 @@
     "close": "Collapse highlight",
     "currently": {
       "eyebrow": "CURRENTLY",
-      "badge": "PHASE 2",
+      "badge": "STAGE 6.4",
       "title": "SYNAPSE & Data Science",
-      "teaser": "Safe AI agent runtime + degree (Jun 2028).",
+      "teaser": "Autonomous AI Workspace + Data Science degree (Jun 2028).",
       "body": "Active TypeScript/Node.js engineering alongside my Data Science degree at Universidade Cruzeiro do Sul.",
-      "p1": "SYNAPSE: Phases 0–2 complete (21 typed tools + Security Baseline)",
+      "p1": "SYNAPSE: 33 acyclic modules, 17 SQLite migrations, WorkOrderOrchestrator & STDIO MCP",
       "p2": "Degree: Data Science · expected graduation June 2028",
       "cta": "Open SYNAPSE case study"
     },
@@ -269,7 +269,7 @@
     "statuses": {
       "production": "Industrial use",
       "awarded": "Awarded · 5th Summit PRO+",
-      "active": "Active · Phase 2 complete",
+      "active": "Active · Stage 6.4",
       "live": "Live · Portfolio",
       "learning": "Foundations"
     },
@@ -294,8 +294,8 @@
       "beforeAfter": "Proportional comparison (manual vs. automated)",
       "openVisconfCase": "Open full VISCONF case study",
       "repo": "Repository",
-      "implemented": "Implemented (Phases 0–2)",
-      "planned": "Planned (Phases 3–5)"
+      "implemented": "Implemented & verified",
+      "planned": "Planned on roadmap"
     },
     "subtabs": {
       "label": "Project views",
@@ -436,13 +436,13 @@
       "demoStep3": "Output: Net material requirements ready in ~2 min (-95%)"
     },
     "synapse": {
-      "tagline": "Universal AI Agent Execution & Orchestration Platform",
-      "summary": "Active project building a safe, policy-controlled, and auditable execution runtime for AI agents — \"AI thinks, plans, and decides. SYNAPSE controls, executes, records, and returns results.\"",
-      "problem": "Giving AI agents unrestricted shell, file, and Git access without strict permission policies, workspace confinement, and audit logging exposes secrets, destructive commands, and concurrent file mutations.",
-      "solution": "Modular TypeScript & Node.js runtime engineered with security from commit one (default-deny), fair FIFO workspace locking (WorkspaceLock), typed tools without shell.exec, and an append-only SQLite audit trail.",
-      "features": "Zod-validated JSON/JSONC config · Local node:sqlite persistence · Security Baseline (Redactor, EnvSanitizer, WorkspaceGuard, CommandAnalyzer, PolicyEngine with SHA-256) · WorkspaceLock FIFO RWLock · 7 typed file tools · 13 typed Git tools with GitPreflight · Decoupled CLI.",
-      "participation": "Architecture design, authoring 8 technical specification documents (vision, requirements, architecture, security, roadmap), incremental implementation of Phases 0–2, and unit, integration, and adversarial security test suites.",
-      "results": "Phases 0 (Discovery), 1 (Core & Security Audit), and 2 (WorkspaceLock, File Manager & Git Manager — 21 registered tools) completed with automated Vitest suites and adversarial security tests. Next planned milestone: Phase 3 (Agent Gateway & AgentLoop)."
+      "tagline": "Autonomous AI Workspace — Governed, Multi-Agent & Auditable Execution",
+      "summary": "Active modular infrastructure connecting AI models, agents, tools, and knowledge inside one unified, governed environment — \"AI plans and decides. SYNAPSE governs, executes, verifies, and records.\"",
+      "problem": "Conventional chatbots only output text, whereas granting agents unrestricted terminal, file, and Git access without default-deny policies, human approvals, and audit trails exposes credentials, destructive actions, and silent failures.",
+      "solution": "Local-first TypeScript & Node.js (>=22.13) runtime organized into 8 layers (33 acyclic modules) with default-deny PolicyEngine, HUMAN-only ApprovalCenter, WorkOrderOrchestrator, STDIO MCP, loopback LocalApiServer (127.0.0.1), and SQLite WAL + FTS5.",
+      "features": "33 acyclic modules (0 cycles) · 17 SQLite WAL/FTS5 migrations · Multi-Provider (Gemini, Ollama, Mock) with routing & budget guard · WorkOrderOrchestrator (13-step lifecycle) · Ed25519-signed Handoff Ledger · 21 internal tools + 17 STDIO MCP tools · LocalApiServer (127.0.0.1, 79+ routes, SSE) · Workspace UI (17 views).",
+      "participation": "Architectural design, authoring 18 ADRs and continuity docs, incremental delivery from Stage 0 through Stage 6.4 on branch handoff/synapse-stage6.4-20261209, and 58 Vitest suites (192 passing tests) with Ubuntu + Windows CI.",
+      "results": "Stage 6.4 complete on the handoff branch with 33 acyclic modules, 17 migrations, 192 passing tests, and zero dependency cycles. Optional host binaries (Ollama, FFmpeg, Whisper) degrade gracefully; main branch merge and Remote HTTP MCP are planned next milestones."
     },
     "theCube": {
       "tagline": "Interactive 3D Portfolio & Web Desktop Environment",

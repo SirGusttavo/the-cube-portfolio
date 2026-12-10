@@ -20,6 +20,7 @@ import type { Project, ProjectId, ProjectViewTab } from "@/types/content";
 import { ArchitectureExplorer } from "./ArchitectureExplorer";
 import { GithubPanel } from "./GithubPanel";
 import { ProjectDemo } from "./ProjectDemos";
+import { SynapseOverview } from "./SynapseOverview";
 
 const TABS = [
   ...featuredProjects.map((p) => p.id),
@@ -305,6 +306,9 @@ function ProjectOverviewTab({
   onChangeSubtab: (tab: ProjectViewTab) => void;
 }) {
   const { t } = useI18n();
+  if (project.id === "synapse") {
+    return <SynapseOverview project={project} onChangeSubtab={onChangeSubtab} />;
+  }
   return (
     <div className="min-w-0 space-y-4 sm:space-y-5">
       <div className="min-w-0 space-y-2">
@@ -464,7 +468,11 @@ function ProjectDemoTab({
           >
             {badgeLabel}
           </span>
-          <p className="min-w-0 text-xs break-all text-ink-secondary">
+          <p
+            className={`min-w-0 text-xs text-ink-secondary ${
+              project.demoUrl ? "break-all" : "break-words"
+            }`}
+          >
             {project.demoUrl ? project.demoUrl : t("projects.explorer.noHostedDemo")}
           </p>
         </div>

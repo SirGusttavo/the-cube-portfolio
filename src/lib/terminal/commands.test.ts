@@ -108,7 +108,8 @@ describe("runCommand", () => {
     expect(syn.error).toBeFalsy();
     expect(syn.action).toBeUndefined();
     expect(syn.lines.join("\n")).toContain("SYNAPSE");
-    expect(syn.lines.join("\n")).toContain("WorkspaceLock");
+    expect(syn.lines.join("\n")).toContain("PolicyEngine");
+    expect(syn.lines.join("\n")).toContain("WorkOrderOrchestrator");
     expect(runCommand("project inexistente", en).error).toBe(true);
   });
 

@@ -137,11 +137,11 @@
     "close": "Recolher destaque",
     "currently": {
       "eyebrow": "CURRENTLY",
-      "badge": "FASE 2",
+      "badge": "STAGE 6.4",
       "title": "SYNAPSE & Ciência de Dados",
-      "teaser": "Runtime seguro para agentes de IA + graduação (Jun/2028).",
+      "teaser": "Autonomous AI Workspace + Ciência de Dados (Jun/2028).",
       "body": "Desenvolvimento ativo em TypeScript/Node.js aliado à formação em Ciência de Dados na Universidade Cruzeiro do Sul.",
-      "p1": "SYNAPSE: Fases 0–2 concluídas (21 ferramentas tipadas + Security Baseline)",
+      "p1": "SYNAPSE: 33 módulos acíclicos, 17 migrations SQLite, WorkOrderOrchestrator e MCP STDIO",
       "p2": "Graduação: Ciência de Dados · conclusão prevista em Junho/2028",
       "cta": "Abrir estudo de caso SYNAPSE"
     },
@@ -269,7 +269,7 @@
     "statuses": {
       "production": "Uso industrial",
       "awarded": "Premiado · 5º Summit PRO+",
-      "active": "Ativo · Fase 2 concluída",
+      "active": "Ativo · Stage 6.4",
       "live": "Online · Portfólio",
       "learning": "Base de estudos"
     },
@@ -294,8 +294,8 @@
       "beforeAfter": "Comparação proporcional (manual vs. automatizado)",
       "openVisconfCase": "Abrir estudo de caso completo do VISCONF",
       "repo": "Repositório",
-      "implemented": "Implementado (Fases 0–2)",
-      "planned": "Planejado (Fases 3–5)"
+      "implemented": "Implementado e verificado",
+      "planned": "Planejado no roadmap"
     },
     "subtabs": {
       "label": "Visões do projeto",
@@ -436,13 +436,13 @@
       "demoStep3": "Saída: Necessidade líquida de insumos em ~2 min (-95%)"
     },
     "synapse": {
-      "tagline": "Universal AI Agent Execution & Orchestration Platform",
-      "summary": "Plataforma em desenvolvimento ativo voltada à execução segura, controlada e auditável de ferramentas locais por agentes de IA — \"A IA pensa, planeja e decide. O SYNAPSE controla, executa, registra e devolve resultados.\"",
-      "problem": "Dar a agentes de IA acesso direto ao terminal, arquivos e Git sem camadas rígidas de permissão, contenção de workspace e auditoria expõe credenciais, comandos destrutivos e mutações concorrentes.",
-      "solution": "Runtime modular em TypeScript e Node.js com segurança desde o primeiro commit (default-deny), trava justa por workspace (WorkspaceLock), ferramentas tipadas sem shell.exec e trilha de auditoria append-only em SQLite.",
-      "features": "Configuração JSON/JSONC com Zod · Persistência local em node:sqlite · Security Baseline (Redactor, EnvSanitizer, WorkspaceGuard, CommandAnalyzer, PolicyEngine com SHA-256) · WorkspaceLock FIFO RWLock · 7 ferramentas tipadas de arquivo · 13 ferramentas tipadas de Git com GitPreflight · CLI desacoplada.",
-      "participation": "Concepção da arquitetura, especificação dos 8 documentos técnicos (visão, requisitos, arquitetura, segurança e roadmap), implementação incremental das Fases 0 a 2 e suíte de testes unitários, de integração e adversariais.",
-      "results": "Fases 0 (Discovery), 1 (Core & Auditoria de Segurança) e 2 (WorkspaceLock, File Manager e Git Manager — 21 ferramentas) concluídas com testes automatizados em Vitest e auditoria adversarial. Próximo marco planejado: Fase 3 (Agent Gateway e AgentLoop)."
+      "tagline": "Autonomous AI Workspace — Execução Governada, Multi-Agente e Auditável",
+      "summary": "Infraestrutura modular em desenvolvimento ativo projetada para conectar modelos de IA, agentes, ferramentas e conhecimento em um ambiente unificado e governado — \"A IA planeja e decide. O SYNAPSE governa, executa, verifica e registra.\"",
+      "problem": "Chatbots convencionais apenas respondem em texto, enquanto dar acesso direto ao terminal, arquivos e Git a agentes sem políticas default-deny, aprovações humanas e auditoria expõe credenciais, ações destrutivas e falhas silenciosas.",
+      "solution": "Runtime local-first em TypeScript e Node.js (>=22.13) organizado em 8 camadas (33 módulos acíclicos), com PolicyEngine default-deny, ApprovalCenter exclusivo para HUMAN, WorkOrderOrchestrator, MCP STDIO, LocalApiServer em 127.0.0.1 e SQLite WAL + FTS5.",
+      "features": "33 módulos acíclicos (0 ciclos) · 17 migrations SQLite WAL/FTS5 · Multi-Provider (Gemini, Ollama, Mock) com roteamento e controle de custo · WorkOrderOrchestrator (13 etapas) · Handoff Ledger assinado em Ed25519 · 21 ferramentas internas + 17 ferramentas MCP STDIO · LocalApiServer (127.0.0.1, 79+ rotas, SSE) · Workspace UI (17 telas).",
+      "participation": "Idealização arquitetural, escrita de 18 ADRs e documentos de continuidade, implementação incremental dos Stages 0 a 6.4 na branch handoff/synapse-stage6.4-20261209 e bateria de 58 suítes em Vitest (192 testes passando) com CI em Ubuntu e Windows.",
+      "results": "Stage 6.4 concluído na branch de handoff com 33 módulos acíclicos, 17 migrations, 192 testes passando e auditoria de dependências limpa. Infraestrutura de binários opcionais (Ollama, FFmpeg, Whisper) com degradação graciosa; merge na main e MCP remoto HTTP planejados como próximos marcos."
     },
     "theCube": {
       "tagline": "Portfólio Interativo 3D & Ambiente Desktop Web",

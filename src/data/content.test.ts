@@ -9,6 +9,16 @@ import {
   projects,
 } from "@/data/projects";
 import { buildResumeContent } from "@/data/resume";
+import {
+  SIMULATOR_AGENTS,
+  SYNAPSE_ARCHITECTURE_LAYERS,
+  SYNAPSE_CAPABILITIES,
+  SYNAPSE_ENGINEERING_PRINCIPLES,
+  SYNAPSE_EVOLUTION,
+  SYNAPSE_METRICS,
+  SYNAPSE_PARADIGMS,
+  SYNAPSE_SIMULATOR_SCENARIOS,
+} from "@/data/synapseShowcase";
 import { technologies } from "@/data/technologies";
 import { LOCALES, translate, type TKey } from "@/i18n";
 import { INTRO_DURATION_MS, introStore } from "@/lib/cube/introStore";
@@ -152,5 +162,51 @@ describe("integridade dos dados do portfólio", () => {
     expect(translate("en", "meta.title")).not.toContain("THE CUBE");
     expect(translate("pt-BR", "terminal.welcome")).toContain("The Cube");
     expect(translate("en", "terminal.welcome")).toContain("The Cube");
+  });
+
+  it("mantém a arquitetura de 8 camadas, evolução real e simulador de 9 etapas do SYNAPSE íntegros em PT-BR e EN", () => {
+    expect(SYNAPSE_METRICS.length).toBeGreaterThanOrEqual(4);
+    expect(SYNAPSE_PARADIGMS.map((p) => p.id)).toEqual([
+      "chatbot",
+      "aggregator",
+      "synapse",
+    ]);
+    expect(SYNAPSE_ARCHITECTURE_LAYERS).toHaveLength(8);
+    expect(SYNAPSE_CAPABILITIES).toHaveLength(6);
+    expect(SYNAPSE_ENGINEERING_PRINCIPLES.length).toBeGreaterThanOrEqual(4);
+    expect(SYNAPSE_EVOLUTION.some((s) => s.status === "planned")).toBe(true);
+    expect(SYNAPSE_EVOLUTION.some((s) => s.status === "implemented")).toBe(true);
+
+    const layerIds = new Set(SYNAPSE_ARCHITECTURE_LAYERS.map((l) => l.id));
+    for (const layer of SYNAPSE_ARCHITECTURE_LAYERS) {
+      expect(layer.responsibility.pt.trim().length).toBeGreaterThan(0);
+      expect(layer.responsibility.en.trim().length).toBeGreaterThan(0);
+      expect(layer.components.length).toBeGreaterThan(0);
+      expect(layer.examples.pt.length).toBeGreaterThan(0);
+      expect(layer.examples.en.length).toBeGreaterThan(0);
+      for (const target of layer.connectsTo) {
+        expect(layerIds.has(target), `invalid connection ${layer.id} -> ${target}`).toBe(
+          true,
+        );
+      }
+    }
+
+    const agentIds = new Set(SIMULATOR_AGENTS.map((a) => a.id));
+    expect(SYNAPSE_SIMULATOR_SCENARIOS.length).toBeGreaterThanOrEqual(2);
+    for (const scenario of SYNAPSE_SIMULATOR_SCENARIOS) {
+      expect(scenario.steps).toHaveLength(9);
+      const approvalSteps = scenario.steps.filter((s) => s.requiresHumanApproval);
+      expect(approvalSteps).toHaveLength(1);
+      expect(approvalSteps[0].index).toBe(8);
+      for (const step of scenario.steps) {
+        expect(agentIds.has(step.agentId)).toBe(true);
+        expect(layerIds.has(step.layerId)).toBe(true);
+        expect(step.summary.pt.trim().length).toBeGreaterThan(0);
+        expect(step.summary.en.trim().length).toBeGreaterThan(0);
+      }
+    }
+
+    expect(translate("pt-BR", "projects.statuses.active")).toContain("Stage 6.4");
+    expect(translate("en", "projects.statuses.active")).toContain("Stage 6.4");
   });
 });

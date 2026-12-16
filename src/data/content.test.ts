@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { discoveryCards } from "@/data/discovery";
 import { courses, education, experience, spokenLanguages } from "@/data/experience";
-import { profile } from "@/data/profile";
+import { CONTACT_EMAIL_SUBJECT, CONTACT_MAILTO_HREF, profile } from "@/data/profile";
 import {
   complementaryProjects,
   featuredProjects,
@@ -30,6 +30,11 @@ describe("integridade dos dados do portfólio", () => {
     expect(profile.email).toBe("gmorais.net@outlook.com");
     expect(profile.phone).toBe("(11) 93024-5441");
     expect(profile.location).toBe("Mogi das Cruzes, SP");
+    expect(CONTACT_EMAIL_SUBJECT).toBe("Oportunidade Profissional");
+    expect(CONTACT_MAILTO_HREF).toBe(
+      "mailto:gmorais.net@outlook.com?subject=Oportunidade%20Profissional",
+    );
+    expect(CONTACT_MAILTO_HREF).not.toContain("body=");
   });
 
   it("destaca FLOW, VISCONF, SYNAPSE e THE CUBE sem forks nem sufixo Engine", () => {
@@ -87,19 +92,38 @@ describe("integridade dos dados do portfólio", () => {
     }
   });
 
-  it("reconcilia experiência, formação (Junho/2028), cursos, idiomas e currículo de fonte única", () => {
+  it("reconcilia experiência, formação (Junho/2028), 6 cursos, idiomas e currículo de TI de fonte única", () => {
     expect(experience[0].organization).toBe("Suzano S.A.");
     expect(education.map((e) => e.id)).toEqual(["etec", "cruzeiro"]);
     expect(translate("pt-BR", "experience.cruzeiroNote")).toContain("Junho/2028");
     expect(translate("en", "experience.cruzeiroNote")).toContain("June 2028");
-    expect(courses).toHaveLength(5);
+    expect(courses).toHaveLength(6);
+    expect(courses.some((c) => c.id === "febrace-ic" && c.year === 2024)).toBe(true);
     expect(spokenLanguages).toHaveLength(2);
 
     const resume = buildResumeContent(experience, courses);
-    expect(resume["pt-BR"].education[1].detail).toContain("Junho/2028");
-    expect(resume.en.education[1].detail).toContain("June 2028");
+    expect(resume["pt-BR"].experience.header).toContain(
+      "Jovem Aprendiz de Controle de Processos",
+    );
+    expect(resume.en.experience.header).toContain("Process Control Apprentice");
+    expect(resume["pt-BR"].projects.map((p) => p.title.split(" — ")[0])).toEqual([
+      "SYNAPSE",
+      "VISCONF",
+      "The Cube",
+      "Lot Miner",
+    ]);
+    expect(resume.en.projects.map((p) => p.title.split(" — ")[0])).toEqual([
+      "SYNAPSE",
+      "VISCONF",
+      "The Cube",
+      "Lot Miner",
+    ]);
+    expect(resume["pt-BR"].education[1].detail).toContain("Jun/2028");
+    expect(resume.en.education[1].detail).toContain("Jun 2028");
     expect(resume["pt-BR"].courses).toHaveLength(courses.length);
     expect(resume.en.courses).toHaveLength(courses.length);
+    expect(resume["pt-BR"].footer).toContain("12/2026");
+    expect(resume.en.footer).toContain("12/2026");
 
     expect(
       technologies.some((t) => t.id === "typescript" && t.context === "project"),
@@ -110,6 +134,10 @@ describe("integridade dos dados do portfólio", () => {
     expect(technologies.some((t) => t.id === "vba" && t.levelNote === "basic")).toBe(
       true,
     );
+    expect(technologies.some((t) => t.id === "sql" && t.levelNote === "basic")).toBe(
+      true,
+    );
+    expect(technologies.some((t) => t.id === "power-query")).toBe(true);
   });
 
   it("mapeia repositórios reais do GitHub e demo verificada apenas onde existe", () => {

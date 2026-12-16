@@ -17,7 +17,7 @@ import { Chip, Eyebrow, ExternalLink, buttonClass } from "@/components/interface
 import { RESUME_FILES } from "@/components/panels/ExperienceApp";
 import { useWindows } from "@/contexts/WindowManager";
 import { courses, education, experience, spokenLanguages } from "@/data/experience";
-import { profile } from "@/data/profile";
+import { CONTACT_MAILTO_HREF, profile } from "@/data/profile";
 import { featuredProjects } from "@/data/projects";
 import { technologies } from "@/data/technologies";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -311,6 +311,15 @@ export function RecruiterModal({ onClose }: { onClose: () => void }) {
               >
                 LinkedIn
               </ExternalLink>
+              <a
+                href={CONTACT_MAILTO_HREF}
+                title={t("contact.emailTooltip")}
+                aria-label={t("contact.emailTooltip")}
+                className={buttonClass}
+              >
+                <Mail aria-hidden className="size-3.5 shrink-0 text-accent" />
+                <span>{t("contact.sendEmail")}</span>
+              </a>
               <ExternalLink
                 href={profile.github}
                 newTabLabel={t("common.newTab")}

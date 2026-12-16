@@ -5,7 +5,7 @@ import { Check, Copy, Mail, MapPin, Phone } from "lucide-react";
 import { siGithub } from "simple-icons";
 import { BrandIcon } from "@/components/interface/BrandIcon";
 import { ExternalLink, buttonClass } from "@/components/interface/ui";
-import { profile } from "@/data/profile";
+import { CONTACT_MAILTO_HREF, profile } from "@/data/profile";
 import { useI18n } from "@/i18n/I18nProvider";
 import { sound } from "@/lib/sound";
 
@@ -32,7 +32,12 @@ export function ContactApp() {
       <p className="text-sm break-words text-ink-secondary">{t("contact.intro")}</p>
       <ul className="space-y-2">
         <li className="flex min-w-0 items-stretch gap-2">
-          <a href={`mailto:${profile.email}`} className={`${row} min-w-0 flex-1`}>
+          <a
+            href={CONTACT_MAILTO_HREF}
+            title={t("contact.emailTooltip")}
+            aria-label={t("contact.emailTooltip")}
+            className={`${row} min-w-0 flex-1`}
+          >
             <Mail aria-hidden className="size-5 shrink-0 text-accent" />
             <span className="min-w-0">
               <span className="block text-[11px] text-ink-muted">

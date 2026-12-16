@@ -4,7 +4,7 @@
     "description": "Back-end Development, Process Automation, and Systems Integration. Interactive 3D portfolio of Gustavo Morais."
   },
   "header": {
-    "role": "Back-end · Automation · Systems Integration",
+    "role": "Back-end · Automation & AI · Systems Integration",
     "shortRole": "Developer",
     "explored": "{count}/6 areas",
     "resumeCta": "CV",
@@ -230,14 +230,14 @@
   "experience": {
     "title": "Experience",
     "current": {
-      "role": "Process Engineering Apprentice",
+      "role": "Process Control Apprentice",
       "area": "Production Control · Industrial Process Automation",
       "period": "June 2025 – September 2026",
-      "b1": "Built Python solutions to automate Production Control operational routines, reducing manual workload and streamlining workflows.",
-      "b2": "Created integration tools connecting SAP, internal web systems, Excel workbooks, and operational data sources.",
-      "b3": "Implemented automated extraction, consolidation, cleaning, and validation pipelines supporting production tracking.",
-      "b4": "Developed desktop interfaces for configuring and running automations, making tools accessible to the operations team.",
-      "b5": "Identified process improvement opportunities and turned repetitive tasks into reliable automated workflows."
+      "b1": "Developed Python solutions to automate Production Control routines, reducing manual tasks and execution time.",
+      "b2": "Implemented integrations connecting SAP, web systems, Excel workbooks, and internal data sources.",
+      "b3": "Automated data extraction, consolidation, transformation, and validation for production tracking and traceability.",
+      "b4": "Built desktop interfaces to parameterize and run automations, making the tools easier for the team to use.",
+      "b5": "Identified process improvement opportunities and turned repetitive workflows into automated tools."
     },
     "mainTech": "Core technologies",
     "ctaFlow": "Open FLOW case study",
@@ -246,8 +246,8 @@
     "etec": "Industrial Automation Technician (Vocational Diploma)",
     "etecNote": "2022 – 2024",
     "cruzeiro": "Technologist Degree in Data Science",
-    "cruzeiroNote": "2026 – present · Expected graduation: June 2028",
-    "courses": "Extracurricular courses",
+    "cruzeiroNote": "Jul 2026 – present · Expected graduation: June 2028",
+    "courses": "Courses & Certifications",
     "languages": "Languages",
     "english": "English: Intermediate",
     "spanish": "Spanish: Intermediate",
@@ -491,6 +491,8 @@
     "title": "Contact",
     "intro": "Open to new opportunities (on-site or remote). Email or LinkedIn is the fastest way to reach me.",
     "email": "Email",
+    "sendEmail": "Send email",
+    "emailTooltip": "Send email to gmorais.net@outlook.com",
     "phone": "Phone",
     "location": "Location",
     "linkedin": "LinkedIn",

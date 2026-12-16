@@ -9,3 +9,8 @@ export const profile: Profile = {
   ...data,
   tagline: "EXPLORE. DISCOVER. BUILD.",
 };
+
+export const CONTACT_EMAIL_SUBJECT = "Oportunidade Profissional";
+
+/** Link mailto padronizado com destinatário e assunto predefinidos (sem corpo artificial). */
+export const CONTACT_MAILTO_HREF = `mailto:${profile.email}?subject=${encodeURIComponent(CONTACT_EMAIL_SUBJECT)}`;

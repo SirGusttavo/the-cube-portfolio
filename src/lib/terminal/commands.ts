@@ -1,4 +1,10 @@
-import { courses, education, experience, spokenLanguages } from "@/data/experience";
+import {
+  courses,
+  education,
+  experience,
+  formatCourseResumeLine,
+  spokenLanguages,
+} from "@/data/experience";
 import { profile } from "@/data/profile";
 import { PROJECT_IDS, findProject, projects } from "@/data/projects";
 import { techCategoryOrder, technologies } from "@/data/technologies";
@@ -226,7 +232,7 @@ function searchPortfolio(term: string, t: Translate, locale: Locale): string[] {
   }
 
   for (const c of courses) {
-    const label = `${locale === "pt-BR" ? c.name : c.nameEn} – ${c.provider} (${c.hours}h)`;
+    const label = formatCourseResumeLine(c, locale);
     if (norm(label).includes(needle)) hits.push(`[course] ${label}`);
   }
 
@@ -591,10 +597,7 @@ export function runCommand(input: string, ctx: CommandContext): CommandResult {
           }),
           "",
           `▸ ${t("experience.courses")}:`,
-          ...courses.map(
-            (c) =>
-              `  • ${ctx.locale === "pt-BR" ? c.name : c.nameEn} – ${c.provider} (${c.hours}h)`,
-          ),
+          ...courses.map((c) => `  • ${formatCourseResumeLine(c, ctx.locale)}`),
         ],
         suggestions: ["timeline", "skills", "resume"],
       };
@@ -606,19 +609,19 @@ export function runCommand(input: string, ctx: CommandContext): CommandResult {
           ? [
               "▸ Linha do tempo",
               "  2022 – 2024       | ETEC Presidente Vargas — Técnico em Automação Industrial",
-              "  Jun/2025          | Suzano S.A. — Início como Aprendiz de Engenharia de Processos",
+              "  Jun/2025          | Suzano S.A. — Início como Jovem Aprendiz de Controle de Processos",
               "  2025 – Set/2026   | FLOW — 6 automações Python integrando SAP, SSRS, Selenium e Excel",
               "  2025 – 2026       | VISCONF (com João) — 5º lugar no Summit PRO+ Suzano Mogi (-95%)",
-              "  2026 – Jun/2028   | Universidade Cruzeiro do Sul — Tecnologia em Ciência de Dados",
+              "  Jul/2026 – Jun/28 | Universidade Cruzeiro do Sul — Tecnologia em Ciência de Dados",
               "  2026 (Atual)      | The Cube (Portfólio 3D) & SYNAPSE (Stage 6.4: Autonomous AI Workspace)",
             ]
           : [
               "▸ Timeline",
               "  2022 – 2024       | ETEC Presidente Vargas — Industrial Automation Technician",
-              "  Jun 2025          | Suzano S.A. — Joined as Process Engineering Apprentice",
+              "  Jun 2025          | Suzano S.A. — Joined as Process Control Apprentice",
               "  2025 – Sep 2026   | FLOW — 6 Python automations integrating SAP, SSRS, Selenium & Excel",
               "  2025 – 2026       | VISCONF (with João) — 5th place at Suzano Summit PRO+ Mogi (-95%)",
-              "  2026 – Jun 2028   | Universidade Cruzeiro do Sul — Technologist Degree in Data Science",
+              "  Jul 2026 – Jun 28 | Universidade Cruzeiro do Sul — Technologist Degree in Data Science",
               "  2026 (Active)     | The Cube (3D Portfolio) & SYNAPSE (Stage 6.4: Autonomous AI Workspace)",
             ],
         suggestions: ["achievements", "project synapse", "resume"],

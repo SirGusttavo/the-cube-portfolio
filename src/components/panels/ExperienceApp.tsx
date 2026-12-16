@@ -4,7 +4,13 @@ import { useState } from "react";
 import { ArrowUpRight, FileDown } from "lucide-react";
 import { Chip, Eyebrow, buttonClass } from "@/components/interface/ui";
 import { useWindows } from "@/contexts/WindowManager";
-import { courses, education, experience, spokenLanguages } from "@/data/experience";
+import {
+  courses,
+  education,
+  experience,
+  formatCourseMeta,
+  spokenLanguages,
+} from "@/data/experience";
 import { useI18n } from "@/i18n/I18nProvider";
 import type { ProjectId } from "@/types/content";
 
@@ -40,9 +46,9 @@ const MILESTONES: readonly TimelineMilestone[] = [
     titlePt: "Início na Suzano S.A.",
     titleEn: "Joined Suzano S.A.",
     detailPt:
-      "Aprendiz de Engenharia de Processos (Controle de Produção · Jun/2025 – Set/2026), conectando engenharia operacional e software.",
+      "Jovem Aprendiz de Controle de Processos (Área de Controle de Produção · Jun/2025 – Set/2026), conectando engenharia operacional e software.",
     detailEn:
-      "Process Engineering Apprentice (Production Control · Jun 2025 – Sep 2026), bridging operational workflows and software.",
+      "Process Control Apprentice (Production Control · Jun 2025 – Sep 2026), bridging operational workflows and software.",
   },
   {
     id: "flow",
@@ -68,13 +74,13 @@ const MILESTONES: readonly TimelineMilestone[] = [
   },
   {
     id: "data-science",
-    period: "2026 – Jun/2028",
+    period: "Jul/2026 – Jun/2028",
     titlePt: "Ciência de Dados",
     titleEn: "Data Science Degree",
     detailPt:
-      "Início da graduação em Tecnologia em Ciência de Dados na Universidade Cruzeiro do Sul (conclusão prevista: Junho/2028).",
+      "Início da graduação em Tecnologia em Ciência de Dados na Universidade Cruzeiro do Sul (Jul/2026 – atual · conclusão prevista: Junho/2028).",
     detailEn:
-      "Started Technologist Degree in Data Science at Universidade Cruzeiro do Sul (expected graduation: June 2028).",
+      "Started Technologist Degree in Data Science at Universidade Cruzeiro do Sul (Jul 2026 – present · expected graduation: June 2028).",
   },
   {
     id: "the-cube",
@@ -255,7 +261,7 @@ export function ExperienceApp() {
                 {locale === "pt-BR" ? c.name : c.nameEn}
               </span>
               <span className="shrink-0 font-mono text-[10px] text-ink-muted">
-                {c.provider} · {c.hours}h
+                {formatCourseMeta(c)}
               </span>
             </li>
           ))}

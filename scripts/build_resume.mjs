@@ -205,6 +205,8 @@ function renderHtml(locale, profile, content) {
     }
     .project {
       margin-bottom: 7pt;
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
     .project h3 {
       margin: 0 0 2pt 0;
@@ -257,11 +259,13 @@ function renderHtml(locale, profile, content) {
       LinkedIn: <a class="link-blue" href="${esc(profile.linkedin)}">${esc(profile.name)}</a>
       <span class="sep">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
       GitHub: <a class="link-dark" href="${esc(profile.github)}">${esc(profile.githubHandle)}</a>
+      <span class="sep">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+      ${esc(content.portfolioLabel)}: <a class="link-blue" href="${esc(profile.portfolio)}">${esc(content.portfolioName)}</a>
     </p>
     <p class="contact-row">
       ${esc(profile.phone)}
       <span class="sep">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
-      <a class="link-blue" href="mailto:${esc(profile.email)}">${esc(profile.email)}</a>
+      <a class="link-blue" href="mailto:${esc(profile.email)}?subject=Oportunidade%20Profissional">${esc(profile.email)}</a>
       <span class="sep">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
       ${esc(profile.location)}
     </p>

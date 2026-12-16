@@ -48,6 +48,7 @@ export function IntroOverlay() {
     return () => {
       window.cancelAnimationFrame(raf);
       window.removeEventListener("keydown", onKeyDown);
+      sound.cancelIntroSequence();
     };
   }, [snap.phase, snap.runId]);
 

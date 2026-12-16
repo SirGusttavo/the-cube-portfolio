@@ -4,7 +4,7 @@ import { Briefcase, FileText, Mail } from "lucide-react";
 import { siGithub } from "simple-icons";
 import { CubeCompass } from "@/components/desktop/CubeCompass";
 import { useWindows } from "@/contexts/WindowManager";
-import { profile } from "@/data/profile";
+import { CONTACT_MAILTO_HREF, profile } from "@/data/profile";
 import { useI18n } from "@/i18n/I18nProvider";
 import type { FaceId } from "@/types/content";
 import { BrandIcon } from "./BrandIcon";
@@ -62,12 +62,13 @@ export function Header({ onSelectFace }: { onSelectFace: (face: FaceId) => void 
 
         <nav
           aria-label={t("contact.title")}
-          className="pointer-events-auto hidden items-center gap-1.5 lg:flex"
+          className="pointer-events-auto hidden items-center gap-1.5 md:flex"
         >
           <a
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
+            title="GitHub"
             aria-label={`GitHub (${t("common.newTab")})`}
             className={iconLinkClass}
           >
@@ -77,6 +78,7 @@ export function Header({ onSelectFace }: { onSelectFace: (face: FaceId) => void 
             href={profile.linkedin}
             target="_blank"
             rel="noopener noreferrer"
+            title="LinkedIn"
             aria-label={`LinkedIn (${t("common.newTab")})`}
             className={iconLinkClass}
           >
@@ -85,11 +87,18 @@ export function Header({ onSelectFace }: { onSelectFace: (face: FaceId) => void 
             </span>
           </a>
           <a
-            href={`mailto:${profile.email}`}
-            aria-label={`${t("contact.email")}: ${profile.email}`}
-            className={iconLinkClass}
+            href={CONTACT_MAILTO_HREF}
+            title={t("contact.emailTooltip")}
+            aria-label={t("contact.emailTooltip")}
+            className={`${iconLinkClass} group relative`}
           >
             <Mail aria-hidden className="size-4" />
+            <span
+              role="tooltip"
+              className="pointer-events-none absolute top-full right-0 mt-2 hidden rounded-lg border border-line/70 bg-[rgba(10,12,16,0.96)] px-2.5 py-1 font-mono text-[10px] whitespace-nowrap text-ink opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 sm:block"
+            >
+              {t("contact.emailTooltip")}
+            </span>
           </a>
         </nav>
       </div>

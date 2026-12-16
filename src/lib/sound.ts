@@ -69,6 +69,398 @@ let unlockCleanup: (() => void) | null = null;
 let unlockInFlight = false;
 let sfxCtx: AudioContext | null = null;
 
+interface IntroAudioSession {
+  masterGain: GainNode;
+  nodes: AudioNode[];
+  oscillators: OscillatorNode[];
+  cleanupTimer: ReturnType<typeof setTimeout> | null;
+}
+
+interface IntroCue {
+  delay: number;
+  freq: number;
+  endFreq: number;
+  duration: number;
+  gain: number;
+  attack: number;
+  type: OscillatorType;
+  filterHz?: number;
+}
+
+/**
+ * Partitura sonora original da montagem do cubo (5,2 s) em Ré Maior (Dmaj9),
+ * afinada com a tonalidade da trilha Quiet Worlds (V2) para tocar simultaneamente
+ * sem choques harmônicos e encerrar naturalmente antes da transição ao desktop:
+ * - 0,03 s: ignição grave do núcleo central (D2 + A2 + D3)
+ * - 0,78 s..2,30 s: 5 cliques mecânicos + harmônicos sincronizados às 4 ondas dos 56 blocos
+ * - 2,74 s: encaixe final / consolidação do cubo + revelação "The Cube" (acorde Dmaj9)
+ * - 4,46 s: transição suave ao ambiente desktop (encerra em ~4,92 s)
+ */
+export const INTRO_ASSEMBLY_CUES: readonly IntroCue[] = [
+  // Tempo 1 (0..15%): ignição quente do núcleo
+  {
+    delay: 0.03,
+    freq: 73.42,
+    endFreq: 73.42,
+    duration: 0.95,
+    gain: 0.11,
+    attack: 0.18,
+    type: "triangle",
+    filterHz: 260,
+  },
+  {
+    delay: 0.06,
+    freq: 110.0,
+    endFreq: 110.5,
+    duration: 0.9,
+    gain: 0.075,
+    attack: 0.22,
+    type: "sine",
+    filterHz: 420,
+  },
+  {
+    delay: 0.12,
+    freq: 146.83,
+    endFreq: 147.4,
+    duration: 0.85,
+    gain: 0.055,
+    attack: 0.25,
+    type: "sine",
+  },
+
+  // Tempo 2 (15..52%): encaixes escalonados das 4 ondas de blocos (vértices, arestas, centros, destaques laranja)
+  // Cada onda combina um micro-transiente mecânico + ressonância harmônica em Ré Maior
+  {
+    delay: 0.78,
+    freq: 1174.66,
+    endFreq: 587.33,
+    duration: 0.04,
+    gain: 0.045,
+    attack: 0.004,
+    type: "triangle",
+    filterHz: 1800,
+  },
+  {
+    delay: 0.78,
+    freq: 293.66,
+    endFreq: 296.0,
+    duration: 0.26,
+    gain: 0.068,
+    attack: 0.012,
+    type: "sine",
+  },
+
+  {
+    delay: 1.18,
+    freq: 1318.51,
+    endFreq: 659.25,
+    duration: 0.04,
+    gain: 0.048,
+    attack: 0.004,
+    type: "triangle",
+    filterHz: 1900,
+  },
+  {
+    delay: 1.18,
+    freq: 329.63,
+    endFreq: 332.2,
+    duration: 0.26,
+    gain: 0.072,
+    attack: 0.012,
+    type: "sine",
+  },
+
+  {
+    delay: 1.56,
+    freq: 1479.98,
+    endFreq: 739.99,
+    duration: 0.04,
+    gain: 0.05,
+    attack: 0.004,
+    type: "triangle",
+    filterHz: 2000,
+  },
+  {
+    delay: 1.56,
+    freq: 369.99,
+    endFreq: 372.8,
+    duration: 0.26,
+    gain: 0.074,
+    attack: 0.012,
+    type: "sine",
+  },
+
+  {
+    delay: 1.94,
+    freq: 1760.0,
+    endFreq: 880.0,
+    duration: 0.042,
+    gain: 0.052,
+    attack: 0.004,
+    type: "triangle",
+    filterHz: 2200,
+  },
+  {
+    delay: 1.94,
+    freq: 440.0,
+    endFreq: 443.2,
+    duration: 0.28,
+    gain: 0.076,
+    attack: 0.012,
+    type: "sine",
+  },
+
+  {
+    delay: 2.3,
+    freq: 2217.46,
+    endFreq: 1108.73,
+    duration: 0.045,
+    gain: 0.054,
+    attack: 0.004,
+    type: "triangle",
+    filterHz: 2400,
+  },
+  {
+    delay: 2.3,
+    freq: 554.37,
+    endFreq: 558.0,
+    duration: 0.3,
+    gain: 0.072,
+    attack: 0.012,
+    type: "sine",
+  },
+
+  // Tempo 3 (52..85%): travamento final do cubo e revelação da marca (acorde Dmaj9)
+  {
+    delay: 2.74,
+    freq: 73.42,
+    endFreq: 73.0,
+    duration: 1.45,
+    gain: 0.115,
+    attack: 0.03,
+    type: "triangle",
+    filterHz: 320,
+  },
+  {
+    delay: 2.74,
+    freq: 110.0,
+    endFreq: 110.0,
+    duration: 1.4,
+    gain: 0.072,
+    attack: 0.04,
+    type: "sine",
+  },
+  {
+    delay: 2.74,
+    freq: 146.83,
+    endFreq: 146.83,
+    duration: 1.38,
+    gain: 0.068,
+    attack: 0.05,
+    type: "sine",
+  },
+  {
+    delay: 2.76,
+    freq: 185.0,
+    endFreq: 185.0,
+    duration: 1.32,
+    gain: 0.052,
+    attack: 0.08,
+    type: "sine",
+  },
+  {
+    delay: 2.78,
+    freq: 329.63,
+    endFreq: 329.63,
+    duration: 1.25,
+    gain: 0.046,
+    attack: 0.1,
+    type: "sine",
+  },
+  {
+    delay: 2.8,
+    freq: 440.0,
+    endFreq: 440.0,
+    duration: 1.2,
+    gain: 0.042,
+    attack: 0.12,
+    type: "sine",
+  },
+
+  // Tempo 5 (85..100%): brilho etéreo da transição ao desktop (encerra em ~4,90 s)
+  {
+    delay: 4.46,
+    freq: 440.0,
+    endFreq: 587.33,
+    duration: 0.44,
+    gain: 0.048,
+    attack: 0.06,
+    type: "sine",
+  },
+];
+
+const INTRO_SEQUENCE_END_SEC = 5.05;
+let activeIntroSession: IntroAudioSession | null = null;
+let pendingIntroStartMs: number | null = null;
+
+function introSfxGainMultiplier(volume: number): number {
+  if (volume <= 0) return 0;
+  // Equilíbrio perceptual: audível e discreto sobre a trilha em 10% (0.10),
+  // escalando suavemente conforme o visitante ajusta o slider de volume.
+  return Math.min(1, 0.36 + volume * 0.64);
+}
+
+function stopIntroSession(fadeMs = 60) {
+  const session = activeIntroSession;
+  if (!session) return;
+  activeIntroSession = null;
+
+  if (session.cleanupTimer !== null) {
+    clearTimeout(session.cleanupTimer);
+    session.cleanupTimer = null;
+  }
+
+  const teardown = () => {
+    for (const osc of session.oscillators) {
+      try {
+        osc.stop();
+      } catch {
+        /* oscilador já encerrado */
+      }
+    }
+    for (const node of session.nodes) {
+      try {
+        node.disconnect();
+      } catch {
+        /* nó já desconectado */
+      }
+    }
+    try {
+      session.masterGain.disconnect();
+    } catch {
+      /* nó já desconectado */
+    }
+  };
+
+  if (fadeMs > 0 && sfxCtx && sfxCtx.state === "running") {
+    try {
+      const now = sfxCtx.currentTime;
+      const g = session.masterGain.gain;
+      g.cancelScheduledValues(now);
+      g.setValueAtTime(Math.max(0.0001, g.value), now);
+      g.exponentialRampToValueAtTime(0.0001, now + fadeMs / 1000);
+      setTimeout(teardown, fadeMs + 20);
+      return;
+    } catch {
+      /* fallback para teardown imediato */
+    }
+  }
+  teardown();
+}
+
+function scheduleIntroCues(ctx: AudioContext, offsetSec = 0) {
+  stopIntroSession(0);
+
+  const masterGain = ctx.createGain();
+  masterGain.gain.setValueAtTime(introSfxGainMultiplier(state.volume), ctx.currentTime);
+  masterGain.connect(ctx.destination);
+
+  const now = ctx.currentTime;
+  const oscillators: OscillatorNode[] = [];
+  const nodes: AudioNode[] = [];
+  let maxEndOffset = 0;
+
+  for (const cue of INTRO_ASSEMBLY_CUES) {
+    const adjustedDelay = cue.delay - offsetSec;
+    if (adjustedDelay + cue.duration <= 0.03) continue;
+
+    const startOffset = Math.max(0.005, adjustedDelay);
+    const trimmedDuration =
+      adjustedDelay < 0 ? Math.max(0.04, cue.duration + adjustedDelay) : cue.duration;
+    const attack = Math.min(cue.attack, trimmedDuration * 0.45);
+    const startAt = now + startOffset;
+    const stopAt = startAt + trimmedDuration;
+    maxEndOffset = Math.max(maxEndOffset, startOffset + trimmedDuration);
+
+    const osc = ctx.createOscillator();
+    const env = ctx.createGain();
+    osc.type = cue.type;
+    osc.frequency.setValueAtTime(cue.freq, startAt);
+    if (cue.endFreq !== cue.freq) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, cue.endFreq), stopAt);
+    }
+
+    env.gain.setValueAtTime(0.0001, startAt);
+    env.gain.exponentialRampToValueAtTime(Math.max(0.0002, cue.gain), startAt + attack);
+    env.gain.exponentialRampToValueAtTime(0.0001, stopAt);
+
+    if (cue.filterHz && typeof ctx.createBiquadFilter === "function") {
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(cue.filterHz, startAt);
+      osc.connect(filter);
+      filter.connect(env);
+      nodes.push(filter);
+    } else {
+      osc.connect(env);
+    }
+
+    env.connect(masterGain);
+    osc.start(startAt);
+    osc.stop(stopAt + 0.03);
+    oscillators.push(osc);
+    nodes.push(osc, env);
+  }
+
+  if (oscillators.length === 0) {
+    try {
+      masterGain.disconnect();
+    } catch {
+      /* noop */
+    }
+    return;
+  }
+
+  const session: IntroAudioSession = {
+    masterGain,
+    nodes,
+    oscillators,
+    cleanupTimer: null,
+  };
+  session.cleanupTimer = setTimeout(
+    () => {
+      if (activeIntroSession === session) {
+        stopIntroSession(0);
+      }
+    },
+    Math.ceil((maxEndOffset + 0.15) * 1000),
+  );
+  activeIntroSession = session;
+}
+
+function flushPendingIntroIfActive() {
+  if (pendingIntroStartMs === null) return;
+  const startedAt = pendingIntroStartMs;
+  pendingIntroStartMs = null;
+
+  if (!state.enabled || !state.sfx || state.volume <= 0 || prefersReducedMotion()) {
+    return;
+  }
+  const nowMs = typeof performance !== "undefined" ? performance.now() : Date.now();
+  const elapsedSec = Math.max(0, (nowMs - startedAt) / 1000);
+  if (elapsedSec >= INTRO_SEQUENCE_END_SEC - 0.15) {
+    return;
+  }
+
+  const ctx = getSfxContext();
+  if (!ctx) return;
+  try {
+    scheduleIntroCues(ctx, elapsedSec);
+  } catch {
+    /* áudio indisponível */
+  }
+}
+
 function emit() {
   listeners.forEach((l) => l());
 }
@@ -368,9 +760,12 @@ function armFirstInteractionUnlock() {
     // Se o clique inicial foi diretamente no controle de áudio, deixa o controle agir sem conflito.
     const target = e.target as { closest?: (selector: string) => unknown } | null;
     if (target?.closest?.("[data-audio-control]")) return;
+    if (pendingIntroStartMs !== null) {
+      flushPendingIntroIfActive();
+    }
     if (unlockInFlight) return;
     if (!state.enabled || !state.ambient || state.volume <= 0 || state.playing) {
-      removeUnlockListeners();
+      if (pendingIntroStartMs === null) removeUnlockListeners();
       return;
     }
     unlockInFlight = true;
@@ -597,6 +992,7 @@ export const sound = {
     setState({ enabled: next });
     persist();
     if (!next) {
+      this.cancelIntroSequence();
       stopDeckPlayback(false);
     } else if (state.ambient && state.volume > 0) {
       startDeckPlayback(false);
@@ -608,7 +1004,11 @@ export const sound = {
     if (state.sfx === next) return;
     setState({ sfx: next });
     persist();
-    if (next && state.enabled) this.play("click");
+    if (!next) {
+      this.cancelIntroSequence();
+    } else if (state.enabled) {
+      this.play("click");
+    }
   },
 
   setAmbientEnabled(next: boolean) {
@@ -626,8 +1026,19 @@ export const sound = {
     persist();
 
     if (clamped <= 0) {
+      this.cancelIntroSequence();
       stopDeckPlayback(false);
       return;
+    }
+    if (activeIntroSession && sfxCtx) {
+      try {
+        activeIntroSession.masterGain.gain.setValueAtTime(
+          introSfxGainMultiplier(clamped),
+          sfxCtx.currentTime,
+        );
+      } catch {
+        /* ignora */
+      }
     }
     if (shouldResume && state.ambient && !state.playing) {
       startDeckPlayback(false);
@@ -669,12 +1080,52 @@ export const sound = {
     }
   },
 
-  /** Mantido como no-op seguro para não sobrepor notas sintéticas à composição Quiet Worlds V2. */
+  /**
+   * Reproduz o efeito sonoro da montagem do cubo sincronizado à abertura de 5,2 s.
+   * - Toca simultaneamente à trilha Quiet Worlds (V2) sem reiniciá-la nem duplicar instâncias.
+   * - Se o navegador suspender o AudioContext no carregamento inicial, agenda a continuação
+   *   sincronizada (apenas cues restantes) na primeira interação enquanto a abertura durar.
+   */
   playIntroSequence() {
-    /* A composição original Quiet Worlds V2 conduz a atmosfera desde a abertura. */
+    ensureInitialized();
+    stopIntroSession(0);
+    pendingIntroStartMs = null;
+
+    if (!state.enabled || !state.sfx || state.volume <= 0 || prefersReducedMotion()) {
+      return;
+    }
+
+    const ctx = getSfxContext();
+    if (!ctx) return;
+
+    const startedAtMs =
+      typeof performance !== "undefined" ? performance.now() : Date.now();
+    if (ctx.state === "suspended") {
+      pendingIntroStartMs = startedAtMs;
+      armFirstInteractionUnlock();
+      ctx
+        .resume()
+        .then(() => {
+          if (ctx.state === "running" && pendingIntroStartMs === startedAtMs) {
+            flushPendingIntroIfActive();
+          }
+        })
+        .catch(() => {
+          /* mantém pendingIntroStartMs aguardando a 1ª interação do visitante */
+        });
+      return;
+    }
+
+    try {
+      scheduleIntroCues(ctx, 0);
+    } catch {
+      /* áudio indisponível */
+    }
   },
 
+  /** Interrompe suavemente o efeito sonoro da abertura (skip, mute ou desmontagem). */
   cancelIntroSequence() {
-    /* Nenhuma sequência sintética a cancelar. */
+    pendingIntroStartMs = null;
+    stopIntroSession(60);
   },
 };

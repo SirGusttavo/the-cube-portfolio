@@ -53,9 +53,102 @@ class FakeAudio {
   }
 }
 
+class FakeAudioParam {
+  value = 0;
+  setValueAtTime(v: number) {
+    this.value = v;
+  }
+  exponentialRampToValueAtTime(v: number) {
+    this.value = v;
+  }
+  cancelScheduledValues() {}
+}
+
+class FakeOscillator {
+  type: OscillatorType = "sine";
+  frequency = new FakeAudioParam();
+  startedAt: number | null = null;
+  stoppedAt: number | null = null;
+  stopped = false;
+  disconnected = false;
+
+  connect() {}
+  disconnect() {
+    this.disconnected = true;
+  }
+  start(when = 0) {
+    this.startedAt = when;
+  }
+  stop(when?: number) {
+    this.stopped = true;
+    if (typeof when === "number") this.stoppedAt = when;
+  }
+}
+
+class FakeGainNode {
+  gain = new FakeAudioParam();
+  disconnected = false;
+  connect() {}
+  disconnect() {
+    this.disconnected = true;
+  }
+}
+
+class FakeBiquadFilter {
+  type: BiquadFilterType = "lowpass";
+  frequency = new FakeAudioParam();
+  disconnected = false;
+  connect() {}
+  disconnect() {
+    this.disconnected = true;
+  }
+}
+
+class FakeAudioContext {
+  static instances: FakeAudioContext[] = [];
+  static initialState: AudioContextState = "running";
+  static blockResume = false;
+
+  state: AudioContextState;
+  currentTime = 0;
+  destination = {};
+  oscillators: FakeOscillator[] = [];
+  gains: FakeGainNode[] = [];
+
+  constructor() {
+    this.state = FakeAudioContext.initialState;
+    FakeAudioContext.instances.push(this);
+  }
+
+  resume(): Promise<void> {
+    if (FakeAudioContext.blockResume) {
+      return Promise.reject(new DOMException("Suspended", "NotAllowedError"));
+    }
+    this.state = "running";
+    return Promise.resolve();
+  }
+
+  createOscillator() {
+    const osc = new FakeOscillator();
+    this.oscillators.push(osc);
+    return osc;
+  }
+
+  createGain() {
+    const g = new FakeGainNode();
+    this.gains.push(g);
+    return g;
+  }
+
+  createBiquadFilter() {
+    return new FakeBiquadFilter();
+  }
+}
+
 function setupBrowserEnv(opts?: {
   reducedMotion?: boolean;
   stored?: Record<string, unknown>;
+  withAudioContext?: boolean;
 }) {
   const storage = new Map<string, string>();
   if (opts?.stored) {
@@ -65,6 +158,7 @@ function setupBrowserEnv(opts?: {
   const windowListeners = new Map<string, Set<(ev: unknown) => void>>();
 
   const fakeWindow = {
+    AudioContext: opts?.withAudioContext ? FakeAudioContext : undefined,
     localStorage: {
       getItem: (key: string) => storage.get(key) ?? null,
       setItem: (key: string, val: string) => {
@@ -106,6 +200,9 @@ describe("motor de áudio Quiet Worlds V2 (src/lib/sound.ts)", () => {
     vi.resetModules();
     FakeAudio.instances = [];
     FakeAudio.blockNextPlay = false;
+    FakeAudioContext.instances = [];
+    FakeAudioContext.initialState = "running";
+    FakeAudioContext.blockResume = false;
   });
 
   afterEach(() => {
@@ -285,5 +382,66 @@ describe("motor de áudio Quiet Worlds V2 (src/lib/sound.ts)", () => {
     expect(reloaded.sound.getState().ambient).toBe(false);
     expect(reloaded.sound.getState().playing).toBe(false);
     expect(FakeAudio.instances).toHaveLength(0);
+  });
+
+  it("reproduz o efeito sonoro da montagem do cubo simultaneamente à Quiet Worlds V2 sem reiniciar a música e encerra sem vazamentos", async () => {
+    setupBrowserEnv({ withAudioContext: true });
+    const { sound, INTRO_ASSEMBLY_CUES } = await import("@/lib/sound");
+
+    sound.initAutoplay();
+    sound.playIntroSequence();
+    await Promise.resolve();
+
+    // Ambos os áudios iniciam juntos: trilha BGM (deck 0) + SFX de montagem (AudioContext)
+    expect(FakeAudio.instances).toHaveLength(2);
+    expect(FakeAudio.instances[0].playCount).toBe(1);
+    expect(sound.getState().playing).toBe(true);
+    expect(FakeAudioContext.instances).toHaveLength(1);
+    const ctx = FakeAudioContext.instances[0];
+    expect(ctx.oscillators).toHaveLength(INTRO_ASSEMBLY_CUES.length);
+
+    // Chamar playIntroSequence novamente (ex.: StrictMode ou replay) cancela a sessão anterior sem reiniciar a música
+    const firstOsc = ctx.oscillators[0];
+    sound.playIntroSequence();
+    expect(firstOsc.disconnected).toBe(true);
+    expect(FakeAudio.instances[0].playCount).toBe(1);
+
+    // Cancelar (skip da abertura) limpa o efeito de montagem mantendo a música de fundo ativa
+    sound.cancelIntroSequence();
+    vi.advanceTimersByTime(100);
+    expect(ctx.oscillators.every((osc) => osc.disconnected)).toBe(true);
+    expect(sound.getState().playing).toBe(true);
+    expect(FakeAudio.instances[0].paused).toBe(false);
+  });
+
+  it("sincroniza apenas os cues restantes quando o AudioContext é desbloqueado durante a abertura e não vaza após o término", async () => {
+    const { fakeWindow } = setupBrowserEnv({ withAudioContext: true });
+    FakeAudio.blockNextPlay = true;
+    FakeAudioContext.initialState = "suspended";
+    FakeAudioContext.blockResume = true;
+    const { sound, INTRO_ASSEMBLY_CUES } = await import("@/lib/sound");
+
+    sound.initAutoplay();
+    sound.playIntroSequence();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    const ctx = FakeAudioContext.instances[0];
+    expect(ctx.oscillators).toHaveLength(0);
+
+    // Visitante interage aos 1,8 s da abertura: ambos os áudios destravam, mas apenas cues restantes são agendados
+    FakeAudioContext.blockResume = false;
+    vi.advanceTimersByTime(1800);
+    fakeWindow.dispatch("pointerdown", { target: { closest: () => null } });
+    await Promise.resolve();
+
+    expect(sound.getState().playing).toBe(true);
+    expect(ctx.oscillators.length).toBeGreaterThan(0);
+    expect(ctx.oscillators.length).toBeLessThan(INTRO_ASSEMBLY_CUES.length);
+
+    // Após concluir naturalmente (~5,2 s), todos os nós do efeito de montagem são desconectados e a música continua
+    vi.advanceTimersByTime(4000);
+    expect(ctx.oscillators.every((osc) => osc.disconnected)).toBe(true);
+    expect(sound.getState().playing).toBe(true);
   });
 });

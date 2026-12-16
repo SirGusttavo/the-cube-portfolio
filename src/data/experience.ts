@@ -41,7 +41,7 @@ export const education: readonly EducationEntry[] = [
     id: "cruzeiro",
     institution: "Universidade Cruzeiro do Sul",
     textKey: "cruzeiro",
-    period: "2026 – Jun/2028",
+    period: "Jul/2026 – Jun/2028",
   },
 ];
 
@@ -64,7 +64,7 @@ export const courses: readonly CourseEntry[] = [
     id: "python-cisco",
     name: "Fundamentos de Python 1",
     nameEn: "Python Essentials 1",
-    provider: "Cisco Networking Academy / SENAI",
+    provider: "Cisco Networking Academy/SENAI",
     hours: 30,
   },
   {
@@ -81,7 +81,34 @@ export const courses: readonly CourseEntry[] = [
     provider: "SENAI",
     hours: 40,
   },
+  {
+    id: "febrace-ic",
+    name: "Metodologia da Pesquisa e Orientação de Projetos de Iniciação Científica",
+    nameEn: "Research Methodology and Scientific Initiation Project Mentoring",
+    provider: "FEBRACE",
+    year: 2024,
+  },
 ];
+
+export function formatCourseMeta(course: CourseEntry): string {
+  if (typeof course.hours === "number") return `${course.provider} · ${course.hours}h`;
+  if (typeof course.year === "number") return `${course.provider} · ${course.year}`;
+  return course.provider;
+}
+
+export function formatCourseResumeLine(
+  course: CourseEntry,
+  locale: "pt-BR" | "en",
+): string {
+  const title = locale === "pt-BR" ? course.name : course.nameEn;
+  if (typeof course.hours === "number") {
+    return `${title} – ${course.provider} (${course.hours}h)`;
+  }
+  if (typeof course.year === "number") {
+    return `${title} — ${course.provider} (${course.year})`;
+  }
+  return `${title} — ${course.provider}`;
+}
 
 export const spokenLanguages: readonly SpokenLanguage[] = [
   { id: "english", textKey: "english" },

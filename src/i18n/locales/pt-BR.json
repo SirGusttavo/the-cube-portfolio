@@ -4,7 +4,7 @@
     "description": "Desenvolvimento Back-end, Automação de Processos e Integração de Sistemas. Portfólio interativo 3D de Gustavo Morais."
   },
   "header": {
-    "role": "Back-end · Automação · Integração de Sistemas",
+    "role": "Back-end · Automação & IA · Integração de Sistemas",
     "shortRole": "Desenvolvedor",
     "explored": "{count}/6 áreas",
     "resumeCta": "CV",
@@ -230,14 +230,14 @@
   "experience": {
     "title": "Experiência",
     "current": {
-      "role": "Aprendiz de Engenharia de Processos",
-      "area": "Controle de Produção · Automação de Processos Industriais",
+      "role": "Jovem Aprendiz de Controle de Processos",
+      "area": "Área de Controle de Produção · Automação de Processos Industriais",
       "period": "Junho/2025 – Setembro/2026",
-      "b1": "Desenvolvi soluções em Python para automatizar rotinas operacionais da área de Controle de Produção, reduzindo atividades manuais e otimizando fluxos de trabalho.",
-      "b2": "Criei ferramentas para integração e comunicação entre SAP, sistemas web, planilhas Excel e fontes internas de dados.",
-      "b3": "Implementei processos automatizados de extração, consolidação, tratamento e validação de informações utilizadas no acompanhamento da produção.",
-      "b4": "Desenvolvi interfaces desktop para configuração e execução de automações, facilitando a utilização das ferramentas pela equipe.",
-      "b5": "Atuei na identificação de oportunidades de melhoria em processos existentes, transformando atividades repetitivas em soluções automatizadas."
+      "b1": "Desenvolvi soluções em Python para automatizar rotinas da área de Controle de Produção, reduzindo atividades manuais e o tempo de execução.",
+      "b2": "Implementei integrações entre SAP, sistemas web, planilhas Excel e fontes internas de dados.",
+      "b3": "Automatizei a extração, consolidação, tratamento e validação de informações para acompanhamento da produção e rastreabilidade.",
+      "b4": "Desenvolvi interfaces desktop para parametrização e execução das automações, facilitando o uso das ferramentas pela equipe.",
+      "b5": "Identifiquei oportunidades de melhoria e transformei processos repetitivos em ferramentas automatizadas."
     },
     "mainTech": "Principais tecnologias",
     "ctaFlow": "Abrir estudo de caso FLOW",
@@ -246,8 +246,8 @@
     "etec": "Técnico em Automação Industrial",
     "etecNote": "2022 – 2024",
     "cruzeiro": "Tecnologia em Ciência de Dados",
-    "cruzeiroNote": "2026 – atual · Previsão de conclusão: Junho/2028",
-    "courses": "Cursos extracurriculares",
+    "cruzeiroNote": "Jul/2026 – atual · Previsão de conclusão: Junho/2028",
+    "courses": "Cursos e certificações",
     "languages": "Idiomas",
     "english": "Inglês: Intermediário",
     "spanish": "Espanhol: Intermediário",
@@ -491,6 +491,8 @@
     "title": "Contato",
     "intro": "Aberto a novas oportunidades (presencial ou remoto). O caminho mais direto é e-mail ou LinkedIn.",
     "email": "E-mail",
+    "sendEmail": "Enviar e-mail",
+    "emailTooltip": "Enviar e-mail para gmorais.net@outlook.com",
     "phone": "Telefone",
     "location": "Localização",
     "linkedin": "LinkedIn",

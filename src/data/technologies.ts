@@ -257,22 +257,39 @@ export const technologies: readonly Technology[] = [
     ],
   },
   {
+    id: "power-query",
+    name: "Power Query",
+    category: "data",
+    context: "professional",
+    usedIn: ["flow"],
+    usagePt: [
+      "Tratamento, limpeza e consolidação de planilhas operacionais em rotinas de Controle de Produção",
+    ],
+    usageEn: [
+      "Operational spreadsheet cleaning and consolidation across Production Control routines",
+    ],
+  },
+  {
     id: "sql",
     name: "SQL",
     category: "data",
     context: "study",
+    levelNote: "basic",
     usagePt: [
-      "Modelagem relacional e consultas estruturadas na graduação em Ciência de Dados",
+      "Modelagem relacional e consultas estruturadas (nível básico) na graduação em Ciência de Dados",
     ],
-    usageEn: ["Relational modeling and structured querying in Data Science coursework"],
+    usageEn: [
+      "Relational modeling and structured querying (basic level) in Data Science coursework",
+    ],
   },
   {
     id: "mysql",
     name: "MySQL",
     category: "data",
     context: "study",
-    usagePt: ["Prática de bancos relacionais, esquemas e consultas SQL"],
-    usageEn: ["Hands-on relational database schemas and SQL practice"],
+    levelNote: "basic",
+    usagePt: ["Prática de bancos relacionais, esquemas e consultas SQL (nível básico)"],
+    usageEn: ["Hands-on relational database schemas and SQL practice (basic level)"],
   },
   {
     id: "bigquery",

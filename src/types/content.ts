@@ -24,6 +24,7 @@ export interface Profile {
   githubHandle: string;
   github: string;
   linkedin: string;
+  portfolio: string;
   email: string;
   phone: string;
   location: string;
@@ -109,7 +110,8 @@ export interface CourseEntry {
   name: string;
   nameEn: string;
   provider: string;
-  hours: number;
+  hours?: number;
+  year?: number;
 }
 
 export interface SpokenLanguage {

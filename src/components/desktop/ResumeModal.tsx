@@ -81,7 +81,8 @@ export function ResumeModal({ onClose }: { onClose: () => void }) {
                     : "text-ink-muted hover:text-ink"
                 }`}
               >
-                PT-BR
+                <span className="sm:hidden">PT-BR</span>
+                <span className="hidden sm:inline">Português</span>
               </button>
               <button
                 type="button"
@@ -93,7 +94,8 @@ export function ResumeModal({ onClose }: { onClose: () => void }) {
                     : "text-ink-muted hover:text-ink"
                 }`}
               >
-                EN
+                <span className="sm:hidden">EN</span>
+                <span className="hidden sm:inline">English</span>
               </button>
             </div>
 
